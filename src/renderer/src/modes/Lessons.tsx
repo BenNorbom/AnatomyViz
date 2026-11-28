@@ -1,0 +1,205 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { CURRICULUM, type Lesson } from '@shared/curriculum'
+import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
+import { STRUCTURES, meshesOf, sidesOf, sourceNote } from '../data/catalog'
+import { useApp } from '../state/store'
+import { Drill, buildQuestions, type DrillResult } from './Drill'
+import { mastery } from '../learning/scheduler'
+
+const PASS = 0.8
+
+export function Lessons({ startLessonId, onStarted }: { startLessonId?: string | null; onStarted?: () => void }) {
+  const [active, setActive] = useState<Lesson | null>(null)
+  const [phase, setPhase] = useState<'tour' | 'drill' | 'result'>('tour')
+  const [result, setResult] = useState<DrillResult | null>(null)
+  const progress = useApp((s) => s.progress)
+  const completeLesson = useApp((s) => s.completeLesson)
+
+  useEffect(() => {
+    if (startLessonId) {
+      const l = CURRICULUM.flatMap((u) => u.lessons).find((x) => x.id === startLessonId)
+      if (l) {
+        setActive(l)
+        setPhase('tour')
+      }
+      onStarted?.()
+    }
+  }, [startLessonId, onStarted])
+
+  const pool = useMemo(() => (active ? active.structures.filter((id) => STRUCTURES[id]) : []), [active])
+  const questions = useMemo(() => (active && phase === 'drill' ? buildQuestions(pool, { perStructure: true }) : []), [active, phase, pool])
+
+  if (active && phase === 'tour') return <Tour lesson={active} onExit={() => setActive(null)} onPractice={() => setPhase('drill')} />
+  if (active && phase === 'drill')
+    return (
+      <Drill
+        title={active.title}
+        pool={pool}
+        view={active.view}
+        questions={questions}
+        onExit={() => setActive(null)}
+        onDone={(r) => {
+          const score = r.total ? r.correct / r.total : 0
+          if (score >= PASS) completeLesson(active.id, score)
+          setResult(r)
+          setPhase('result')
+        }}
+      />
+    )
+  if (active && phase === 'result' && result) {
+    const score = result.total ? result.correct / result.total : 0
+    return (
+      <div className="page">
+        <h1>{active.title}</h1>
+        <div className="card col" style={{ maxWidth: 520 }}>
+          <h2>{Math.round(score * 100)}% correct</h2>
+          <p className="muted">
+            {score >= PASS
+              ? 'Lesson complete. These structures are now in your daily review, scheduled by how well you knew them.'
+              : `You need ${Math.round(PASS * 100)}% to complete the lesson. Review the tour and try again — your answers still count toward review.`}
+          </p>
+          <div className="row">
+            <button onClick={() => setPhase('tour')}>Tour again</button>
+            <button onClick={() => setPhase('drill')}>Practice again</button>
+            <button className="primary" onClick={() => setActive(null)}>
+              Back to lessons
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="page">
+      <h1>Lessons</h1>
+      <p className="muted">Each lesson tours a set of structures in 3D, then has you find and name every one, then label them on pins. Score 80% to complete.</p>
+      {CURRICULUM.map((u) => (
+        <div key={u.id} style={{ marginTop: 22 }}>
+          <h2>{u.title}</h2>
+          <div className="grid2">
+            {u.lessons.map((l) => {
+              const done = progress.lessons[l.id]
+              const m = l.structures.reduce((a, id) => a + mastery(progress, id), 0) / l.structures.length
+              return (
+                <div key={l.id} className="card col">
+                  <div className="row" style={{ justifyContent: 'space-between' }}>
+                    <h3 style={{ margin: 0 }}>{l.title}</h3>
+                    {done ? <span className="tag good">✓ {Math.round(done.bestScore * 100)}%</span> : <span className="tag">new</span>}
+                  </div>
+                  <div className="muted small">{l.structures.length} structures</div>
+                  <div className="bar">
+                    <div style={{ width: `${Math.round(m * 100)}%` }} />
+                  </div>
+                  <div className="row">
+                    <button
+                      className="primary"
+                      onClick={() => {
+                        setActive(l)
+                        setPhase('tour')
+                      }}
+                    >
+                      {done ? 'Review' : 'Start'}
+                    </button>
+                    <button
+                      onClick={() => {
+                        setActive(l)
+                        setPhase('drill')
+                      }}
+                    >
+                      Practice only
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Tour({ lesson, onExit, onPractice }: { lesson: Lesson; onExit(): void; onPractice(): void }) {
+  const viewer = useRef<ViewerHandle>(null)
+  const ids = lesson.structures.filter((id) => STRUCTURES[id])
+  const [i, setI] = useState(-1) // -1 = overview
+  const cur = i >= 0 ? ids[i] : null
+  const shown = useMemo(() => new Set(ids), [ids])
+  const isBones = ids.every((id) => STRUCTURES[id].system === 'bone')
+
+  const styleFn: StyleFn = useCallback(
+    (file, info) => {
+      if (cur && info.structureId === cur) return 'highlight'
+      if (shown.has(info.structureId)) return cur ? (isBones ? 'normal' : 'normal') : 'normal'
+      if (info.system === 'bone') return isBones ? 'dim' : 'normal'
+      return 'hidden'
+    },
+    [cur, shown, isBones]
+  )
+
+  useEffect(() => {
+    const t = setTimeout(async () => {
+      const v = viewer.current
+      if (!v) return
+      await v.whenReady()
+      if (!cur) await v.focus(ids.flatMap((id) => meshesOf(id)), lesson.view)
+      else {
+        const files = meshesOf(cur, sidesOf(cur)[0] === 'mid' ? 'mid' : 'right')
+        const best = v.bestView(files, lesson.view)
+        await v.focus(files, best, true, 2.4)
+      }
+    }, 60)
+    return () => clearTimeout(t)
+  }, [i]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const s = cur ? STRUCTURES[cur] : null
+  return (
+    <div className="workspace">
+      <div className="side">
+        <button className="ghost" onClick={onExit} style={{ alignSelf: 'flex-start' }}>
+          ← Lessons
+        </button>
+        <h2>{lesson.title}</h2>
+        {lesson.note && <div className="card small">{lesson.note}</div>}
+        <div className="list">
+          <button className={i === -1 ? 'sel' : ''} onClick={() => setI(-1)}>
+            Overview
+          </button>
+          {ids.map((id, k) => (
+            <button key={id} className={i === k ? 'sel' : ''} onClick={() => setI(k)}>
+              {k + 1}. {STRUCTURES[id].name}
+            </button>
+          ))}
+        </div>
+        <div className="row">
+          <button disabled={i <= -1} onClick={() => setI(i - 1)}>
+            ← Prev
+          </button>
+          {i < ids.length - 1 ? (
+            <button className="primary" onClick={() => setI(i + 1)}>
+              Next →
+            </button>
+          ) : (
+            <button className="primary" onClick={onPractice}>
+              Start practice →
+            </button>
+          )}
+        </div>
+      </div>
+      <div className="stage">
+        <Viewer ref={viewer} styleFn={styleFn} styleKey={i} />
+        {s && (
+          <div className="quiz">
+            <div className="prompt">
+              <b>{s.name}</b>
+            </div>
+            {s.parts.length > 0 && <div className="muted small">Parts in this model: {s.parts.join(', ')}</div>}
+            {sourceNote(s) && <div className="muted small">{sourceNote(s)}</div>}
+            <div className="muted small">FMA: {s.concepts.join(', ')}</div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

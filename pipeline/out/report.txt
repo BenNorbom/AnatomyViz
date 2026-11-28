@@ -1,0 +1,400 @@
+Meshes: 661 | structures: bones 119, muscles 205 | excluded meshes: 3
+3.0→4.0 warp: 458 reference pairs; leave-one-out error median 4.1 mm, p90 19.1 mm, max 69.0 mm
+  import right latissimus dorsi: local warp error ≈ 4.6 mm (p90 of 8 nearest refs)
+  import left latissimus dorsi: local warp error ≈ 4.8 mm (p90 of 8 nearest refs)
+  import right rectus abdominis: local warp error ≈ 5.3 mm (p90 of 8 nearest refs)
+  import left rectus abdominis: local warp error ≈ 5.2 mm (p90 of 8 nearest refs)
+  import right internal oblique: local warp error ≈ 5.2 mm (p90 of 8 nearest refs)
+  import left internal oblique: local warp error ≈ 5.3 mm (p90 of 8 nearest refs)
+  import right transversus abdominis: local warp error ≈ 5.2 mm (p90 of 8 nearest refs)
+  import left transversus abdominis: local warp error ≈ 8.1 mm (p90 of 8 nearest refs)
+  import right pyramidalis: local warp error ≈ 17.0 mm (p90 of 8 nearest refs)
+    -> SKIPPED: local warp error too high for an accurate placement
+  import left pyramidalis: local warp error ≈ 16.0 mm (p90 of 8 nearest refs)
+    -> SKIPPED: local warp error too high for an accurate placement
+  import right quadratus lumborum: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import left quadratus lumborum: local warp error ≈ 9.9 mm (p90 of 8 nearest refs)
+  import right multifidus: local warp error ≈ 29.0 mm (p90 of 8 nearest refs)
+    -> SKIPPED: local warp error too high for an accurate placement
+  import left multifidus: local warp error ≈ 29.0 mm (p90 of 8 nearest refs)
+    -> SKIPPED: local warp error too high for an accurate placement
+  import orbital part of right orbicularis oculi: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import orbital part of left orbicularis oculi: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import palpebral part of right orbicularis oculi: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import palpebral part of left orbicularis oculi: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import right corrugator supercilii: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import left corrugator supercilii: local warp error ≈ 3.1 mm (p90 of 8 nearest refs)
+  import right levator labii superioris alaeque nasi: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import left levator labii superioris alaeque nasi: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import right levator labii superioris: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import left levator labii superioris: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import right zygomaticus major: local warp error ≈ 4.1 mm (p90 of 8 nearest refs)
+  import left zygomaticus major: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import right zygomaticus minor: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import left zygomaticus minor: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import right depressor labii inferioris: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import left depressor labii inferioris: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import right levator anguli oris: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import left levator anguli oris: local warp error ≈ 3.7 mm (p90 of 8 nearest refs)
+  import right mentalis: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import left mentalis: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import right depressor anguli oris: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import left depressor anguli oris: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import right buccinator: local warp error ≈ 5.5 mm (p90 of 8 nearest refs)
+  import left buccinator: local warp error ≈ 5.5 mm (p90 of 8 nearest refs)
+  import right risorius: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import left risorius: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import orbicularis oris: local warp error ≈ 5.8 mm (p90 of 8 nearest refs)
+  import superficial part of right masseter: local warp error ≈ 4.5 mm (p90 of 8 nearest refs)
+  import superficial part of left masseter: local warp error ≈ 4.9 mm (p90 of 8 nearest refs)
+  import deep part of right masseter: local warp error ≈ 4.5 mm (p90 of 8 nearest refs)
+  import deep part of left masseter: local warp error ≈ 4.1 mm (p90 of 8 nearest refs)
+  import right temporalis: local warp error ≈ 3.7 mm (p90 of 8 nearest refs)
+  import left temporalis: local warp error ≈ 3.7 mm (p90 of 8 nearest refs)
+  import right medial pterygoid: local warp error ≈ 4.5 mm (p90 of 8 nearest refs)
+  import left medial pterygoid: local warp error ≈ 4.1 mm (p90 of 8 nearest refs)
+  import lower head of right lateral pterygoid: local warp error ≈ 4.5 mm (p90 of 8 nearest refs)
+  import lower head of left lateral pterygoid: local warp error ≈ 4.0 mm (p90 of 8 nearest refs)
+  import upper head of right lateral pterygoid: local warp error ≈ 4.5 mm (p90 of 8 nearest refs)
+  import upper head of left lateral pterygoid: local warp error ≈ 3.7 mm (p90 of 8 nearest refs)
+  import right nasalis: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import left nasalis: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import right procerus: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import left procerus: local warp error ≈ 3.3 mm (p90 of 8 nearest refs)
+BP3D 3.0 gap fill: imported 53 meshes (24 structures).
+Skipped 17 unnamed 4.0 meshes (no FMA id in file): FJ1450.obj, FJ1451.obj, FJ1454.obj, FJ1455.obj, FJ1465.obj, FJ1525.obj, FJ1543.obj, FJ1547.obj, FJ1548.obj, FJ1549.obj, FJ1550.obj, FJ1552.obj, FJ1553.obj, FJ1656.obj, FJ1664.obj, FJ1665.obj, FJ1719.obj
+Convention: spleen x=85 mm (+ = patient left), right kidney x=-59 mm.
+Side-label corrections from geometry: 4
+  FJ1469 "Left flexor pollicis brevis" at x=-279 mm -> side corrected to right
+  FJ1469M "Right flexor pollicis brevis" at x=264 mm -> side corrected to left
+  FJ2754 "Left middle pharyngeal constrictor" at x=-19 mm -> side corrected to right
+  FJ2742 "Right middle pharyngeal constrictor" at x=2 mm -> side corrected to left
+Laterality checked on 277 paired structures.
+bones.glb: 3.9 MB
+muscles.glb: 22.2 MB
+
+STRUCTURES:
+muscle.inferior_oblique	Inferior oblique	L1 R1 M0		bp3d-4.0
+muscle.inferior_rectus	Inferior rectus	L1 R1 M0		bp3d-4.0
+muscle.lateral_rectus	Lateral rectus	L1 R1 M0		bp3d-4.0
+muscle.levator_palpebrae_superioris	Levator palpebrae superioris	L1 R1 M0		bp3d-4.0
+muscle.medial_rectus	Medial rectus	L1 R1 M0		bp3d-4.0
+muscle.superior_oblique	Superior oblique	L1 R1 M0		bp3d-4.0
+muscle.superior_rectus	Superior rectus	L1 R1 M0		bp3d-4.0
+muscle.first_lumbrical_of_foot	First lumbrical of foot	L1 R1 M0		bp3d-4.0
+muscle.first_plantar_interosseous_of_foot	First plantar interosseous of foot	L1 R1 M0		bp3d-4.0
+muscle.second_lumbrical_of_foot	Second lumbrical of foot	L1 R1 M0		bp3d-4.0
+muscle.second_plantar_interosseous_of_foot	Second plantar interosseous of foot	L1 R1 M0		bp3d-4.0
+muscle.third_lumbrical_of_foot	Third lumbrical of foot	L1 R1 M0		bp3d-4.0
+muscle.third_plantar_interosseous_of_foot	Third plantar interosseous of foot	L1 R1 M0		bp3d-4.0
+muscle.fourth_lumbrical_of_foot	Fourth lumbrical of foot	L1 R1 M0		bp3d-4.0
+muscle.abductor_digiti_minimi_of_foot	Abductor digiti minimi of foot	L1 R1 M0		bp3d-4.0
+muscle.flexor_digiti_minimi_brevis_of_foot	Flexor digiti minimi brevis of foot	L1 R1 M0		bp3d-4.0
+muscle.flexor_hallucis_brevis	Flexor hallucis brevis	L2 R2 M0	lateral head, medial head	bp3d-4.0
+muscle.gastrocnemius	Gastrocnemius	L2 R2 M0	lateral head, medial head	bp3d-4.0
+muscle.biceps_femoris	Biceps femoris	L2 R2 M0	long head, short head	bp3d-4.0
+muscle.adductor_hallucis	Adductor hallucis	L2 R2 M0	oblique head, transverse head	bp3d-4.0
+muscle.opponens_digiti_minimi_of_foot	Opponens digiti minimi of foot	L1 R1 M0		bp3d-4.0
+muscle.abductor_hallucis	Abductor hallucis	L1 R1 M0		bp3d-4.0
+muscle.adductor_brevis	Adductor brevis	L1 R1 M0		bp3d-4.0
+muscle.adductor_longus	Adductor longus	L1 R1 M0		bp3d-4.0
+muscle.adductor_magnus	Adductor magnus	L1 R1 M0		bp3d-4.0
+muscle.adductor_minimus	Adductor minimus	L1 R1 M0		bp3d-4.0
+muscle.extensor_digitorum_longus	Extensor digitorum longus	L1 R1 M0		bp3d-4.0
+muscle.extensor_hallucis_brevis	Extensor hallucis brevis	L1 R1 M0		bp3d-4.0
+muscle.extensor_hallucis_longus	Extensor hallucis longus	L1 R1 M0		bp3d-4.0
+muscle.fibularis_brevis	Fibularis brevis	L1 R1 M0		bp3d-4.0
+muscle.fibularis_longus	Fibularis longus	L1 R1 M0		bp3d-4.0
+muscle.fibularis_tertius	Fibularis tertius	L1 R1 M0		bp3d-4.0
+muscle.flexor_accessorius	Flexor accessorius	L1 R1 M0		bp3d-4.0
+muscle.flexor_digitorum_brevis	Flexor digitorum brevis	L1 R1 M0		bp3d-4.0
+muscle.flexor_digitorum_longus	Flexor digitorum longus	L1 R1 M0		bp3d-4.0
+muscle.flexor_hallucis_longus	Flexor hallucis longus	L1 R1 M0		bp3d-4.0
+muscle.gemellus_inferior	Gemellus inferior	L1 R1 M0		bp3d-4.0
+muscle.gemellus_superior	Gemellus superior	L1 R1 M0		bp3d-4.0
+muscle.gluteus_maximus	Gluteus maximus	L1 R1 M0		bp3d-4.0
+muscle.gluteus_medius	Gluteus medius	L1 R1 M0		bp3d-4.0
+muscle.gluteus_minimus	Gluteus minimus	L1 R1 M0		bp3d-4.0
+muscle.gracilis	Gracilis	L1 R1 M0		bp3d-4.0
+muscle.iliacus	Iliacus	L1 R1 M0		bp3d-4.0
+muscle.obturator_externus	Obturator externus	L1 R1 M0		bp3d-4.0
+muscle.obturator_internus	Obturator internus	L1 R1 M0		bp3d-4.0
+muscle.pectineus	Pectineus	L1 R1 M0		bp3d-4.0
+muscle.piriformis	Piriformis	L1 R1 M0		bp3d-4.0
+muscle.plantaris	Plantaris	L1 R1 M0		bp3d-4.0
+muscle.popliteus	Popliteus	L1 R1 M0		bp3d-4.0
+muscle.psoas_major	Psoas major	L1 R1 M0		bp3d-4.0
+muscle.quadratus_femoris	Quadratus femoris	L1 R1 M0		bp3d-4.0
+muscle.rectus_femoris	Rectus femoris	L1 R1 M0		bp3d-4.0
+muscle.sartorius	Sartorius	L1 R1 M0		bp3d-4.0
+muscle.semimembranosus	Semimembranosus	L1 R1 M0		bp3d-4.0
+muscle.semitendinosus	Semitendinosus	L1 R1 M0		bp3d-4.0
+muscle.soleus	Soleus	L1 R1 M0		bp3d-4.0
+muscle.tensor_fasciae_latae	Tensor fasciae latae	L1 R1 M0		bp3d-4.0
+muscle.tibialis_anterior	Tibialis anterior	L1 R1 M0		bp3d-4.0
+muscle.tibialis_posterior	Tibialis posterior	L1 R1 M0		bp3d-4.0
+muscle.vastus_intermedius	Vastus intermedius	L1 R1 M0		bp3d-4.0
+muscle.vastus_lateralis	Vastus lateralis	L1 R1 M0		bp3d-4.0
+muscle.vastus_medialis	Vastus medialis	L1 R1 M0		bp3d-4.0
+muscle.pectoralis_major	Pectoralis major	L3 R3 M0	abdominal part, clavicular part, sternocostal part	bp3d-4.0
+muscle.coccygeus	Coccygeus	L2 R1 M0		bp3d-4.0
+muscle.external_intercostal	External intercostal	L0 R0 M1		bp3d-4.0
+muscle.external_oblique	External oblique	L1 R1 M0		bp3d-4.0
+muscle.iliococcygeus	Iliococcygeus	L2 R1 M0		bp3d-4.0
+muscle.innermost_intercostal	Innermost intercostal	L0 R0 M1		bp3d-4.0
+muscle.internal_intercostal	Internal intercostal	L0 R0 M1		bp3d-4.0
+muscle.pectoralis_minor	Pectoralis minor	L1 R1 M0		bp3d-4.0
+muscle.pubococcygeus	Pubococcygeus	L2 R1 M0		bp3d-4.0
+muscle.puborectalis	Puborectalis	L2 R1 M0		bp3d-4.0
+muscle.serratus_anterior	Serratus anterior	L1 R1 M0		bp3d-4.0
+muscle.subclavius	Subclavius	L1 R1 M0		bp3d-4.0
+muscle.transversus_thoracis	Transversus thoracis	L1 R1 M0		bp3d-4.0
+muscle.abductor_digiti_minimi_of_hand	Abductor digiti minimi of hand	L1 R1 M0		bp3d-4.0
+muscle.deltoid	Deltoid	L3 R3 M0	acromial part, clavicular part, spinal part	bp3d-4.0
+muscle.flexor_pollicis_brevis	Flexor pollicis brevis	L2 R2 M0	superficial head	bp3d-4.0
+muscle.flexor_digiti_minimi_brevis_of_hand	Flexor digiti minimi brevis of hand	L1 R1 M0		bp3d-4.0
+muscle.extensor_carpi_ulnaris	Extensor carpi ulnaris	L2 R2 M0		bp3d-4.0
+muscle.flexor_carpi_ulnaris	Flexor carpi ulnaris	L2 R2 M0	humeral head, ulnar head	bp3d-4.0
+muscle.pronator_teres	Pronator teres	L2 R2 M0	humeral head, ulnar head	bp3d-4.0
+muscle.flexor_digitorum_superficialis	Flexor digitorum superficialis	L2 R2 M0		bp3d-4.0
+muscle.triceps_brachii	Triceps brachii	L3 R3 M0	lateral head, long head, medial head	bp3d-4.0
+muscle.biceps_brachii	Biceps brachii	L2 R2 M0	long head, short head	bp3d-4.0
+muscle.adductor_pollicis	Adductor pollicis	L2 R2 M0	oblique head, transverse head	bp3d-4.0
+muscle.opponens_digiti_minimi_of_hand	Opponens digiti minimi of hand	L1 R1 M0		bp3d-4.0
+muscle.abductor_pollicis_brevis	Abductor pollicis brevis	L1 R1 M0		bp3d-4.0
+muscle.abductor_pollicis_longus	Abductor pollicis longus	L1 R1 M0		bp3d-4.0
+muscle.anconeus	Anconeus	L1 R1 M0		bp3d-4.0
+muscle.brachialis	Brachialis	L1 R1 M0		bp3d-4.0
+muscle.brachioradialis	Brachioradialis	L1 R1 M0		bp3d-4.0
+muscle.coracobrachialis	Coracobrachialis	L1 R1 M0		bp3d-4.0
+muscle.extensor_carpi_radialis_brevis	Extensor carpi radialis brevis	L1 R1 M0		bp3d-4.0
+muscle.extensor_carpi_radialis_longus	Extensor carpi radialis longus	L1 R1 M0		bp3d-4.0
+muscle.extensor_digiti_minimi	Extensor digiti minimi	L1 R1 M0		bp3d-4.0
+muscle.extensor_digitorum	Extensor digitorum	L1 R1 M0		bp3d-4.0
+muscle.extensor_indicis	Extensor indicis	L1 R1 M0		bp3d-4.0
+muscle.extensor_pollicis_brevis	Extensor pollicis brevis	L1 R1 M0		bp3d-4.0
+muscle.extensor_pollicis_longus	Extensor pollicis longus	L1 R1 M0		bp3d-4.0
+muscle.flexor_carpi_radialis	Flexor carpi radialis	L1 R1 M0		bp3d-4.0
+muscle.flexor_digitorum_profundus	Flexor digitorum profundus	L1 R1 M0		bp3d-4.0
+muscle.flexor_pollicis_longus	Flexor pollicis longus	L1 R1 M0		bp3d-4.0
+muscle.infraspinatus	Infraspinatus	L1 R1 M0		bp3d-4.0
+muscle.opponens_pollicis	Opponens pollicis	L1 R1 M0		bp3d-4.0
+muscle.palmaris_longus	Palmaris longus	L1 R1 M0		bp3d-4.0
+muscle.pronator_quadratus	Pronator quadratus	L1 R1 M0		bp3d-4.0
+muscle.subscapularis	Subscapularis	L1 R1 M0		bp3d-4.0
+muscle.supinator	Supinator	L1 R1 M0		bp3d-4.0
+muscle.supraspinatus	Supraspinatus	L1 R1 M0		bp3d-4.0
+muscle.teres_major	Teres major	L1 R1 M0		bp3d-4.0
+muscle.teres_minor	Teres minor	L1 R1 M0		bp3d-4.0
+muscle.dorsal_interossei_of_hand	Dorsal interossei of hand	L1 R1 M0		bp3d-4.0
+muscle.lumbricals_of_hand	Lumbricals of hand	L1 R1 M0		bp3d-4.0
+muscle.palmar_interossei_of_hand	Palmar interossei of hand	L1 R1 M0		bp3d-4.0
+muscle.lumbar_rotator	Lumbar rotator	L1 R1 M0		bp3d-4.0
+muscle.cervical_rotator	Cervical rotator	L1 R1 M0		bp3d-4.0
+muscle.thoracic_rotator	Thoracic rotator	L0 R0 M1		bp3d-4.0
+muscle.iliocostalis_cervicis	Iliocostalis cervicis	L1 R1 M0		bp3d-4.0
+muscle.iliocostalis_lumborum	Iliocostalis lumborum	L1 R1 M0		bp3d-4.0
+muscle.iliocostalis_thoracis	Iliocostalis thoracis	L1 R1 M0		bp3d-4.0
+muscle.levator_scapulae	Levator scapulae	L1 R1 M0		bp3d-4.0
+muscle.longissimus_capitis	Longissimus capitis	L1 R1 M0		bp3d-4.0
+muscle.longissimus_cervicis	Longissimus cervicis	L1 R1 M0		bp3d-4.0
+muscle.longissimus_thoracis	Longissimus thoracis	L1 R1 M0		bp3d-4.0
+muscle.rhomboid_major	Rhomboid major	L1 R1 M0		bp3d-4.0
+muscle.rhomboid_minor	Rhomboid minor	L1 R1 M0		bp3d-4.0
+muscle.semispinalis_capitis	Semispinalis capitis	L1 R1 M0		bp3d-4.0
+muscle.semispinalis_cervicis	Semispinalis cervicis	L1 R1 M0		bp3d-4.0
+muscle.semispinalis_thoracis	Semispinalis thoracis	L1 R1 M0		bp3d-4.0
+muscle.serratus_posterior_inferior	Serratus posterior inferior	L1 R1 M0		bp3d-4.0
+muscle.serratus_posterior_superior	Serratus posterior superior	L1 R1 M0		bp3d-4.0
+muscle.spinalis	Spinalis	L0 R0 M1		bp3d-4.0
+muscle.spinalis_thoracis	Spinalis thoracis	L1 R1 M0		bp3d-4.0
+muscle.splenius_capitis	Splenius capitis	L1 R1 M0		bp3d-4.0
+muscle.splenius_cervicis	Splenius cervicis	L1 R1 M0		bp3d-4.0
+muscle.lateral_lumbar_intertransversarius	Lateral lumbar intertransversarius	L0 R0 M1		bp3d-4.0
+muscle.medial_lumbar_intertransversarius	Medial lumbar intertransversarius	L0 R0 M1		bp3d-4.0
+muscle.interspinalis_thoracis	Interspinalis thoracis	L1 R1 M0		bp3d-4.0
+muscle.trapezius	Trapezius	L3 R3 M0	transverse part, ascending part, descending part	bp3d-4.0
+muscle.digastric	Digastric	L3 R2 M0		bp3d-4.0
+muscle.longus_colli	Longus colli	L3 R0 M0	inferior oblique part, superior oblique part, vertical intermediate part	bp3d-4.0
+muscle.platysma	Platysma	L1 R1 M0		bp3d-4.0
+muscle.geniohyoid	Geniohyoid	L1 R1 M0		bp3d-4.0
+muscle.longus_capitis	Longus capitis	L1 R1 M0		bp3d-4.0
+muscle.mylohyoid	Mylohyoid	L1 R1 M0		bp3d-4.0
+muscle.obliquus_capitis_inferior	Obliquus capitis inferior	L1 R1 M0		bp3d-4.0
+muscle.obliquus_capitis_superior	Obliquus capitis superior	L1 R1 M0		bp3d-4.0
+muscle.omohyoid	Omohyoid	L1 R1 M0		bp3d-4.0
+muscle.rectus_capitis_anterior	Rectus capitis anterior	L1 R1 M0		bp3d-4.0
+muscle.rectus_capitis_posterior_major	Rectus capitis posterior major	L1 R1 M0		bp3d-4.0
+muscle.rectus_capitis_posterior_minor	Rectus capitis posterior minor	L1 R1 M0		bp3d-4.0
+muscle.rectus_capitis_lateralis	Rectus capitis lateralis	L1 R1 M0		bp3d-4.0
+muscle.scalenus_anterior	Scalenus anterior	L1 R1 M0		bp3d-4.0
+muscle.scalenus_medius	Scalenus medius	L1 R1 M0		bp3d-4.0
+muscle.scalenus_posterior	Scalenus posterior	L1 R1 M0		bp3d-4.0
+muscle.sternocleidomastoid	Sternocleidomastoid	L1 R1 M0		bp3d-4.0
+muscle.sternohyoid	Sternohyoid	L1 R1 M0		bp3d-4.0
+muscle.sternothyroid	Sternothyroid	L1 R1 M0		bp3d-4.0
+muscle.stylohyoid	Stylohyoid	L1 R1 M0		bp3d-4.0
+muscle.thyrohyoid	Thyrohyoid	L1 R1 M0		bp3d-4.0
+muscle.genioglossus	Genioglossus	L1 R1 M0		bp3d-4.0
+muscle.hyoglossus	Hyoglossus	L1 R1 M0		bp3d-4.0
+muscle.inferior_pharyngeal_constrictor	Inferior pharyngeal constrictor	L1 R1 M0		bp3d-4.0
+muscle.levator_veli_palatini	Levator veli palatini	L1 R1 M0		bp3d-4.0
+muscle.middle_pharyngeal_constrictor	Middle pharyngeal constrictor	L1 R1 M0		bp3d-4.0
+muscle.palatopharyngeus	Palatopharyngeus	L1 R1 M0		bp3d-4.0
+muscle.salpingopharyngeus	Salpingopharyngeus	L1 R1 M0		bp3d-4.0
+muscle.stylopharyngeus	Stylopharyngeus	L1 R1 M0		bp3d-4.0
+muscle.superior_pharyngeal_constrictor	Superior pharyngeal constrictor	L1 R1 M0		bp3d-4.0
+muscle.tensor_veli_palatini	Tensor veli palatini	L1 R1 M0		bp3d-4.0
+muscle.uvular	Uvular	L0 R0 M1		bp3d-4.0
+bone.hyoid_bone	Hyoid bone	L0 R0 M2		bp3d-4.0
+muscle.aryepiglotticus	Aryepiglotticus	L1 R1 M0		bp3d-4.0
+muscle.lateral_crico_arytenoid	Lateral crico-arytenoid	L1 R1 M0		bp3d-4.0
+muscle.oblique_arytenoid	Oblique arytenoid	L1 R1 M0		bp3d-4.0
+muscle.cricothyroid	Cricothyroid	L2 R2 M0	oblique part, straight part	bp3d-4.0
+muscle.posterior_crico_arytenoid	Posterior crico-arytenoid	L1 R1 M0		bp3d-4.0
+muscle.thyro_arytenoid	Thyro-arytenoid	L2 R2 M0		bp3d-4.0
+muscle.vocalis	Vocalis	L1 R1 M0		bp3d-4.0
+muscle.transverse_arytenoid	Transverse arytenoid	L0 R0 M1		bp3d-4.0
+muscle.diaphragm	Diaphragm	L0 R0 M1		bp3d-4.0
+bone.hip_bone	Hip bone	L1 R1 M0		bp3d-4.0
+bone.xiphoid_process	Xiphoid process	L0 R0 M1		bp3d-4.0
+bone.tenth_thoracic_vertebra	Tenth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.eleventh_thoracic_vertebra	Eleventh thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.twelfth_thoracic_vertebra	Twelfth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.first_lumbar_vertebra	First lumbar vertebra	L0 R0 M1		bp3d-4.0
+bone.first_thoracic_vertebra	First thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.second_lumbar_vertebra	Second lumbar vertebra	L0 R0 M1		bp3d-4.0
+bone.second_thoracic_vertebra	Second thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.third_cervical_vertebra	Third cervical vertebra	L0 R0 M1		bp3d-4.0
+bone.third_lumbar_vertebra	Third lumbar vertebra	L0 R0 M1		bp3d-4.0
+bone.third_thoracic_vertebra	Third thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.fourth_cervical_vertebra	Fourth cervical vertebra	L0 R0 M1		bp3d-4.0
+bone.fourth_lumbar_vertebra	Fourth lumbar vertebra	L0 R0 M1		bp3d-4.0
+bone.fourth_thoracic_vertebra	Fourth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.fifth_cervical_vertebra	Fifth cervical vertebra	L0 R0 M1		bp3d-4.0
+bone.fifth_lumbar_vertebra	Fifth lumbar vertebra	L0 R0 M1		bp3d-4.0
+bone.fifth_thoracic_vertebra	Fifth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.sixth_cervical_vertebra	Sixth cervical vertebra	L0 R0 M1		bp3d-4.0
+bone.sixth_thoracic_vertebra	Sixth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.seventh_cervical_vertebra	Seventh cervical vertebra	L0 R0 M1		bp3d-4.0
+bone.seventh_thoracic_vertebra	Seventh thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.eighth_thoracic_vertebra	Eighth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.ninth_thoracic_vertebra	Ninth thoracic vertebra	L0 R0 M1		bp3d-4.0
+bone.atlas	Atlas (C1)	L0 R0 M1		bp3d-4.0
+bone.axis	Axis (C2)	L0 R0 M1		bp3d-4.0
+bone.body_of_sternum	Body of sternum	L0 R0 M1		bp3d-4.0
+bone.distal_phalanx_of_second_toe	Distal phalanx of second toe	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_third_toe	Distal phalanx of third toe	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_fourth_toe	Distal phalanx of fourth toe	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_big_toe	Distal phalanx of big toe	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_index_finger	Distal phalanx of index finger	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_little_finger	Distal phalanx of little finger	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_little_toe	Distal phalanx of little toe	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_middle_finger	Distal phalanx of middle finger	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_ring_finger	Distal phalanx of ring finger	L1 R1 M0		bp3d-4.0
+bone.distal_phalanx_of_thumb	Distal phalanx of thumb	L1 R1 M0		bp3d-4.0
+bone.ethmoid	Ethmoid bone	L0 R0 M1		bp3d-4.0
+bone.frontal_bone	Frontal bone	L0 R0 M1		bp3d-4.0
+bone.tenth_rib	Tenth rib	L1 R1 M0		bp3d-4.0
+bone.eleventh_rib	Eleventh rib	L1 R1 M0		bp3d-4.0
+bone.twelfth_rib	Twelfth rib	L1 R1 M0		bp3d-4.0
+bone.first_rib	First rib	L1 R1 M0		bp3d-4.0
+bone.second_rib	Second rib	L1 R1 M0		bp3d-4.0
+bone.third_rib	Third rib	L1 R1 M0		bp3d-4.0
+bone.fourth_rib	Fourth rib	L1 R1 M0		bp3d-4.0
+bone.fifth_rib	Fifth rib	L1 R1 M0		bp3d-4.0
+bone.sixth_rib	Sixth rib	L1 R1 M0		bp3d-4.0
+bone.seventh_rib	Seventh rib	L1 R1 M0		bp3d-4.0
+bone.eighth_rib	Eighth rib	L1 R1 M0		bp3d-4.0
+bone.ninth_rib	Ninth rib	L1 R1 M0		bp3d-4.0
+bone.clavicle	Clavicle	L1 R1 M0		bp3d-4.0
+bone.first_metacarpal_bone	First metacarpal bone	L1 R1 M0		bp3d-4.0
+bone.first_metatarsal_bone	First metatarsal bone	L1 R1 M0		bp3d-4.0
+bone.second_metacarpal_bone	Second metacarpal bone	L1 R1 M0		bp3d-4.0
+bone.second_metatarsal_bone	Second metatarsal bone	L1 R1 M0		bp3d-4.0
+bone.third_metacarpal_bone	Third metacarpal bone	L1 R1 M0		bp3d-4.0
+bone.third_metatarsal_bone	Third metatarsal bone	L1 R1 M0		bp3d-4.0
+bone.fourth_metacarpal_bone	Fourth metacarpal bone	L1 R1 M0		bp3d-4.0
+bone.fourth_metatarsal_bone	Fourth metatarsal bone	L1 R1 M0		bp3d-4.0
+bone.fifth_metacarpal_bone	Fifth metacarpal bone	L1 R1 M0		bp3d-4.0
+bone.fifth_metatarsal_bone	Fifth metatarsal bone	L1 R1 M0		bp3d-4.0
+bone.calcaneus	Calcaneus	L1 R1 M0		bp3d-4.0
+bone.capitate	Capitate	L1 R1 M0		bp3d-4.0
+bone.cuboid_bone	Cuboid bone	L1 R1 M0		bp3d-4.0
+bone.femur	Femur	L1 R1 M0		bp3d-4.0
+bone.fibula	Fibula	L1 R1 M0		bp3d-4.0
+bone.hamate	Hamate	L1 R1 M0		bp3d-4.0
+bone.humerus	Humerus	L1 R1 M0		bp3d-4.0
+bone.inferior_nasal_concha	Inferior nasal concha	L1 R1 M0		bp3d-4.0
+bone.intermediate_cuneiform_bone	Intermediate cuneiform bone	L1 R1 M0		bp3d-4.0
+bone.lacrimal_bone	Lacrimal bone	L1 R1 M0		bp3d-4.0
+bone.sesamoid_bone_of_foot	Sesamoid bone of foot	L2 R2 M0		bp3d-4.0
+bone.lateral_cuneiform_bone	Lateral cuneiform bone	L1 R1 M0		bp3d-4.0
+bone.lunate	Lunate	L1 R1 M0		bp3d-4.0
+bone.maxilla	Maxilla	L1 R1 M0		bp3d-4.0
+bone.medial_cuneiform_bone	Medial cuneiform bone	L1 R1 M0		bp3d-4.0
+bone.nasal_bone	Nasal bone	L1 R1 M0		bp3d-4.0
+bone.palatine_bone	Palatine bone	L1 R1 M0		bp3d-4.0
+bone.parietal_bone	Parietal bone	L1 R1 M0		bp3d-4.0
+bone.patella	Patella	L1 R1 M0		bp3d-4.0
+bone.pisiform	Pisiform	L1 R1 M0		bp3d-4.0
+bone.radius	Radius	L1 R1 M0		bp3d-4.0
+bone.scaphoid	Scaphoid	L1 R1 M0		bp3d-4.0
+bone.scapula	Scapula	L1 R1 M0		bp3d-4.0
+bone.talus	Talus	L1 R1 M0		bp3d-4.0
+bone.temporal_bone	Temporal bone	L1 R1 M0		bp3d-4.0
+bone.tibia	Tibia	L1 R1 M0		bp3d-4.0
+bone.trapezium	Trapezium	L1 R1 M0		bp3d-4.0
+bone.trapezoid	Trapezoid	L1 R1 M0		bp3d-4.0
+bone.triquetral	Triquetral	L1 R1 M0		bp3d-4.0
+bone.ulna	Ulna	L1 R1 M0		bp3d-4.0
+bone.zygomatic_bone	Zygomatic bone	L1 R1 M0		bp3d-4.0
+bone.mandible	Mandible	L0 R0 M1		bp3d-4.0
+bone.manubrium	Manubrium	L0 R0 M1		bp3d-4.0
+bone.middle_phalanx_of_ring_finger	Middle phalanx of ring finger	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_second_toe	Middle phalanx of second toe	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_third_toe	Middle phalanx of third toe	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_fourth_toe	Middle phalanx of fourth toe	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_index_finger	Middle phalanx of index finger	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_little_finger	Middle phalanx of little finger	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_little_toe	Middle phalanx of little toe	L1 R1 M0		bp3d-4.0
+bone.middle_phalanx_of_middle_finger	Middle phalanx of middle finger	L1 R1 M0		bp3d-4.0
+bone.navicular_bone_of_foot	Navicular bone of foot	L1 R1 M0		bp3d-4.0
+bone.occipital_bone	Occipital bone	L0 R0 M1		bp3d-4.0
+bone.proximal_phalanx_of_big_toe	Proximal phalanx of big toe	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_third_toe	Proximal phalanx of third toe	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_fourth_toe	Proximal phalanx of fourth toe	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_index_finger	Proximal phalanx of index finger	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_little_finger	Proximal phalanx of little finger	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_little_toe	Proximal phalanx of little toe	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_middle_finger	Proximal phalanx of middle finger	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_ring_finger	Proximal phalanx of ring finger	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_thumb	Proximal phalanx of thumb	L1 R1 M0		bp3d-4.0
+bone.proximal_phalanx_of_second_toe	Proximal phalanx of second toe	L1 R1 M0		bp3d-4.0
+bone.sacrum	Sacrum	L0 R0 M1		bp3d-4.0
+bone.sphenoid_bone	Sphenoid bone	L0 R0 M1		bp3d-4.0
+bone.vomer	Vomer	L0 R0 M1		bp3d-4.0
+muscle.latissimus_dorsi	Latissimus dorsi	L1 R1 M0		bp3d-3.0
+muscle.rectus_abdominis	Rectus abdominis	L1 R1 M0		bp3d-3.0
+muscle.internal_oblique	Internal oblique	L1 R1 M0		bp3d-3.0
+muscle.transversus_abdominis	Transversus abdominis	L1 R1 M0		bp3d-3.0
+muscle.quadratus_lumborum	Quadratus lumborum	L1 R1 M0		bp3d-3.0
+muscle.orbicularis_oculi	Orbicularis oculi	L2 R2 M0	orbital part, palpebral part	bp3d-3.0
+muscle.corrugator_supercilii	Corrugator supercilii	L1 R1 M0		bp3d-3.0
+muscle.levator_labii_superioris_alaeque_nasi	Levator labii superioris alaeque nasi	L1 R1 M0		bp3d-3.0
+muscle.levator_labii_superioris	Levator labii superioris	L1 R1 M0		bp3d-3.0
+muscle.zygomaticus_major	Zygomaticus major	L1 R1 M0		bp3d-3.0
+muscle.zygomaticus_minor	Zygomaticus minor	L1 R1 M0		bp3d-3.0
+muscle.depressor_labii_inferioris	Depressor labii inferioris	L1 R1 M0		bp3d-3.0
+muscle.levator_anguli_oris	Levator anguli oris	L1 R1 M0		bp3d-3.0
+muscle.mentalis	Mentalis	L1 R1 M0		bp3d-3.0
+muscle.depressor_anguli_oris	Depressor anguli oris	L1 R1 M0		bp3d-3.0
+muscle.buccinator	Buccinator	L1 R1 M0		bp3d-3.0
+muscle.risorius	Risorius	L1 R1 M0		bp3d-3.0
+muscle.orbicularis_oris	Orbicularis oris	L0 R0 M1		bp3d-3.0
+muscle.masseter	Masseter	L2 R2 M0	superficial part, deep part	bp3d-3.0
+muscle.temporalis	Temporalis	L1 R1 M0		bp3d-3.0
+muscle.medial_pterygoid	Medial pterygoid	L1 R1 M0		bp3d-3.0
+muscle.lateral_pterygoid	Lateral pterygoid	L2 R2 M0	lower head, upper head	bp3d-3.0
+muscle.nasalis	Nasalis	L1 R1 M0		bp3d-3.0
+muscle.procerus	Procerus	L1 R1 M0		bp3d-3.0

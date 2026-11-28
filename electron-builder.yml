@@ -1,0 +1,26 @@
+# IMPORTANT: appId and productName must never change between versions,
+# otherwise Windows treats an update as a different app and progress
+# (stored in %APPDATA%\AnatomyViz) would not be found.
+appId: com.anatomyviz.app
+productName: AnatomyViz
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - package.json
+asarUnpack: []
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  artifactName: AnatomyViz-Setup-${version}.${ext}
+  shortcutName: AnatomyViz
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+publish: null

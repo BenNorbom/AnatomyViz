@@ -1,0 +1,82 @@
+// Progress data model shared by main (storage) and renderer (logic).
+// Keys are STABLE structure ids (derived from FMA concept ids), never mesh ids,
+// so model/content updates never orphan a user's progress.
+
+export const CURRENT_SCHEMA_VERSION = 1
+
+export type Skill = 'identify' | 'locate' | 'facts'
+
+/** Serialized ts-fsrs card (dates stored as ISO strings). */
+export interface StoredCard {
+  due: string
+  stability: number
+  difficulty: number
+  elapsed_days: number
+  scheduled_days: number
+  learning_steps: number
+  reps: number
+  lapses: number
+  state: number
+  last_review?: string
+}
+
+export interface ItemProgress {
+  card: StoredCard
+  seen: number
+  correct: number
+  lastResult: boolean
+  lastSeen: string
+}
+
+export interface LessonProgress {
+  completedAt: string
+  bestScore: number // 0..1
+  attempts: number
+}
+
+export interface Settings {
+  medSchoolStart: string // YYYY-MM-DD
+  nameItMode: 'typed' | 'choice'
+  newPerDay: number
+}
+
+export interface ProgressData {
+  schemaVersion: number
+  createdAt: string
+  updatedAt: string
+  settings: Settings
+  /** key = `${structureId}:${skill}` */
+  items: Record<string, ItemProgress>
+  lessons: Record<string, LessonProgress>
+  notes: Record<string, string>
+  /** YYYY-MM-DD -> number of answers that day (for streaks) */
+  activity: Record<string, number>
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  medSchoolStart: '2027-07-26',
+  nameItMode: 'typed',
+  newPerDay: 15
+}
+
+export function emptyProgress(now = new Date()): ProgressData {
+  const iso = now.toISOString()
+  return {
+    schemaVersion: CURRENT_SCHEMA_VERSION,
+    createdAt: iso,
+    updatedAt: iso,
+    settings: { ...DEFAULT_SETTINGS },
+    items: {},
+    lessons: {},
+    notes: {},
+    activity: {}
+  }
+}
+
+export interface LoadResult {
+  data: ProgressData
+  /** true when the file was written by a NEWER app version: we must not overwrite it. */
+  readOnly: boolean
+  warning?: string
+  path: string
+}

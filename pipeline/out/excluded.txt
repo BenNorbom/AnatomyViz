@@ -1,0 +1,3 @@
+FJ1450M	FMA21930	External anal sphincter	FMA-subtree
+FJ2543	FMA21930	External anal sphincter	FMA-subtree
+FJ2548	FMA21930	External anal sphincter	FMA-subtree
