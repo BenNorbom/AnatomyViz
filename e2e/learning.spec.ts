@@ -52,9 +52,13 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
   await waitFor3D(page)
 
   let shots = 0
-  for (let guard = 0; guard < 30; guard++) {
+  for (let guard = 0; guard < 40; guard++) {
     const prompt = (await page.locator('.quiz .prompt').textContent()) ?? ''
-    if (prompt.startsWith('Name the highlighted')) {
+    if (prompt.startsWith('Which nerve')) {
+      const label = await page.evaluate(() => (window as any).__nerveAnswer())
+      if (shots < 3) await page.screenshot({ path: path.join(SHOTS, '15b-nerve.png') }), shots++
+      await page.locator('.choices button', { hasText: label }).first().click()
+    } else if (prompt.startsWith('Name the highlighted')) {
       // answer honestly using the highlighted structure's name via debug hook
       const name = await page.evaluate(() => (window as any).__highlightedName?.() ?? '')
       await page.getByPlaceholder('Type the name…').fill(name || 'unknown')

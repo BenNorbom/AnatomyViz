@@ -3,10 +3,13 @@ import { Viewer, type Pin, type StyleFn, type ViewerHandle } from '../viewer/Vie
 import { MESHES, STRUCTURES, matcher, meshesOf, sidesOf, type Side } from '../data/catalog'
 import { useApp } from '../state/store'
 import type { View } from '@shared/curriculum'
+import { FACTS } from '@shared/facts'
+import { nerveLabel } from '../ui/FactsCard'
 
 export type Question =
   | { type: 'find'; id: string }
   | { type: 'name'; id: string; side: Side }
+  | { type: 'nerve'; id: string; side: Side }
   | { type: 'pins'; items: { id: string; side: Side }[] }
 
 export interface DrillResult {
@@ -35,12 +38,20 @@ export function buildQuestions(ids: string[], opts: { perStructure?: boolean; co
     for (const id of pool) {
       qs.push({ type: 'find', id })
       qs.push({ type: 'name', id, side: pickSide(id) })
+      if (FACTS[id]) qs.push({ type: 'nerve', id, side: pickSide(id) })
     }
   } else {
     const n = opts.count ?? 15
     for (let i = 0; i < n; i++) {
       const id = pool[i % pool.length]
-      qs.push(Math.random() < 0.5 ? { type: 'find', id } : { type: 'name', id, side: pickSide(id) })
+      const r = Math.random()
+      qs.push(
+        FACTS[id] && r < 0.25
+          ? { type: 'nerve', id, side: pickSide(id) }
+          : r < 0.62
+            ? { type: 'find', id }
+            : { type: 'name', id, side: pickSide(id) }
+      )
     }
   }
   const out = shuffle(qs)
@@ -83,7 +94,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   const targetFiles = useMemo(() => {
     if (!q) return []
     if (q.type === 'find') return []
-    if (q.type === 'name') return meshesOf(q.id, q.side)
+    if (q.type === 'name' || q.type === 'nerve') return meshesOf(q.id, q.side)
     return []
   }, [q])
 
@@ -121,7 +132,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
       const v = viewer.current
       if (!v) return
       await v.whenReady()
-      if (q.type === 'name') {
+      if (q.type === 'name' || q.type === 'nerve') {
         const best = v.bestView(targetFiles, view)
         await v.focus(targetFiles, best, true, 2.2)
       } else if (q.type === 'pins') {
@@ -140,6 +151,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   useEffect(() => {
     const w = window as any
     w.__highlightedName = () => (q?.type === 'name' ? STRUCTURES[q.id].fmaName : '')
+    w.__nerveAnswer = () => (q?.type === 'nerve' ? nerveLabel(q.id) : '')
     w.__pinOrder = () => (q?.type === 'pins' ? q.items.map((it) => STRUCTURES[it.id].name) : [])
   }, [q])
 
@@ -182,6 +194,24 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
           }
     )
   }
+  // ---- Nerve (fact) question ----
+  const nerveChoices = useMemo(() => {
+    if (!q || q.type !== 'nerve') return []
+    const correct = nerveLabel(q.id)
+    const fromPool = shuffle(pool.filter((id) => FACTS[id]).map(nerveLabel))
+    const fromAll = shuffle(Object.keys(FACTS).map(nerveLabel))
+    const opts: string[] = []
+    for (const l of [...fromPool, ...fromAll]) if (l !== correct && !opts.includes(l) && opts.length < 3) opts.push(l)
+    return shuffle([correct, ...opts])
+  }, [q, pool])
+  const submitNerve = (label: string) => {
+    if (!q || q.type !== 'nerve' || feedback) return
+    const ok = label === nerveLabel(q.id)
+    answer(q.id, 'facts', ok, elapsed())
+    finishQuestion(ok)
+    setFeedback({ ok, text: (ok ? 'Correct — ' : 'Not quite. ') + STRUCTURES[q.id].name + ': ' + FACTS[q.id].n, correctFiles: targetFiles })
+  }
+
   const choices = useMemo(() => {
     if (!q || q.type !== 'name') return []
     const others = shuffle(pool.filter((id) => id !== q.id)).slice(0, 3)
@@ -273,6 +303,18 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
               <div className="prompt">
                 Click the <b>{STRUCTURES[q.id].name}</b>
                 <span className="muted small"> (either side) — rotate with left-drag, pan with right-drag, zoom with the wheel</span>
+              </div>
+            </>
+          )}
+          {q.type === 'nerve' && (
+            <>
+              <div className="prompt">Which nerve supplies the highlighted muscle?</div>
+              <div className="choices">
+                {nerveChoices.map((l) => (
+                  <button key={l} disabled={!!feedback} onClick={() => submitNerve(l)} style={{ textAlign: 'left' }}>
+                    {l}
+                  </button>
+                ))}
               </div>
             </>
           )}

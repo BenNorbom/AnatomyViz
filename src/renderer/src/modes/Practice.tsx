@@ -18,7 +18,7 @@ export function dueQuestions(p: ProgressData, max = 20, now = new Date()): Quest
     if (!STRUCTURES[id]) continue
     const sides = sidesOf(id)
     const side = sides[Math.floor(Math.random() * sides.length)]
-    qs.push(skill === 'locate' ? { type: 'find', id } : { type: 'name', id, side })
+    qs.push(skill === 'locate' ? { type: 'find', id } : skill === 'facts' ? { type: 'nerve', id, side } : { type: 'name', id, side })
   }
   return qs
 }

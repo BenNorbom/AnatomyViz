@@ -3,6 +3,7 @@ import { CURRICULUM } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
 import { MESHES, STRUCTURES, STRUCTURE_LIST, meshesOf, sourceNote } from '../data/catalog'
 import { useApp } from '../state/store'
+import { FactsCard } from '../ui/FactsCard'
 
 export function Explore() {
   const viewer = useRef<ViewerHandle>(null)
@@ -93,6 +94,7 @@ export function Explore() {
             {s.parts.length > 0 && <div className="small">Parts in this model: {s.parts.join(', ')}</div>}
             {s.synonyms.length > 0 && <div className="small muted">Also called: {s.synonyms.join(', ')}</div>}
             {sourceNote(s) && <div className="small muted">{sourceNote(s)}</div>}
+            <FactsCard id={s.id} />
             <div className="row">
               <button onClick={() => setHidden(new Set([...hidden, s.id]))}>Hide</button>
               <button onClick={() => setIsolated(new Set([s.id, ...STRUCTURE_LIST.filter((x) => x.system === 'bone').map((x) => x.id)]))}>Isolate</button>

@@ -5,6 +5,7 @@ import { STRUCTURES, meshesOf, sidesOf, sourceNote } from '../data/catalog'
 import { useApp } from '../state/store'
 import { Drill, buildQuestions, type DrillResult } from './Drill'
 import { mastery } from '../learning/scheduler'
+import { FactsCard } from '../ui/FactsCard'
 
 const PASS = 0.8
 
@@ -196,7 +197,8 @@ function Tour({ lesson, onExit, onPractice }: { lesson: Lesson; onExit(): void; 
             </div>
             {s.parts.length > 0 && <div className="muted small">Parts in this model: {s.parts.join(', ')}</div>}
             {sourceNote(s) && <div className="muted small">{sourceNote(s)}</div>}
-            <div className="muted small">FMA: {s.concepts.join(', ')}</div>
+            <FactsCard id={s.id} compact />
+            <div className="muted small" style={{ marginTop: 6 }}>FMA: {s.concepts.join(', ')}</div>
           </div>
         )}
       </div>

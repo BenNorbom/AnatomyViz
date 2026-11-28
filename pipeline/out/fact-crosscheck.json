@@ -1,0 +1,1017 @@
+{
+ "muscle.trapezius": {
+  "status": "AGREE",
+  "ours": "Spinal accessory nerve (CN XI) (motor); C3–C4 (pain and proprioception)",
+  "wiki": "Accessory nerve (motor); cervical spinal nerves C3 and C4 (motor and sensation)"
+ },
+ "muscle.latissimus_dorsi": {
+  "status": "AGREE",
+  "ours": "Thoracodorsal nerve (C6–C8)",
+  "wiki": "Thoracodorsal nerve (C6, C7, C8)"
+ },
+ "muscle.levator_scapulae": {
+  "status": "AGREE",
+  "ours": "Dorsal scapular nerve (C5) and cervical spinal nerves (C3–C4)",
+  "wiki": "Cervical nerve (C3, C4) and dorsal scapular nerve (C5)"
+ },
+ "muscle.rhomboid_major": {
+  "status": "AGREE",
+  "ours": "Dorsal scapular nerve (C4–C5)",
+  "wiki": "Dorsal scapular nerve (C5)"
+ },
+ "muscle.rhomboid_minor": {
+  "status": "AGREE",
+  "ours": "Dorsal scapular nerve (C4–C5)",
+  "wiki": "Dorsal scapular nerve (C4–5)"
+ },
+ "muscle.serratus_posterior_superior": {
+  "status": "AGREE",
+  "ours": "Second to fifth intercostal nerves",
+  "wiki": "2nd through 5th intercostal nerves"
+ },
+ "muscle.serratus_posterior_inferior": {
+  "status": "AGREE",
+  "ours": "Anterior rami of T9–T12 (intercostal and subcostal nerves)",
+  "wiki": "Intercostal nerves T9 through T12"
+ },
+ "muscle.splenius_capitis": {
+  "status": "AGREE",
+  "ours": "Posterior rami of cervical spinal nerves",
+  "wiki": "Posterior ramus of spinal nerves C3 and C4"
+ },
+ "muscle.splenius_cervicis": {
+  "status": "AGREE",
+  "ours": "Posterior rami of cervical spinal nerves",
+  "wiki": "Posterior rami of the lower Cervical spinal nerves"
+ },
+ "muscle.iliocostalis_lumborum": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.iliocostalis_thoracis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.iliocostalis_cervicis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.longissimus_thoracis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.longissimus_cervicis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.longissimus_capitis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.spinalis_thoracis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior branch of spinal nerve"
+ },
+ "muscle.semispinalis_thoracis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Greater occipital nerve"
+ },
+ "muscle.semispinalis_cervicis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Greater occipital nerve"
+ },
+ "muscle.semispinalis_capitis": {
+  "status": "MISMATCH",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Greater occipital nerve"
+ },
+ "muscle.cervical_rotator": {
+  "status": "AGREE",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior rami of spinal nerves"
+ },
+ "muscle.thoracic_rotator": {
+  "status": "AGREE",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior rami of spinal nerves"
+ },
+ "muscle.lumbar_rotator": {
+  "status": "AGREE",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior rami of spinal nerves"
+ },
+ "muscle.interspinalis_thoracis": {
+  "status": "AGREE",
+  "ours": "Posterior rami of spinal nerves",
+  "wiki": "Posterior rami of spinal nerves"
+ },
+ "muscle.lateral_lumbar_intertransversarius": {
+  "status": "AGREE",
+  "ours": "Anterior rami of lumbar spinal nerves",
+  "wiki": "Ventral rami and dorsal rami of spinal nerves"
+ },
+ "muscle.medial_lumbar_intertransversarius": {
+  "status": "AGREE",
+  "ours": "Posterior rami of lumbar spinal nerves",
+  "wiki": "Ventral rami and dorsal rami of spinal nerves"
+ },
+ "muscle.rectus_capitis_posterior_major": {
+  "status": "AGREE",
+  "ours": "Suboccipital nerve (posterior ramus of C1)",
+  "wiki": "Dorsal ramus of C1 (suboccipital nerve), sub-occipital nerve"
+ },
+ "muscle.rectus_capitis_posterior_minor": {
+  "status": "AGREE",
+  "ours": "Suboccipital nerve (posterior ramus of C1)",
+  "wiki": "Branch of the dorsal primary division of the suboccipital nerve"
+ },
+ "muscle.obliquus_capitis_superior": {
+  "status": "AGREE",
+  "ours": "Suboccipital nerve (posterior ramus of C1)",
+  "wiki": "Suboccipital nerve"
+ },
+ "muscle.obliquus_capitis_inferior": {
+  "status": "AGREE",
+  "ours": "Suboccipital nerve (posterior ramus of C1)",
+  "wiki": "Suboccipital nerve"
+ },
+ "muscle.pectoralis_major": {
+  "status": "AGREE",
+  "ours": "Lateral and medial pectoral nerves (clavicular head C5–C6; sternocostal head C7, C8, T1)",
+  "wiki": "Lateral pectoral nerve and medial pectoral nerve; Clavicular head: C5 and C6; Sternocostal head: C7, C8 and T1"
+ },
+ "muscle.pectoralis_minor": {
+  "status": "AGREE",
+  "ours": "Medial pectoral nerve (C8, T1)",
+  "wiki": "Medial pectoral nerve (C8)"
+ },
+ "muscle.subclavius": {
+  "status": "AGREE",
+  "ours": "Nerve to subclavius (C5–C6)",
+  "wiki": "Subclavian nerve"
+ },
+ "muscle.serratus_anterior": {
+  "status": "AGREE",
+  "ours": "Long thoracic nerve (C5–C7)",
+  "wiki": "Long thoracic nerve (from roots of brachial plexus C5-C7)"
+ },
+ "muscle.deltoid": {
+  "status": "AGREE",
+  "ours": "Axillary nerve (C5–C6)",
+  "wiki": "Axillary nerve"
+ },
+ "muscle.supraspinatus": {
+  "status": "AGREE",
+  "ours": "Suprascapular nerve (C4–C6)",
+  "wiki": "Suprascapular nerve"
+ },
+ "muscle.infraspinatus": {
+  "status": "AGREE",
+  "ours": "Suprascapular nerve (C5–C6)",
+  "wiki": "Suprascapular nerve"
+ },
+ "muscle.teres_minor": {
+  "status": "AGREE",
+  "ours": "Axillary nerve (C5–C6)",
+  "wiki": "Axillary nerve (C5-C6)"
+ },
+ "muscle.subscapularis": {
+  "status": "AGREE",
+  "ours": "Upper and lower subscapular nerves (C5–C7)",
+  "wiki": "Upper subscapular nerve, lower subscapular nerve (C5, C6)"
+ },
+ "muscle.teres_major": {
+  "status": "AGREE",
+  "ours": "Lower subscapular nerve (C5–C7)",
+  "wiki": "Lower subscapular nerve (segmental levels C5 and C6)"
+ },
+ "muscle.biceps_brachii": {
+  "status": "AGREE",
+  "ours": "Musculocutaneous nerve (C5–C7)",
+  "wiki": "Musculocutaneous nerve (C5–C7)"
+ },
+ "muscle.brachialis": {
+  "status": "AGREE",
+  "ours": "Musculocutaneous nerve (C5–C6); lateral part also receives a branch of the radial nerve (C7)",
+  "wiki": "Musculocutaneous nerve (C5-C7) and radial nerve (C5, C6)"
+ },
+ "muscle.coracobrachialis": {
+  "status": "AGREE",
+  "ours": "Musculocutaneous nerve (C5–C7)",
+  "wiki": "Musculocutaneous nerve (C5, C6, and C7)"
+ },
+ "muscle.triceps_brachii": {
+  "status": "AGREE",
+  "ours": "Radial nerve (C6–C8)",
+  "wiki": "Radial nerve"
+ },
+ "muscle.anconeus": {
+  "status": "AGREE",
+  "ours": "Radial nerve (C7–T1)",
+  "wiki": "Radial nerve (C5, C6, C7, C8, and T1)"
+ },
+ "muscle.pronator_teres": {
+  "status": "AGREE",
+  "ours": "Median nerve (C6–C7)",
+  "wiki": "Median nerve"
+ },
+ "muscle.flexor_carpi_radialis": {
+  "status": "AGREE",
+  "ours": "Median nerve (C6–C7)",
+  "wiki": "Median nerve"
+ },
+ "muscle.palmaris_longus": {
+  "status": "AGREE",
+  "ours": "Median nerve (C7–C8)",
+  "wiki": "Median nerve"
+ },
+ "muscle.flexor_carpi_ulnaris": {
+  "status": "AGREE",
+  "ours": "Ulnar nerve (C7–C8)",
+  "wiki": "Muscular branches of ulnar nerve (from C8 and T1)"
+ },
+ "muscle.flexor_digitorum_superficialis": {
+  "status": "AGREE",
+  "ours": "Median nerve (C7, C8, T1)",
+  "wiki": "Median nerve"
+ },
+ "muscle.flexor_digitorum_profundus": {
+  "status": "AGREE",
+  "ours": "Medial part (digits 4–5): ulnar nerve (C8, T1). Lateral part (digits 2–3): anterior interosseous nerve, from median nerve (C8, T1)",
+  "wiki": "Lateral part of the muscle by median (anterior interosseous), medial (ulnar) part of the muscle by muscular branches of ulnar"
+ },
+ "muscle.flexor_pollicis_longus": {
+  "status": "AGREE",
+  "ours": "Anterior interosseous nerve, from median nerve (C8, T1)",
+  "wiki": "Anterior interosseous nerve (branch of median nerve) (C8, T1)"
+ },
+ "muscle.pronator_quadratus": {
+  "status": "AGREE",
+  "ours": "Anterior interosseous nerve, from median nerve (C8, T1)",
+  "wiki": "Median nerve (anterior interosseous nerve)"
+ },
+ "muscle.brachioradialis": {
+  "status": "AGREE",
+  "ours": "Radial nerve (C5–C7)",
+  "wiki": "Radial nerve (C5–C8 & T1)"
+ },
+ "muscle.extensor_carpi_radialis_longus": {
+  "status": "AGREE",
+  "ours": "Radial nerve (C6–C7)",
+  "wiki": "Radial nerve"
+ },
+ "muscle.extensor_carpi_radialis_brevis": {
+  "status": "AGREE",
+  "ours": "Deep branch of radial nerve (C7–C8)",
+  "wiki": "Deep branch of the radial nerve"
+ },
+ "muscle.extensor_digitorum": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Posterior interosseous nerve"
+ },
+ "muscle.extensor_digiti_minimi": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Posterior interosseous nerve (C7, 8)"
+ },
+ "muscle.extensor_carpi_ulnaris": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Posterior interosseous nerve"
+ },
+ "muscle.supinator": {
+  "status": "AGREE",
+  "ours": "Deep branch of radial nerve (C7–C8)",
+  "wiki": "Deep branch of the radial nerve"
+ },
+ "muscle.abductor_pollicis_longus": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Radial nerve; C8, T1"
+ },
+ "muscle.extensor_pollicis_brevis": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Posterior interosseous nerve"
+ },
+ "muscle.extensor_pollicis_longus": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Posterior interosseous nerve (branching from the radial nerve)"
+ },
+ "muscle.extensor_indicis": {
+  "status": "AGREE",
+  "ours": "Posterior interosseous nerve, from radial nerve (C7–C8)",
+  "wiki": "Posterior interosseous nerve"
+ },
+ "muscle.abductor_pollicis_brevis": {
+  "status": "AGREE",
+  "ours": "Recurrent (thenar) branch of median nerve (C8, T1)",
+  "wiki": "Recurrent branch of the median nerve"
+ },
+ "muscle.flexor_pollicis_brevis": {
+  "status": "AGREE",
+  "ours": "Superficial head: recurrent branch of median nerve (C8, T1). Deep head: deep branch of ulnar nerve",
+  "wiki": "Recurrent branch of the median nerve, deep branch of ulnar nerve (medial head)"
+ },
+ "muscle.opponens_pollicis": {
+  "status": "AGREE",
+  "ours": "Recurrent (thenar) branch of median nerve (C8, T1)",
+  "wiki": "Recurrent branch of the median nerve"
+ },
+ "muscle.adductor_pollicis": {
+  "status": "AGREE",
+  "ours": "Deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Deep branch of the ulnar nerve (T1)"
+ },
+ "muscle.abductor_digiti_minimi_of_hand": {
+  "status": "AGREE",
+  "ours": "Deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Deep branch of ulnar nerve"
+ },
+ "muscle.flexor_digiti_minimi_brevis_of_hand": {
+  "status": "AGREE",
+  "ours": "Deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Deep branch of ulnar nerve"
+ },
+ "muscle.opponens_digiti_minimi_of_hand": {
+  "status": "AGREE",
+  "ours": "Deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Deep branch of ulnar nerve (C8 and T1)"
+ },
+ "muscle.lumbricals_of_hand": {
+  "status": "AGREE",
+  "ours": "1st and 2nd: median nerve. 3rd and 4th: deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Third and fourth deep branch of ulnar nerve, first and second median nerve"
+ },
+ "muscle.dorsal_interossei_of_hand": {
+  "status": "AGREE",
+  "ours": "Deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Deep branch of ulnar nerve"
+ },
+ "muscle.palmar_interossei_of_hand": {
+  "status": "AGREE",
+  "ours": "Deep branch of ulnar nerve (C8, T1)",
+  "wiki": "Deep branch of ulnar nerve"
+ },
+ "muscle.external_intercostal": {
+  "status": "AGREE",
+  "ours": "Intercostal nerves",
+  "wiki": "Intercostal nerves"
+ },
+ "muscle.internal_intercostal": {
+  "status": "AGREE",
+  "ours": "Intercostal nerves",
+  "wiki": "Intercostal nerves"
+ },
+ "muscle.innermost_intercostal": {
+  "status": "AGREE",
+  "ours": "Intercostal nerves",
+  "wiki": "Intercostal nerves"
+ },
+ "muscle.transversus_thoracis": {
+  "status": "AGREE",
+  "ours": "Intercostal nerves",
+  "wiki": "Intercostal nerves"
+ },
+ "muscle.diaphragm": {
+  "status": "AGREE",
+  "ours": "Phrenic nerves (C3–C5) (motor)",
+  "wiki": "Phrenic and lower intercostal nerves"
+ },
+ "muscle.external_oblique": {
+  "status": "AGREE",
+  "ours": "Thoraco-abdominal nerves (T7–T11) and subcostal nerve (T12)",
+  "wiki": "Thoraco-abdominal nerves (T7-11) and subcostal nerve (T12)"
+ },
+ "muscle.internal_oblique": {
+  "status": "AGREE",
+  "ours": "Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12), first lumbar nerve (L1)",
+  "wiki": "Thoracoabdominal nn. (T7-T11), subcostal n. (T12), iliohypogastric n. (L1) and ilioinguinal n. (L1)"
+ },
+ "muscle.transversus_abdominis": {
+  "status": "AGREE",
+  "ours": "Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12), first lumbar nerve (L1)",
+  "wiki": "Thoracoabdominal nn. (T6-T11), Subcostal n. (T12), iliohypogastric nerve (L1), and ilioinguinal nerve (L1)"
+ },
+ "muscle.rectus_abdominis": {
+  "status": "AGREE",
+  "ours": "Thoraco-abdominal nerves (T7–T11) and subcostal nerve (T12)",
+  "wiki": "Segmentally by thoraco-abdominal nerves (T7 to T11) and subcostal (T12)"
+ },
+ "muscle.psoas_major": {
+  "status": "AGREE",
+  "ours": "Anterior rami of lumbar nerves (L1–L3)",
+  "wiki": "Lumbar plexus via anterior branches of L1–L3 nerves"
+ },
+ "muscle.iliacus": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L4)",
+  "wiki": "Femoral nerve"
+ },
+ "muscle.quadratus_lumborum": {
+  "status": "AGREE",
+  "ours": "Anterior rami of T12 and L1–L4",
+  "wiki": "The twelfth thoracic and first through fourth ventral rami of lumbar nerves (T<sub>12</sub>, L<sub>1</sub>-L<sub>4</sub>)"
+ },
+ "muscle.obturator_internus": {
+  "status": "AGREE",
+  "ours": "Nerve to obturator internus (L5, S1)",
+  "wiki": "Nerve to obturator internus (L5, S1, S2)"
+ },
+ "muscle.piriformis": {
+  "status": "AGREE",
+  "ours": "Branches of anterior rami of S1–S2",
+  "wiki": "Nerve to the piriformis (L5, S1, and S2)"
+ },
+ "muscle.coccygeus": {
+  "status": "AGREE",
+  "ours": "Branches of S4 and S5 spinal nerves",
+  "wiki": "Pudendal nerve; sacral nerves: S4, S5 or S3-S4"
+ },
+ "muscle.pubococcygeus": {
+  "status": "AGREE",
+  "ours": "Nerve to levator ani (branches of S4), inferior anal (rectal) nerve, coccygeal plexus",
+  "wiki": "S2 Pubococcygeus and iliococcygeus: *levator ani nerve (S4) *inferior rectal nerve from pudendal nerve (S3, S4) *coccygeal plexus Puborectalis: *S3, S4 *levator ani nerve"
+ },
+ "muscle.puborectalis": {
+  "status": "AGREE",
+  "ours": "Nerve to levator ani (branches of S4), inferior anal (rectal) nerve, coccygeal plexus",
+  "wiki": "S2 Pubococcygeus and iliococcygeus: *levator ani nerve (S4) *inferior rectal nerve from pudendal nerve (S3, S4) *coccygeal plexus Puborectalis: *S3, S4 *levator ani nerve"
+ },
+ "muscle.iliococcygeus": {
+  "status": "AGREE",
+  "ours": "Nerve to levator ani (branches of S4), inferior anal (rectal) nerve, coccygeal plexus",
+  "wiki": "S2 Pubococcygeus and iliococcygeus: *levator ani nerve (S4) *inferior rectal nerve from pudendal nerve (S3, S4) *coccygeal plexus Puborectalis: *S3, S4 *levator ani nerve"
+ },
+ "muscle.gluteus_maximus": {
+  "status": "AGREE",
+  "ours": "Inferior gluteal nerve (L5, S1, S2)",
+  "wiki": "Inferior gluteal nerve (L5, S1 and S2 nerve roots)"
+ },
+ "muscle.gluteus_medius": {
+  "status": "AGREE",
+  "ours": "Superior gluteal nerve (L5, S1)",
+  "wiki": "Superior gluteal nerve (L4, L5, S1 nerve roots)"
+ },
+ "muscle.gluteus_minimus": {
+  "status": "AGREE",
+  "ours": "Superior gluteal nerve (L5, S1)",
+  "wiki": "Superior gluteal nerve (L4, L5, S1 nerve roots)"
+ },
+ "muscle.tensor_fasciae_latae": {
+  "status": "AGREE",
+  "ours": "Superior gluteal nerve (L5, S1)",
+  "wiki": "Superior gluteal nerve (L4, L5, S1)"
+ },
+ "muscle.gemellus_superior": {
+  "status": "NO SOURCE",
+  "ours": "Nerve to obturator internus (L5, S1)",
+  "wiki": ""
+ },
+ "muscle.gemellus_inferior": {
+  "status": "NO SOURCE",
+  "ours": "Nerve to quadratus femoris (L5, S1)",
+  "wiki": ""
+ },
+ "muscle.quadratus_femoris": {
+  "status": "AGREE",
+  "ours": "Nerve to quadratus femoris (L5, S1)",
+  "wiki": "Nerve to quadratus femoris (L4-S1)"
+ },
+ "muscle.sartorius": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L3)",
+  "wiki": "Femoral nerve (sometimes from the intermediate cutaneous nerve of thigh)"
+ },
+ "muscle.rectus_femoris": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L4)",
+  "wiki": "Femoral nerve"
+ },
+ "muscle.vastus_lateralis": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L4)",
+  "wiki": "Femoral nerve"
+ },
+ "muscle.vastus_medialis": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L4)",
+  "wiki": "Femoral nerve"
+ },
+ "muscle.vastus_intermedius": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L4)",
+  "wiki": "Femoral nerve"
+ },
+ "muscle.pectineus": {
+  "status": "AGREE",
+  "ours": "Femoral nerve (L2–L3); may receive a branch of the obturator nerve",
+  "wiki": "Femoral nerve, sometimes obturator nerve"
+ },
+ "muscle.adductor_longus": {
+  "status": "AGREE",
+  "ours": "Obturator nerve, anterior branch (L2–L4)",
+  "wiki": "Anterior branch of obturator nerve"
+ },
+ "muscle.adductor_brevis": {
+  "status": "AGREE",
+  "ours": "Obturator nerve (L2–L4)",
+  "wiki": "Obturator nerve"
+ },
+ "muscle.adductor_magnus": {
+  "status": "AGREE",
+  "ours": "Adductor part: obturator nerve (L2–L4). Hamstring part: tibial division of sciatic nerve (L4)",
+  "wiki": "Posterior branch of obturator nerve (adductor) and sciatic nerve (hamstring)"
+ },
+ "muscle.adductor_minimus": {
+  "status": "AGREE",
+  "ours": "Obturator nerve",
+  "wiki": "Obturator and tibial nerves"
+ },
+ "muscle.gracilis": {
+  "status": "AGREE",
+  "ours": "Obturator nerve (L2–L3)",
+  "wiki": "Anterior branch of obturator nerve"
+ },
+ "muscle.obturator_externus": {
+  "status": "AGREE",
+  "ours": "Obturator nerve (L3–L4)",
+  "wiki": "Posterior branch of obturator nerve (third and fourth lumbar nerves)"
+ },
+ "muscle.biceps_femoris": {
+  "status": "AGREE",
+  "ours": "Long head: tibial division of sciatic nerve (L5, S1, S2). Short head: common fibular division (L5, S1, S2)",
+  "wiki": "Long head: tibial nerve; short head: common fibular nerve"
+ },
+ "muscle.semitendinosus": {
+  "status": "AGREE",
+  "ours": "Tibial division of sciatic nerve (L5, S1, S2)",
+  "wiki": "Sciatic (tibial, L5, S1, S2)"
+ },
+ "muscle.semimembranosus": {
+  "status": "AGREE",
+  "ours": "Tibial division of sciatic nerve (L5, S1, S2)",
+  "wiki": "Tibial part of sciatic nerve ; (L5, S1 and S2)"
+ },
+ "muscle.tibialis_anterior": {
+  "status": "AGREE",
+  "ours": "Deep fibular nerve (L4–L5)",
+  "wiki": "Deep fibular (peroneal) nerve (L5)"
+ },
+ "muscle.extensor_hallucis_longus": {
+  "status": "AGREE",
+  "ours": "Deep fibular nerve (L5, S1)",
+  "wiki": "Deep fibular nerve, L5 (L4-S1)"
+ },
+ "muscle.extensor_digitorum_longus": {
+  "status": "AGREE",
+  "ours": "Deep fibular nerve (L5, S1)",
+  "wiki": "Deep fibular nerve"
+ },
+ "muscle.fibularis_tertius": {
+  "status": "AGREE",
+  "ours": "Deep fibular nerve (L5, S1)",
+  "wiki": "Deep fibular nerve"
+ },
+ "muscle.fibularis_longus": {
+  "status": "AGREE",
+  "ours": "Superficial fibular nerve (L5, S1, S2)",
+  "wiki": "Superficial fibular nerve"
+ },
+ "muscle.fibularis_brevis": {
+  "status": "AGREE",
+  "ours": "Superficial fibular nerve (L5, S1, S2)",
+  "wiki": "Superficial fibular nerve"
+ },
+ "muscle.gastrocnemius": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (S1–S2)",
+  "wiki": "Tibial nerve from the sciatic, specifically, nerve roots S1–S2"
+ },
+ "muscle.soleus": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (S1–S2)",
+  "wiki": "Tibial nerve, specifically, nerve roots L<sub>5</sub>–S<sub>2</sub>"
+ },
+ "muscle.plantaris": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (S1–S2)",
+  "wiki": "Tibial nerve from anterior rami of S1-S2"
+ },
+ "muscle.popliteus": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (L4, L5, S1)",
+  "wiki": "Tibial nerve"
+ },
+ "muscle.flexor_hallucis_longus": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (S2–S3)",
+  "wiki": "Tibial nerve, S2 and S3"
+ },
+ "muscle.flexor_digitorum_longus": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (S2–S3)",
+  "wiki": "Tibial nerve"
+ },
+ "muscle.tibialis_posterior": {
+  "status": "AGREE",
+  "ours": "Tibial nerve (L4–L5)",
+  "wiki": "Tibial nerve"
+ },
+ "muscle.extensor_hallucis_brevis": {
+  "status": "AGREE",
+  "ours": "Deep fibular nerve (L5, S1)",
+  "wiki": "Deep fibular nerve"
+ },
+ "muscle.abductor_hallucis": {
+  "status": "AGREE",
+  "ours": "Medial plantar nerve (S2–S3)",
+  "wiki": "Medial plantar nerve"
+ },
+ "muscle.flexor_digitorum_brevis": {
+  "status": "AGREE",
+  "ours": "Medial plantar nerve (S2–S3)",
+  "wiki": "Medial plantar nerve"
+ },
+ "muscle.abductor_digiti_minimi_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Lateral plantar nerve"
+ },
+ "muscle.flexor_accessorius": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Lateral plantar nerve (S1, 2)"
+ },
+ "muscle.first_lumbrical_of_foot": {
+  "status": "AGREE",
+  "ours": "Medial plantar nerve (S2–S3)",
+  "wiki": "Medial and lateral plantar nerves (S3)"
+ },
+ "muscle.second_lumbrical_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Medial and lateral plantar nerves (S3)"
+ },
+ "muscle.third_lumbrical_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Medial and lateral plantar nerves (S3)"
+ },
+ "muscle.fourth_lumbrical_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Medial and lateral plantar nerves (S3)"
+ },
+ "muscle.flexor_hallucis_brevis": {
+  "status": "AGREE",
+  "ours": "Medial plantar nerve (S2–S3)",
+  "wiki": "Medial plantar nerve"
+ },
+ "muscle.adductor_hallucis": {
+  "status": "AGREE",
+  "ours": "Deep branch of lateral plantar nerve (S2–S3)",
+  "wiki": "Lateral plantar nerve"
+ },
+ "muscle.flexor_digiti_minimi_brevis_of_foot": {
+  "status": "AGREE",
+  "ours": "Superficial branch of lateral plantar nerve (S2–S3)",
+  "wiki": "Superficial branch of lateral plantar nerve"
+ },
+ "muscle.first_plantar_interosseous_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Lateral plantar nerve"
+ },
+ "muscle.second_plantar_interosseous_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Lateral plantar nerve"
+ },
+ "muscle.third_plantar_interosseous_of_foot": {
+  "status": "AGREE",
+  "ours": "Lateral plantar nerve (S2–S3)",
+  "wiki": "Lateral plantar nerve"
+ },
+ "muscle.orbicularis_oculi": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Temporal (orbital, palpebral) and zygomatic (lacrimal) branches of facial nerve"
+ },
+ "muscle.corrugator_supercilii": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Facial nerve"
+ },
+ "muscle.procerus": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Temporal branch of the facial nerve"
+ },
+ "muscle.nasalis": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Buccal branch of the facial nerve"
+ },
+ "muscle.levator_labii_superioris_alaeque_nasi": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Buccal branch of facial nerve"
+ },
+ "muscle.levator_labii_superioris": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Buccal branch of the facial nerve (C.N. VII)"
+ },
+ "muscle.zygomaticus_major": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Zygomatic and buccal branches of the facial nerve"
+ },
+ "muscle.zygomaticus_minor": {
+  "status": "MISMATCH",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Buccal branch"
+ },
+ "muscle.levator_anguli_oris": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Buccal branches of the facial nerve"
+ },
+ "muscle.risorius": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Buccal branch of the facial nerve"
+ },
+ "muscle.buccinator": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII), buccal branches. (The buccal nerve of CN V3 is sensory to the cheek only.)",
+  "wiki": "Buccal branch of the facial nerve (VII cranial nerve)"
+ },
+ "muscle.orbicularis_oris": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Cranial nerve VII, buccal branch"
+ },
+ "muscle.depressor_anguli_oris": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Marginal mandibular branch of the facial nerve"
+ },
+ "muscle.depressor_labii_inferioris": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Marginal mandibular branch of the facial nerve"
+ },
+ "muscle.mentalis": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Mandibular branch of facial nerve"
+ },
+ "muscle.platysma": {
+  "status": "AGREE",
+  "ours": "Cervical branch of the facial nerve (CN VII)",
+  "wiki": "Cervical branch of the facial nerve"
+ },
+ "muscle.masseter": {
+  "status": "AGREE",
+  "ours": "Masseteric nerve, from mandibular nerve (CN V3)",
+  "wiki": "Mandibular nerve (V3)"
+ },
+ "muscle.temporalis": {
+  "status": "AGREE",
+  "ours": "Deep temporal nerves, from mandibular nerve (CN V3)",
+  "wiki": "Deep temporal nerves, branches of the anterior division of the mandibular nerve (V3)"
+ },
+ "muscle.medial_pterygoid": {
+  "status": "AGREE",
+  "ours": "Nerve to medial pterygoid, from mandibular nerve (CN V3)",
+  "wiki": "Mandibular nerve via nerve to medial pterygoid"
+ },
+ "muscle.lateral_pterygoid": {
+  "status": "AGREE",
+  "ours": "Nerve to lateral pterygoid, from mandibular nerve (CN V3)",
+  "wiki": "Lateral pterygoid nerve from mandibular nerve"
+ },
+ "muscle.sternocleidomastoid": {
+  "status": "AGREE",
+  "ours": "Spinal accessory nerve (CN XI) (motor); C2–C3 (pain and proprioception)",
+  "wiki": "Motor: spinal accessory nerve; sensory: cervical plexus; Proprioceptive: ventral primary rami of C2 and C3"
+ },
+ "muscle.scalenus_anterior": {
+  "status": "AGREE",
+  "ours": "Anterior rami of cervical spinal nerves (C4–C6)",
+  "wiki": "Cervical nerves (C3-C8)"
+ },
+ "muscle.scalenus_medius": {
+  "status": "NO SOURCE",
+  "ours": "Anterior rami of cervical spinal nerves",
+  "wiki": null
+ },
+ "muscle.scalenus_posterior": {
+  "status": "AGREE",
+  "ours": "Anterior rami of cervical spinal nerves (C7–C8)",
+  "wiki": "Cervical nerves (C3-C8)"
+ },
+ "muscle.longus_colli": {
+  "status": "AGREE",
+  "ours": "Anterior rami of C2–C6",
+  "wiki": "C2&ndash;C6"
+ },
+ "muscle.longus_capitis": {
+  "status": "AGREE",
+  "ours": "Anterior rami of C1–C3",
+  "wiki": "C1-C3"
+ },
+ "muscle.rectus_capitis_anterior": {
+  "status": "AGREE",
+  "ours": "Branches from the loop between C1 and C2",
+  "wiki": "Ventral primary rami of spinal nerves C1-2"
+ },
+ "muscle.rectus_capitis_lateralis": {
+  "status": "AGREE",
+  "ours": "Branches from the loop between C1 and C2",
+  "wiki": "C1, C2"
+ },
+ "muscle.digastric": {
+  "status": "AGREE",
+  "ours": "Anterior belly: nerve to mylohyoid (CN V3). Posterior belly: facial nerve (CN VII)",
+  "wiki": "Anterior belly - mandibular division (V3) of the trigeminal (CN V) via the mylohyoid nerve; posterior belly - facial nerve (CN VII)"
+ },
+ "muscle.stylohyoid": {
+  "status": "AGREE",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Facial nerve (CN VII)"
+ },
+ "muscle.mylohyoid": {
+  "status": "AGREE",
+  "ours": "Nerve to mylohyoid, from inferior alveolar nerve (CN V3)",
+  "wiki": "Mylohyoid nerve, from inferior alveolar branch of mandibular nerve"
+ },
+ "muscle.geniohyoid": {
+  "status": "AGREE",
+  "ours": "C1 via the hypoglossal nerve",
+  "wiki": "C1 via the hypoglossal nerve"
+ },
+ "muscle.sternohyoid": {
+  "status": "AGREE",
+  "ours": "Ansa cervicalis (C1–C3)",
+  "wiki": "C1-C3 by a branch of ansa cervicalis"
+ },
+ "muscle.omohyoid": {
+  "status": "AGREE",
+  "ours": "Ansa cervicalis (C1–C3)",
+  "wiki": "Ansa cervicalis (C1-C3)"
+ },
+ "muscle.sternothyroid": {
+  "status": "AGREE",
+  "ours": "Ansa cervicalis (C2–C3)",
+  "wiki": "Ansa cervicalis"
+ },
+ "muscle.thyrohyoid": {
+  "status": "AGREE",
+  "ours": "C1 via the hypoglossal nerve",
+  "wiki": "First cervical nerve (C1) via hypoglossal nerve"
+ },
+ "muscle.levator_palpebrae_superioris": {
+  "status": "AGREE",
+  "ours": "Oculomotor nerve (CN III); its smooth-muscle part (superior tarsal muscle) is sympathetic",
+  "wiki": "Superior division of oculomotor nerve"
+ },
+ "muscle.superior_rectus": {
+  "status": "AGREE",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Oculomotor nerve"
+ },
+ "muscle.inferior_rectus": {
+  "status": "AGREE",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Inferior branch of oculomotor nerve"
+ },
+ "muscle.medial_rectus": {
+  "status": "AGREE",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Inferior division of the oculomotor nerve"
+ },
+ "muscle.lateral_rectus": {
+  "status": "AGREE",
+  "ours": "Abducent nerve (CN VI)",
+  "wiki": "Abducens nerve"
+ },
+ "muscle.superior_oblique": {
+  "status": "AGREE",
+  "ours": "Trochlear nerve (CN IV)",
+  "wiki": "Trochlear nerve"
+ },
+ "muscle.inferior_oblique": {
+  "status": "AGREE",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Oculomotor nerve"
+ },
+ "muscle.superior_pharyngeal_constrictor": {
+  "status": "AGREE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus",
+  "wiki": "Pharyngeal plexus of vagus nerve"
+ },
+ "muscle.middle_pharyngeal_constrictor": {
+  "status": "AGREE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus",
+  "wiki": "Pharyngeal plexus of vagus nerve"
+ },
+ "muscle.inferior_pharyngeal_constrictor": {
+  "status": "AGREE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus, plus external and recurrent laryngeal nerves",
+  "wiki": "Pharyngeal plexus of vagus nerve, recurrent laryngeal nerve and superior laryngeal nerve"
+ },
+ "muscle.stylopharyngeus": {
+  "status": "AGREE",
+  "ours": "Glossopharyngeal nerve (CN IX), the only pharyngeal muscle it supplies",
+  "wiki": "Glossopharyngeal nerve (CN IX)"
+ },
+ "muscle.salpingopharyngeus": {
+  "status": "AGREE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus",
+  "wiki": "Vagus nerve (CN X)"
+ },
+ "muscle.palatopharyngeus": {
+  "status": "AGREE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus",
+  "wiki": "Pharyngeal branch of vagus nerve"
+ },
+ "muscle.levator_veli_palatini": {
+  "status": "AGREE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus",
+  "wiki": "Pharyngeal branch of vagus (CN X)"
+ },
+ "muscle.tensor_veli_palatini": {
+  "status": "AGREE",
+  "ours": "Nerve to medial pterygoid, from mandibular nerve (CN V3); the only palate muscle not supplied by CN X",
+  "wiki": "Mandibular nerve (V<sub>3</sub>)"
+ },
+ "muscle.uvular": {
+  "status": "NO SOURCE",
+  "ours": "Vagus nerve (CN X) via the pharyngeal plexus",
+  "wiki": null
+ },
+ "muscle.genioglossus": {
+  "status": "AGREE",
+  "ours": "Hypoglossal nerve (CN XII)",
+  "wiki": "Hypoglossal nerve"
+ },
+ "muscle.hyoglossus": {
+  "status": "AGREE",
+  "ours": "Hypoglossal nerve (CN XII)",
+  "wiki": "Hypoglossal (CN XII)"
+ },
+ "muscle.cricothyroid": {
+  "status": "AGREE",
+  "ours": "External laryngeal nerve (branch of superior laryngeal nerve, CN X)",
+  "wiki": "External branch of superior laryngeal nerve (branch of the vagus nerve)"
+ },
+ "muscle.posterior_crico_arytenoid": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Recurrent laryngeal nerve branch of the vagus nerve (CN X)"
+ },
+ "muscle.lateral_crico_arytenoid": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Recurrent laryngeal branch of the vagus"
+ },
+ "muscle.transverse_arytenoid": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Recurrent laryngeal branch of the vagus"
+ },
+ "muscle.oblique_arytenoid": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Recurrent laryngeal branch of the vagus"
+ },
+ "muscle.thyro_arytenoid": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Recurrent laryngeal branch of the vagus"
+ },
+ "muscle.vocalis": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Recurrent laryngeal branch of the vagus"
+ },
+ "muscle.aryepiglotticus": {
+  "status": "AGREE",
+  "ours": "Recurrent laryngeal nerve (CN X)",
+  "wiki": "Inferior laryngeal nerve (from the vagus nerve)"
+ }
+}

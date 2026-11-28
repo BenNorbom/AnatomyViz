@@ -9,6 +9,7 @@ A Windows desktop app for learning gross anatomy (bones and muscles) by **seeing
     - **Find it:** click the named structure.
     - **Name it:** type the name of the highlighted structure. Matching is strict: it tolerates typos, but "teres minor" never counts for "teres major".
     - **Pin labeling:** drag names onto numbered pins.
+- **Key facts** for every taught muscle: origin, insertion, action and innervation. Each innervation and attachment is cross-checked against an independent source; every disagreement is reviewed by hand and logged in `src/shared/factReview.ts`, and tests block any unreviewed fact. Drills include "which nerve supplies the highlighted muscle?" questions.
 - **Practice:** daily review uses spaced repetition (FSRS), graded automatically from whether you were right and how fast you answered. You can also drill any lesson or region.
 - **Home:** countdown to your med-school start date, items due, mastery by region.
 
