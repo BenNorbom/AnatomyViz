@@ -25,7 +25,7 @@ test('older build finds, downloads and offers the latest GitHub release', async 
     await page.waitForTimeout(1000)
   }
   await page.screenshot({ path: path.join(SHOTS, '30-update-ready.png') })
-  await expect(status).toContainText('0.3.0 is downloaded and ready to install')
+  await expect(status).toContainText('0.4.0 is downloaded and ready to install')
   await expect(page.getByTestId('update-banner')).toBeVisible()
   await app.close()
 })
