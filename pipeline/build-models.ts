@@ -8,8 +8,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { Document, NodeIO } from '@gltf-transform/core'
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions'
-import { meshopt, weld } from '@gltf-transform/functions'
-import { MeshoptEncoder } from 'meshoptimizer'
+import { meshopt, simplify, weld, getSceneVertexCount, VertexCountMethod } from '@gltf-transform/functions'
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer'
 import { Ontology, CACHE } from './bp3d'
 import {
   EXCLUDED_KEYWORDS,
@@ -30,6 +30,7 @@ const ROOT = path.join(__dirname, '..')
 const OUT_MODELS = path.join(ROOT, 'src/renderer/public/models')
 const OUT_DATA = path.join(ROOT, 'src/renderer/src/data')
 const OUT_PIPE = path.join(__dirname, 'out')
+const SIMPLIFY_ERROR = 0.002
 const V4_DIR = path.join(CACHE, 'obj', 'isa_BP3D_4.0_obj_99')
 
 type V3 = [number, number, number]
@@ -376,6 +377,7 @@ async function main() {
 
   // 6. Write GLBs (one node per mesh, node name = file id)
   await MeshoptEncoder.ready
+  await MeshoptSimplifier.ready
   const io = new NodeIO()
     .registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
     .registerDependencies({ 'meshopt.encoder': MeshoptEncoder })
@@ -393,7 +395,13 @@ async function main() {
       const mesh = doc.createMesh(m.file).addPrimitive(prim)
       scene.addChild(doc.createNode(m.file).setMesh(mesh).setExtras({ structureId: m.structureId }))
     }
-    await doc.transform(weld(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }))
+    // Simplify with a strict per-mesh error bound: 0.2% of each mesh's radius (< 0.5 mm for the largest
+    // muscles, proportionally finer for small ones), so shape and landmarks are preserved.
+    const before = getSceneVertexCount(doc.getRoot().listScenes()[0], VertexCountMethod.RENDER)
+    await doc.transform(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: 0, error: SIMPLIFY_ERROR }))
+    const after = getSceneVertexCount(doc.getRoot().listScenes()[0], VertexCountMethod.RENDER)
+    report.push(`${bundle}: simplified ${before} -> ${after} vertices (error bound ${SIMPLIFY_ERROR * 100}% of each mesh radius)`)
+    await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }))
     const file = path.join(OUT_MODELS, `${bundle}.glb`)
     await io.write(file, doc)
     report.push(`${bundle}.glb: ${(fs.statSync(file).size / 1e6).toFixed(1)} MB`)

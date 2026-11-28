@@ -42,7 +42,7 @@ export function buildQuestions(ids: string[], opts: { perStructure?: boolean; co
     }
   } else {
     const n = opts.count ?? 15
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < n && pool.length; i++) {
       const id = pool[i % pool.length]
       const r = Math.random()
       qs.push(

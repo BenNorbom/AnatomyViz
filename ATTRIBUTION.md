@@ -21,7 +21,7 @@
 ### Changes made to all models
 
 - Converted from OBJ (mm, Z-up) to glTF (m, Y-up).
-- Recentred, welded and meshopt-compressed.
+- Recentred, welded, simplified within a strict error bound (0.2% of each mesh radius, under 0.5 mm for the largest muscles), and meshopt-compressed.
 - Parts grouped into whole muscles using FMA names.
 - Four left/right labels corrected from geometry (listed in `pipeline/out/report.txt`).
 - Skin, the external anal sphincter (a perineal muscle) and all non-musculoskeletal systems are excluded.

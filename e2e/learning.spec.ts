@@ -37,18 +37,7 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
   await page.screenshot({ path: path.join(SHOTS, '10-lessons.png') })
   // Rotator cuff lesson
   const card = page.locator('.card', { hasText: 'Deltoid & rotator cuff' })
-  await card.getByRole('button', { name: 'Start' }).click()
-  await waitFor3D(page)
-  await page.screenshot({ path: path.join(SHOTS, '11-tour-overview.png') })
-  await page.getByRole('button', { name: 'Next →' }).click()
-  await page.waitForTimeout(1200)
-  await page.screenshot({ path: path.join(SHOTS, '12-tour-structure.png') })
-  await page.getByRole('button', { name: /Supraspinatus/ }).click()
-  await page.waitForTimeout(1200)
-  await page.screenshot({ path: path.join(SHOTS, '13-tour-supraspinatus.png') })
-  // jump to the end of the tour and start practice
-  await page.getByRole('button', { name: /Teres major/ }).click()
-  await page.getByRole('button', { name: 'Start practice →' }).click()
+  await card.getByRole('button', { name: 'Practice only' }).click()
   await waitFor3D(page)
 
   let shots = 0

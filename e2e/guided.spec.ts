@@ -1,0 +1,83 @@
+import { test, expect, type Page } from '@playwright/test'
+import fs from 'node:fs'
+import path from 'node:path'
+import { launch, SHOTS, clickFiles } from './helpers'
+
+async function playLesson(page: Page, prefix: string) {
+  await page.waitForSelector('[data-testid="lesson-next"]', { timeout: 120000 })
+  const shot = new Set<string>()
+  const snap = async (kind: string) => {
+    if (shot.has(kind)) return
+    shot.add(kind)
+    await page.waitForTimeout(1300)
+    await page.screenshot({ path: path.join(SHOTS, `${prefix}-${kind}.png`) })
+  }
+  for (let guard = 0; guard < 120; guard++) {
+    const st = await page.evaluate(() => (window as any).__lessonStep?.())
+    if (!st) { await page.waitForTimeout(200); continue }
+    if (st.kind === 'summary') break
+    if (st.kind === 'check') {
+      if (st.type === 'find') {
+        const files = await page.evaluate((id) => (window as any).__filesOfId(id), st.id)
+        await snap('check-find')
+        for (let attempt = 0; attempt < 4; attempt++) {
+          await page.waitForTimeout(900) // let the camera finish gliding
+          await clickFiles(page, files)
+          if (await page.locator('.lesson-card .feedback').count()) break
+        }
+      } else if (st.type === 'name') {
+        const name = await page.evaluate((id) => (window as any).__fmaNameOf(id), st.id)
+        await page.getByPlaceholder('Type the name…').fill(name)
+        await snap('check-name')
+        await page.getByRole('button', { name: 'Check' }).click()
+      } else {
+        const label = await page.evaluate(() => (window as any).__mcAnswer())
+        await snap('check-' + st.type)
+        await page.locator('.lesson-card button.mc', { hasText: label.slice(0, 40) }).first().click()
+      }
+    } else if (st.kind === 'dissect') {
+      if (!st.target) { await page.waitForTimeout(300); continue }
+      const name = await page.evaluate((id) => (window as any).__fmaNameOf(id), st.target)
+      await snap('dissect')
+      await page.getByPlaceholder('Type the name…').fill(name)
+      await page.getByRole('button', { name: 'Check' }).click()
+    } else {
+      await snap(st.kind)
+    }
+    const fb = page.locator('.lesson-card .feedback.bad')
+    if (await fb.count()) console.log('WRONG', st.kind, st.type ?? '', st.id ?? st.target, '→', await fb.textContent())
+    const next = page.getByTestId('lesson-next')
+    await expect(next).toBeEnabled({ timeout: 15000 })
+    await next.click()
+    await page.waitForTimeout(st.kind === 'dissect' ? 900 : 250)
+  }
+  await page.waitForTimeout(800)
+  await page.screenshot({ path: path.join(SHOTS, `${prefix}-summary.png`) })
+  return (await page.locator('.lesson-card h2').textContent()) ?? ''
+}
+
+test('guided muscle lesson: build-up, checks, contrast, dissection → completed', async () => {
+  test.setTimeout(300000)
+  const { app, page, userData, errors } = await launch()
+  await page.getByTestId('nav-lessons').click()
+  await page.locator('.card', { hasText: 'Deltoid & rotator cuff' }).getByRole('button', { name: 'Start' }).click()
+  const result = await playLesson(page, '40-shoulder')
+  console.log('Shoulder lesson:', result)
+  expect(result).toContain('100%')
+  await page.waitForTimeout(1500)
+  await app.close()
+  const saved = JSON.parse(fs.readFileSync(path.join(userData, 'progress.json'), 'utf8'))
+  expect(saved.lessons['ul.shoulder']).toBeTruthy()
+  expect(errors.filter((e) => !/DevTools|Autofill/.test(e))).toEqual([])
+})
+
+test('guided bone lesson: carpals with spatial narration', async () => {
+  test.setTimeout(300000)
+  const { app, page } = await launch()
+  await page.getByTestId('nav-lessons').click()
+  await page.locator('.card', { hasText: 'Carpal bones' }).getByRole('button', { name: 'Start' }).click()
+  const result = await playLesson(page, '50-carpals')
+  console.log('Carpals lesson:', result)
+  expect(result).toContain('100%')
+  await app.close()
+})

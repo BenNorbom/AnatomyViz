@@ -104,3 +104,5 @@ export function sourceNote(s: Structure): string | null {
   const s = STRUCTURE_LIST.find((x) => x.name === name)
   return s ? meshesOf(s.id) : []
 }
+;(globalThis as any).__filesOfId = (id: string) => meshesOf(id)
+;(globalThis as any).__fmaNameOf = (id: string) => STRUCTURES[id]?.fmaName

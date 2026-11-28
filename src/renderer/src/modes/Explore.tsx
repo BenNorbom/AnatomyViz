@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CURRICULUM } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
 import { MESHES, STRUCTURES, STRUCTURE_LIST, meshesOf, sourceNote } from '../data/catalog'
@@ -13,7 +13,6 @@ export function Explore() {
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [isolated, setIsolated] = useState<Set<string> | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
-  const [hover, setHover] = useState<string | null>(null)
   const [query, setQuery] = useState('')
   const [unit, setUnit] = useState<string>('all')
   const notes = useApp((s) => s.progress.notes)
@@ -52,7 +51,6 @@ export function Explore() {
     if (id && fly) viewer.current?.focus(meshesOf(id, 'right').length ? meshesOf(id, 'right') : meshesOf(id), 'anterior', true, 2.4)
   }
   const s = selected ? STRUCTURES[selected] : null
-  const hoverName = hover ? STRUCTURES[MESHES[hover].structureId]?.name : null
 
   return (
     <div className="workspace">
@@ -78,13 +76,7 @@ export function Explore() {
           ))}
         </select>
         <input placeholder="Search structures…" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="list" style={{ flex: 1, overflowY: 'auto', minHeight: 120 }}>
-          {results.map((r) => (
-            <button key={r.id} className={selected === r.id ? 'sel' : ''} onClick={() => select(r.id, true)}>
-              {r.name} <span className="muted small">{r.system}</span>
-            </button>
-          ))}
-        </div>
+        <StructureList results={results} selected={selected} onSelect={(id) => select(id, true)} />
         {s && (
           <div className="card col">
             <h3 style={{ margin: 0 }}>{s.name}</h3>
@@ -116,7 +108,7 @@ export function Explore() {
         )}
       </div>
       <div className="stage">
-        <Viewer ref={viewer} styleFn={styleFn} styleKey={styleKey} onPick={(f) => select(f ? MESHES[f].structureId : null)} onHover={setHover} />
+        <Viewer ref={viewer} styleFn={styleFn} styleKey={styleKey} onPick={(f) => select(f ? MESHES[f].structureId : null)} onHover={emitHover} />
         <div className="toolbar">
           <button onClick={() => viewer.current?.reset()}>Reset view</button>
           <button
@@ -130,8 +122,43 @@ export function Explore() {
           </button>
           <span className="tag">Click a structure to identify it · click "Hide" to peel layers</span>
         </div>
-        {hoverName && <div className="hoverlabel">{hoverName}</div>}
+        <HoverLabel />
       </div>
     </div>
   )
 }
+
+// --- hover label lives in its own tiny component so hovering never re-renders the page ---
+let hoverListener: ((f: string | null) => void) | null = null
+const emitHover = (f: string | null) => hoverListener?.(f)
+function HoverLabel() {
+  const [file, setFile] = useState<string | null>(null)
+  useEffect(() => {
+    hoverListener = setFile
+    return () => {
+      hoverListener = null
+    }
+  }, [])
+  const name = file ? STRUCTURES[MESHES[file]?.structureId]?.name : null
+  return name ? <div className="hoverlabel">{name}</div> : null
+}
+
+const StructureList = memo(function StructureList({
+  results,
+  selected,
+  onSelect
+}: {
+  results: { id: string; name: string; system: string }[]
+  selected: string | null
+  onSelect(id: string): void
+}) {
+  return (
+    <div className="list" style={{ flex: 1, overflowY: 'auto', minHeight: 120 }}>
+      {results.map((r) => (
+        <button key={r.id} className={selected === r.id ? 'sel' : ''} onClick={() => onSelect(r.id)}>
+          {r.name} <span className="muted small">{r.system}</span>
+        </button>
+      ))}
+    </div>
+  )
+})

@@ -22,3 +22,35 @@ export async function waitFor3D(page: Page) {
   await page.waitForFunction(() => !document.querySelector('.loading'), null, { timeout: 120000 })
   await page.waitForTimeout(1500)
 }
+
+/** Click a structure (by mesh files) on the 3D canvas at a point that is actually visible. */
+export async function clickFiles(page: Page, files: string[]) {
+  const pt = await page.evaluate(async (files: string[]) => {
+    const w = window as any
+    const big = files.slice().sort((a, b) => w.__av.registry.get(b).geometry.getAttribute('position').count - w.__av.registry.get(a).geometry.getAttribute('position').count)
+    for (const f of big.slice(0, 3)) {
+      const a = w.__avView.anchors([f])[f]
+      if (!a.visible) continue
+      const c = new w.__av.THREE.Vector3(...a.pos).project(w.__av.camera)
+      const r = (document.querySelector('canvas') as HTMLCanvasElement).getBoundingClientRect()
+      return { x: r.left + ((c.x + 1) / 2) * r.width, y: r.top + ((1 - c.y) / 2) * r.height }
+    }
+    // not visible from here: try the standard views
+    for (const v of ['anterior', 'posterior', 'left', 'right', 'superior', 'inferior']) {
+      await w.__avView.focus([big[0]], v, false, 2.2)
+      w.__avView.controls.current.update(0)
+      w.__av.camera.updateMatrixWorld()
+      const a = w.__avView.anchors([big[0]])[big[0]]
+      if (!a.visible) continue
+      const c = new w.__av.THREE.Vector3(...a.pos).project(w.__av.camera)
+      const r = (document.querySelector('canvas') as HTMLCanvasElement).getBoundingClientRect()
+      return { x: r.left + ((c.x + 1) / 2) * r.width, y: r.top + ((1 - c.y) / 2) * r.height }
+    }
+    return null
+  }, files)
+  if (pt) {
+    await page.waitForTimeout(150)
+    await page.mouse.click(pt.x, pt.y)
+  }
+  return pt
+}

@@ -6,12 +6,13 @@ import { useApp } from '../state/store'
 import { Drill, buildQuestions, type DrillResult } from './Drill'
 import { mastery } from '../learning/scheduler'
 import { FactsCard } from '../ui/FactsCard'
+import { GuidedLesson } from './GuidedLesson'
 
 const PASS = 0.8
 
 export function Lessons({ startLessonId, onStarted }: { startLessonId?: string | null; onStarted?: () => void }) {
   const [active, setActive] = useState<Lesson | null>(null)
-  const [phase, setPhase] = useState<'tour' | 'drill' | 'result'>('tour')
+  const [phase, setPhase] = useState<'guided' | 'dissect' | 'tour' | 'drill' | 'pins' | 'result'>('guided')
   const [result, setResult] = useState<DrillResult | null>(null)
   const progress = useApp((s) => s.progress)
   const completeLesson = useApp((s) => s.completeLesson)
@@ -21,20 +22,31 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
       const l = CURRICULUM.flatMap((u) => u.lessons).find((x) => x.id === startLessonId)
       if (l) {
         setActive(l)
-        setPhase('tour')
+        setPhase('guided')
       }
       onStarted?.()
     }
   }, [startLessonId, onStarted])
 
   const pool = useMemo(() => (active ? active.structures.filter((id) => STRUCTURES[id]) : []), [active])
-  const questions = useMemo(() => (active && phase === 'drill' ? buildQuestions(pool, { perStructure: true }) : []), [active, phase, pool])
+  const questions = useMemo(
+    () =>
+      active && phase === 'drill'
+        ? buildQuestions(pool, { perStructure: true })
+        : active && phase === 'pins'
+          ? buildQuestions(pool, { count: 0 }).filter((q) => q.type === 'pins')
+          : [],
+    [active, phase, pool]
+  )
 
+  if (active && (phase === 'guided' || phase === 'dissect'))
+    return <GuidedLesson key={active.id + phase} dissectOnly={phase === 'dissect'} lesson={active} onExit={() => setActive(null)} onPins={() => setPhase('pins')} onPractice={() => setPhase('drill')} />
   if (active && phase === 'tour') return <Tour lesson={active} onExit={() => setActive(null)} onPractice={() => setPhase('drill')} />
-  if (active && phase === 'drill')
+  if (active && (phase === 'drill' || phase === 'pins'))
     return (
       <Drill
-        title={active.title}
+        key={phase}
+        title={phase === 'pins' ? active.title + ' — pins' : active.title}
         pool={pool}
         view={active.view}
         questions={questions}
@@ -60,7 +72,8 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
               : `You need ${Math.round(PASS * 100)}% to complete the lesson. Review the tour and try again — your answers still count toward review.`}
           </p>
           <div className="row">
-            <button onClick={() => setPhase('tour')}>Tour again</button>
+            <button onClick={() => setPhase('guided')}>Lesson again</button>
+            <button onClick={() => setPhase('tour')}>Quick tour</button>
             <button onClick={() => setPhase('drill')}>Practice again</button>
             <button className="primary" onClick={() => setActive(null)}>
               Back to lessons
@@ -74,7 +87,9 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
   return (
     <div className="page">
       <h1>Lessons</h1>
-      <p className="muted">Each lesson tours a set of structures in 3D, then has you find and name every one, then label them on pins. Score 80% to complete.</p>
+      <p className="muted">
+        <b>Start</b> builds the region up on the skeleton one structure at a time — origins glow green, insertions purple — with quick checks along the way and a dissection at the end. <b>Dissect</b> jumps straight to peeling the region apart; <b>Practice only</b> is a fast mixed drill. Score 80% in the full lesson to complete it.
+      </p>
       {CURRICULUM.map((u) => (
         <div key={u.id} style={{ marginTop: 22 }}>
           <h2>{u.title}</h2>
@@ -97,7 +112,7 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
                       className="primary"
                       onClick={() => {
                         setActive(l)
-                        setPhase('tour')
+                        setPhase('guided')
                       }}
                     >
                       {done ? 'Review' : 'Start'}
@@ -109,6 +124,15 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
                       }}
                     >
                       Practice only
+                    </button>
+                    <button
+                      title="Name the outermost structure to peel it away, layer by layer"
+                      onClick={() => {
+                        setActive(l)
+                        setPhase('dissect')
+                      }}
+                    >
+                      Dissect
                     </button>
                   </div>
                 </div>

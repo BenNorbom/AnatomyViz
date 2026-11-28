@@ -1,4 +1,8 @@
 Meshes: 661 | structures: bones 119, muscles 205 | excluded meshes: 3
+Added by part-of-muscle name rule: FJ1520 Ascending part of right trapezius
+Added by part-of-muscle name rule: FJ1520M Ascending part of left trapezius
+Added by part-of-muscle name rule: FJ1521 Descending part of right trapezius
+Added by part-of-muscle name rule: FJ1521M Descending part of left trapezius
 3.0→4.0 warp: 458 reference pairs; leave-one-out error median 4.1 mm, p90 19.1 mm, max 69.0 mm
   import right latissimus dorsi: local warp error ≈ 4.6 mm (p90 of 8 nearest refs)
   import left latissimus dorsi: local warp error ≈ 4.8 mm (p90 of 8 nearest refs)
@@ -70,8 +74,10 @@ Side-label corrections from geometry: 4
   FJ2754 "Left middle pharyngeal constrictor" at x=-19 mm -> side corrected to right
   FJ2742 "Right middle pharyngeal constrictor" at x=2 mm -> side corrected to left
 Laterality checked on 277 paired structures.
-bones.glb: 3.9 MB
-muscles.glb: 22.2 MB
+bones: simplified 1540938 -> 589932 vertices (error bound 0.2% of each mesh radius)
+bones.glb: 1.9 MB
+muscles: simplified 7847208 -> 1947270 vertices (error bound 0.2% of each mesh radius)
+muscles.glb: 8.4 MB
 
 STRUCTURES:
 muscle.inferior_oblique	Inferior oblique	L1 R1 M0		bp3d-4.0

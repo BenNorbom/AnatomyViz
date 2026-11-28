@@ -2,10 +2,34 @@ import { forwardRef, Suspense, useEffect, useImperativeHandle, useLayoutEffect, 
 import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { CameraControls, Html, useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
+import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-mesh-bvh'
+
+// BVH-accelerated raycasting: hover/click picks and pin-visibility checks become ~100x cheaper.
+;(THREE.BufferGeometry.prototype as any).computeBoundsTree = computeBoundsTree
+;(THREE.BufferGeometry.prototype as any).disposeBoundsTree = disposeBoundsTree
+THREE.Mesh.prototype.raycast = acceleratedRaycast
 import { BOUNDS, MESHES, bboxOf, type MeshInfo, type V3 } from '../data/catalog'
 import type { View } from '@shared/curriculum'
 
-export type StyleMode = 'normal' | 'dim' | 'ghost' | 'highlight' | 'select' | 'good' | 'bad' | 'hidden'
+/**
+ * normal/dim/ghost/hidden: visibility styles. highlight: static yellow; pulse: breathing yellow;
+ * enter: fades in (then pulses); exit: fades out then hides (dissection); select: blue;
+ * origin/insertion: green/purple bone tints for attachments; good/bad: answer feedback.
+ */
+export type StyleMode =
+  | 'normal'
+  | 'dim'
+  | 'ghost'
+  | 'highlight'
+  | 'pulse'
+  | 'enter'
+  | 'exit'
+  | 'select'
+  | 'origin'
+  | 'insertion'
+  | 'good'
+  | 'bad'
+  | 'hidden'
 export type StyleFn = (file: string, info: MeshInfo) => StyleMode
 
 export interface Pin {
@@ -23,6 +47,8 @@ export interface ViewerHandle {
   reset(animate?: boolean): Promise<void>
   /** a point on each target mesh that is visible from the current camera (falls back to the stored anchor) */
   visibleAnchors(files: string[], minSep?: number): Record<string, { pos: V3; visible: boolean }>
+  /** fraction of each group's surface visible from the camera, and what hides the rest */
+  exposure(groups: Record<string, string[]>, samples?: number): Record<string, { exposed: number; occluder?: string; occludedBy: number }>
 }
 
 interface Props {
@@ -41,7 +67,9 @@ const COLORS = {
   select: new THREE.Color('#5aa9ff'),
   good: new THREE.Color('#3ecf8e'),
   bad: new THREE.Color('#ff6b6b'),
-  gray: new THREE.Color('#6d717a')
+  gray: new THREE.Color('#6d717a'),
+  origin: new THREE.Color('#4cc38a'),
+  insertion: new THREE.Color('#a77bf3')
 }
 
 const VIEW_DIR: Record<View, V3> = {
@@ -67,6 +95,7 @@ function Models({ styleFn, styleKey, onPick, onHover, registry }: Props & { regi
         const info = MESHES[file]
         if (!info) return
         mesh.userData.file = file
+        ;(mesh.geometry as any).computeBoundsTree()
         mesh.material = new THREE.MeshStandardMaterial({
           color: info.system === 'bone' ? COLORS.bone : COLORS.muscle,
           roughness: info.system === 'bone' ? 0.75 : 0.6,
@@ -78,14 +107,22 @@ function Models({ styleFn, styleKey, onPick, onHover, registry }: Props & { regi
     }
   }, [bones.scene, muscles.scene, registry])
 
+  // fades: file -> animation; pulses: files whose highlight breathes
+  const anims = useRef(new Map<string, { from: number; to: number; t0: number; dur: number; hideAfter: boolean }>())
+  const pulses = useRef(new Set<string>())
+
   useLayoutEffect(() => {
+    pulses.current.clear()
     for (const [file, mesh] of registry.current) {
       const info = MESHES[file]
       const mode = styleFn(file, info)
+      const prev: StyleMode | undefined = mesh.userData.mode
+      mesh.userData.mode = mode
       const mat = mesh.material as THREE.MeshStandardMaterial
       const base = info.system === 'bone' ? COLORS.bone : COLORS.muscle
-      mesh.visible = mode !== 'hidden'
-      mesh.userData.pickable = mode !== 'hidden' && mode !== 'ghost'
+      const wasShown = prev !== undefined && prev !== 'hidden' && prev !== 'exit'
+      mesh.visible = mode !== 'hidden' && !(mode === 'exit' && !wasShown && !anims.current.has(file))
+      mesh.userData.pickable = mode !== 'hidden' && mode !== 'ghost' && mode !== 'exit'
       mat.transparent = mode === 'ghost'
       mat.opacity = mode === 'ghost' ? 0.1 : 1
       mat.depthWrite = mode !== 'ghost'
@@ -95,12 +132,23 @@ function Models({ styleFn, styleKey, onPick, onHover, registry }: Props & { regi
           mat.color.copy(base).lerp(COLORS.gray, 0.55)
           break
         case 'highlight':
+        case 'pulse':
+        case 'enter':
           mat.color.copy(COLORS.highlight)
           mat.emissive.copy(COLORS.highlight).multiplyScalar(0.25)
+          if (mode !== 'highlight') pulses.current.add(file)
           break
         case 'select':
           mat.color.copy(COLORS.select)
           mat.emissive.copy(COLORS.select).multiplyScalar(0.2)
+          break
+        case 'origin':
+          mat.color.copy(COLORS.origin)
+          mat.emissive.copy(COLORS.origin).multiplyScalar(0.15)
+          break
+        case 'insertion':
+          mat.color.copy(COLORS.insertion)
+          mat.emissive.copy(COLORS.insertion).multiplyScalar(0.15)
           break
         case 'good':
           mat.color.copy(COLORS.good)
@@ -111,10 +159,44 @@ function Models({ styleFn, styleKey, onPick, onHover, registry }: Props & { regi
         default:
           mat.color.copy(base)
       }
+      // fade in newly revealed structures; fade out removed ones (dissection)
+      if (mode === 'enter' && !wasShown) anims.current.set(file, { from: 0, to: 1, t0: performance.now(), dur: 900, hideAfter: false })
+      if (mode === 'exit' && wasShown) anims.current.set(file, { from: 1, to: 0, t0: performance.now(), dur: 700, hideAfter: true })
+      const a = anims.current.get(file)
+      if (a) {
+        mat.transparent = true
+        mat.opacity = a.from
+      }
       mesh.userData.baseEmissive = mat.emissive.clone()
     }
     hovered.current = null
   }, [styleFn, styleKey, registry])
+
+  useFrame(() => {
+    const now = performance.now()
+    for (const [file, a] of anims.current) {
+      const mesh = registry.current.get(file)
+      if (!mesh) continue
+      const mat = mesh.material as THREE.MeshStandardMaterial
+      const k = Math.min(1, (now - a.t0) / a.dur)
+      const e = k * k * (3 - 2 * k)
+      mat.opacity = a.from + (a.to - a.from) * e
+      mat.transparent = true
+      if (k >= 1) {
+        anims.current.delete(file)
+        if (a.hideAfter) mesh.visible = false
+        mat.transparent = false
+        mat.opacity = 1
+      }
+    }
+    if (pulses.current.size) {
+      const s = 0.18 + 0.17 * Math.sin(now / 260)
+      for (const file of pulses.current) {
+        const mesh = registry.current.get(file)
+        if (mesh) (mesh.material as THREE.MeshStandardMaterial).emissive.copy(COLORS.highlight).multiplyScalar(s)
+      }
+    }
+  })
 
   const pickFrom = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
     const hit = e.intersections.find((i) => i.object.visible && i.object.userData.pickable)
@@ -133,12 +215,15 @@ function Models({ styleFn, styleKey, onPick, onHover, registry }: Props & { regi
 
   return (
     <group
-      onPointerMove={(e) => {
-        if (!onHover) return
-        e.stopPropagation()
-        setHover(pickFrom(e))
-      }}
-      onPointerOut={() => onHover && setHover(null)}
+      onPointerMove={
+        onHover
+          ? (e) => {
+              e.stopPropagation()
+              setHover(pickFrom(e))
+            }
+          : undefined
+      }
+      onPointerOut={onHover ? () => setHover(null) : undefined}
       onClick={(e) => {
         if (!onPick || e.delta > 5) return
         e.stopPropagation()
@@ -181,13 +266,13 @@ function Rig({ handleRef, registry }: { handleRef: React.Ref<ViewerHandle>; regi
         mesh.updateWorldMatrix(true, false)
         const centroid = new THREE.Vector3(...info.centroid)
         const cand: { v: THREE.Vector3; d: number }[] = []
-        const step = Math.max(1, Math.floor(pos.count / 400))
+        const step = Math.max(1, Math.floor(pos.count / 250))
         for (let i = 0; i < pos.count; i += step) {
           const v = new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mesh.matrixWorld)
           cand.push({ v, d: v.distanceToSquared(centroid) })
         }
         cand.sort((a, b) => a.d - b.d)
-        for (const { v } of cand.slice(0, 160)) {
+        for (const { v } of cand.slice(0, 60)) {
           if (chosen.some((c) => c.distanceTo(v) < minSep)) continue
           raycaster.set(camPos, v.clone().sub(camPos).normalize())
           const hit = raycaster.intersectObjects(blockers, false)[0]
@@ -222,6 +307,49 @@ function Rig({ handleRef, registry }: { handleRef: React.Ref<ViewerHandle>; regi
       return preferred
     },
     visibleAnchors: anchors,
+    exposure(groups, samples = 48) {
+      // From the current camera: what fraction of each group's surface samples are directly visible,
+      // and which structure hides the most of the rest. Purely geometric, from the model itself.
+      scene.updateMatrixWorld(true)
+      camera.updateMatrixWorld()
+      const blockers = [...registry.current.values()].filter((m) => m.visible && m.userData.pickable)
+      const camPos = camera.getWorldPosition(new THREE.Vector3())
+      const groupOfFile = new Map<string, string>()
+      for (const [g, files] of Object.entries(groups)) for (const f of files) groupOfFile.set(f, g)
+      const out: Record<string, { exposed: number; occluder?: string; occludedBy: number }> = {}
+      for (const [g, files] of Object.entries(groups)) {
+        const meshes = files.map((f) => registry.current.get(f)).filter((m): m is THREE.Mesh => !!m)
+        const total = meshes.reduce((a, m) => a + m.geometry.getAttribute('position').count, 0)
+        let seen = 0
+        let n = 0
+        const blockedBy = new Map<string, number>()
+        for (const mesh of meshes) {
+          mesh.updateWorldMatrix(true, false)
+          const pos = mesh.geometry.getAttribute('position')
+          const k = Math.max(1, Math.round((samples * pos.count) / Math.max(1, total)))
+          const step = Math.max(1, Math.floor(pos.count / k))
+          for (let i = 0; i < pos.count; i += step) {
+            const v = new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mesh.matrixWorld)
+            const dir = v.clone().sub(camPos)
+            const dist = dir.length()
+            raycaster.set(camPos, dir.normalize())
+            raycaster.far = dist + 0.002
+            const hit = raycaster.intersectObjects(blockers, false)[0]
+            n++
+            const hf = hit?.object.userData.file as string | undefined
+            if (!hit || (hf && groupOfFile.get(hf) === g)) seen++
+            else if (hf) {
+              const by = groupOfFile.get(hf) ?? MESHES[hf].structureId
+              blockedBy.set(by, (blockedBy.get(by) ?? 0) + 1)
+            }
+          }
+        }
+        raycaster.far = Infinity
+        const top = [...blockedBy.entries()].sort((a, b) => b[1] - a[1])[0]
+        out[g] = { exposed: n ? seen / n : 0, occluder: top?.[0], occludedBy: top && n ? top[1] / n : 0 }
+      }
+      return out
+    },
     reset: async (animate = true) => {
       const h = BOUNDS.max[1]
       await controls.current?.setLookAt(0, h * 0.5, (h * 0.56) / Math.tan((15 * Math.PI) / 180), 0, h * 0.5, 0, animate)
@@ -244,7 +372,7 @@ export const Viewer = forwardRef<ViewerHandle, Props>(function Viewer(props, ref
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       {!ready && <div className="loading">Loading 3D anatomy…</div>}
-      <Canvas camera={{ fov: 30, near: 0.01, far: 50 }} dpr={[1, 2]} gl={{ antialias: true }} onCreated={() => undefined}>
+      <Canvas camera={{ fov: 30, near: 0.01, far: 50 }} dpr={[1, 1.5]} gl={{ antialias: true }} onCreated={() => undefined}>
         <color attach="background" args={['#14161a']} />
         <hemisphereLight args={['#ffffff', '#3a3f4a', 0.9]} />
         <directionalLight position={[2, 4, 3]} intensity={1.6} />
