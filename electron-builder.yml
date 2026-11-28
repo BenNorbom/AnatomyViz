@@ -23,4 +23,9 @@ nsis:
   shortcutName: AnatomyViz
   createDesktopShortcut: true
   createStartMenuShortcut: true
-publish: null
+# Auto-update source (public repo). Releases must include latest.yml, the .exe and its .blockmap.
+publish:
+  provider: github
+  owner: BenNorbom
+  repo: AnatomyViz
+  releaseType: release

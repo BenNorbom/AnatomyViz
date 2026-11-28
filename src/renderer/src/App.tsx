@@ -5,6 +5,7 @@ import { Explore } from './modes/Explore'
 import { Lessons } from './modes/Lessons'
 import { Practice } from './modes/Practice'
 import { Settings } from './modes/Settings'
+import { UpdateBanner } from './ui/UpdateBanner'
 
 const ICONS: Record<Mode, ReactElement> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -48,6 +49,7 @@ export function App() {
             {warning}
           </div>
         )}
+        <UpdateBanner />
         {mode === 'home' && (
           <Home
             onStartLesson={(id) => {

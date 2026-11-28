@@ -75,6 +75,14 @@ export const useApp = create<AppState>((set, get) => ({
   }
 }))
 
+/** Synchronously write any pending progress to disk (used before installing an update). */
+export function flushProgress() {
+  const s = useApp.getState()
+  if (saveTimer) clearTimeout(saveTimer)
+  saveTimer = null
+  if (!s.readOnly && window.anatomy) window.anatomy.saveProgressSync(s.progress)
+}
+
 // Flush synchronously when the window closes so no answer is lost.
 window.addEventListener('beforeunload', () => {
   const s = useApp.getState()

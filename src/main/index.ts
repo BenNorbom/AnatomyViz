@@ -2,6 +2,7 @@ import { app, BrowserWindow, dialog, ipcMain, net, protocol, shell } from 'elect
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { ProgressStore } from './progressStore'
+import { initUpdater } from './updater'
 import type { ProgressData } from '../shared/progress'
 
 // Keep the userData folder name fixed forever ("AnatomyViz") so updates find old progress.
@@ -95,6 +96,7 @@ app.whenReady().then(() => {
     shell.openExternal(url)
   })
 
+  initUpdater()
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

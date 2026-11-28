@@ -12,7 +12,15 @@ const api = {
     ipcRenderer.invoke('progress:import'),
   appInfo: (): Promise<{ version: string; userData: string }> => ipcRenderer.invoke('app:info'),
   reportError: (title: string, body: string): Promise<void> =>
-    ipcRenderer.invoke('app:report', title, body)
+    ipcRenderer.invoke('app:report', title, body),
+  getUpdateStatus: (): Promise<any> => ipcRenderer.invoke('update:get'),
+  checkForUpdates: (): Promise<any> => ipcRenderer.invoke('update:check'),
+  installUpdate: (): Promise<void> => ipcRenderer.invoke('update:install'),
+  onUpdateStatus: (cb: (s: any) => void) => {
+    const fn = (_e: unknown, s: any) => cb(s)
+    ipcRenderer.on('update:status', fn)
+    return () => ipcRenderer.removeListener('update:status', fn)
+  }
 }
 
 export type AnatomyApi = typeof api

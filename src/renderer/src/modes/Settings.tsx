@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../state/store'
 import { ATTRIBUTION, STRUCTURE_LIST } from '../data/catalog'
+import { describeUpdate, installUpdate, useUpdateStatus } from '../ui/UpdateBanner'
 
 export function Settings() {
   const progress = useApp((s) => s.progress)
@@ -11,6 +12,7 @@ export function Settings() {
   useEffect(() => {
     window.anatomy?.appInfo().then(setInfo)
   }, [])
+  const upd = useUpdateStatus()
   const set = (k: keyof typeof progress.settings, v: any) => update((p) => ({ ...p, settings: { ...p.settings, [k]: v } }))
 
   return (
@@ -59,6 +61,22 @@ export function Settings() {
           </button>
         </div>
         {msg && <div className="small">{msg}</div>}
+      </div>
+
+      <div className="card col" style={{ marginTop: 14 }}>
+        <h3>Updates</h3>
+        <div className="small" data-testid="update-status">{describeUpdate(upd)}</div>
+        <div className="row">
+          <button onClick={() => window.anatomy?.checkForUpdates()} disabled={upd.state === 'checking' || upd.state === 'downloading'}>
+            Check for updates
+          </button>
+          {upd.state === 'ready' && (
+            <button className="primary" onClick={installUpdate}>
+              Restart to update
+            </button>
+          )}
+        </div>
+        <div className="small muted">New versions download in the background. Your progress folder is never touched by updates.</div>
       </div>
 
       <div className="card col" style={{ marginTop: 14 }}>

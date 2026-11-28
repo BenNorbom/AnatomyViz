@@ -93,3 +93,5 @@ h1 { font-size: 22px; } h2 { font-size: 18px; } h3 { font-size: 15px; }
 .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); z-index: 4; }
 .banner { background: #3b3018; color: var(--warn); padding: 8px 12px; border-radius: 8px; font-size: 13px; }
 kbd { background: #2a2f3a; border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+.update-banner { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px; align-items: center;
+  background: #16324f; border: 1px solid var(--accent); padding: 8px 12px; border-radius: 10px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,0.4); }

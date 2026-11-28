@@ -1,5 +1,11 @@
 import type { LoadResult, ProgressData } from '../shared/progress'
 
+export type UpdateStatus =
+  | { state: 'idle' | 'checking' | 'none' | 'disabled' }
+  | { state: 'available' | 'downloading'; version?: string; percent?: number }
+  | { state: 'ready'; version: string }
+  | { state: 'error'; message: string }
+
 declare global {
   interface Window {
     anatomy: {
@@ -10,6 +16,10 @@ declare global {
       importProgress(): Promise<{ ok: boolean; result?: LoadResult; error?: string }>
       appInfo(): Promise<{ version: string; userData: string }>
       reportError(title: string, body: string): Promise<void>
+      getUpdateStatus(): Promise<UpdateStatus>
+      checkForUpdates(): Promise<UpdateStatus>
+      installUpdate(): Promise<void>
+      onUpdateStatus(cb: (s: UpdateStatus) => void): () => void
     }
   }
 }
