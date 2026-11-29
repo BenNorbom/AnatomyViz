@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CURRICULUM, type Lesson } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
-import { STRUCTURES, meshesOf, sidesOf, sourceNote } from '../data/catalog'
+import { STRUCTURES, meshesOf, sidesOf, sourceNote, systemsOf } from '../data/catalog'
 import { useApp } from '../state/store'
 import { Drill, buildQuestions, type DrillResult } from './Drill'
 import { mastery } from '../learning/scheduler'
@@ -152,15 +152,17 @@ function Tour({ lesson, onExit, onPractice }: { lesson: Lesson; onExit(): void; 
   const cur = i >= 0 ? ids[i] : null
   const shown = useMemo(() => new Set(ids), [ids])
   const isBones = ids.every((id) => STRUCTURES[id].system === 'bone')
+  const isSoft = ids.every((id) => STRUCTURES[id].system !== 'bone' && STRUCTURES[id].system !== 'muscle')
+  const systems = useMemo(() => systemsOf(ids), [ids])
 
   const styleFn: StyleFn = useCallback(
     (file, info) => {
       if (cur && info.structureId === cur) return 'highlight'
-      if (shown.has(info.structureId)) return cur ? (isBones ? 'normal' : 'normal') : 'normal'
-      if (info.system === 'bone') return isBones ? 'dim' : 'normal'
+      if (shown.has(info.structureId)) return 'normal'
+      if (info.system === 'bone') return isBones ? 'dim' : isSoft ? 'ghost' : 'normal'
       return 'hidden'
     },
-    [cur, shown, isBones]
+    [cur, shown, isBones, isSoft]
   )
 
   useEffect(() => {
@@ -213,7 +215,7 @@ function Tour({ lesson, onExit, onPractice }: { lesson: Lesson; onExit(): void; 
         </div>
       </div>
       <div className="stage">
-        <Viewer ref={viewer} styleFn={styleFn} styleKey={i} />
+        <Viewer ref={viewer} systems={systems} styleFn={styleFn} styleKey={i} />
         {s && (
           <div className="quiz">
             <div className="prompt">

@@ -24,7 +24,7 @@ export function Home({ onStartLesson }: { onStartLesson(id: string): void }) {
           <div className="muted small">Med school starts</div>
           <h2 style={{ margin: 0 }}>{days} days</h2>
           <div className="muted small">
-            {lessons.length - done} lessons left → about {perWeek} per week to finish all of bones & muscles in time.
+            {lessons.length - done} lessons left → about {perWeek} per week to finish the whole course in time.
           </div>
         </div>
         <div className="card col">

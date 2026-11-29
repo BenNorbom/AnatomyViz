@@ -1,0 +1,1041 @@
+{
+ "organ.right_atrium": {
+  "status": "NO FIELD"
+ },
+ "organ.left_atrium": {
+  "status": "NO FIELD"
+ },
+ "organ.ventricle": {
+  "status": "NO FIELD"
+ },
+ "organ.tricuspid_valve": {
+  "status": "NO FIELD"
+ },
+ "organ.pulmonary_valve": {
+  "status": "NO FIELD"
+ },
+ "organ.mitral_valve": {
+  "status": "NO FIELD"
+ },
+ "organ.aortic_valve": {
+  "status": "NO FIELD"
+ },
+ "organ.papillary_muscles_of_right_ventricle": {
+  "status": "NO SOURCE"
+ },
+ "organ.papillary_muscles_of_left_ventricle": {
+  "status": "NO SOURCE"
+ },
+ "artery.right_coronary_artery": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Ascending aorta (right aortic sinus)"
+ },
+ "artery.left_coronary_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Ascending aorta (left aortic sinus)",
+  "wiki": "Ascending aorta"
+ },
+ "artery.left_anterior_interventricular_branch_of_coronary_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left coronary artery",
+  "wiki": "Left main coronary artery"
+ },
+ "artery.left_circumflex_branch_of_coronary_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left coronary artery",
+  "wiki": "Left coronary artery"
+ },
+ "artery.right_marginal_branch_of_coronary_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right coronary artery",
+  "wiki": "right coronary artery"
+ },
+ "artery.right_posterior_interventricular_branch_of_coronary_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right coronary artery",
+  "wiki": "Right coronary artery"
+ },
+ "vein.coronary_sinus": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right atrium",
+  "wiki": "Right atrium"
+ },
+ "vein.great_cardiac_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Coronary sinus",
+  "wiki": "Coronary sinus"
+ },
+ "vein.middle_cardiac_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Coronary sinus",
+  "wiki": "Coronary sinus"
+ },
+ "vein.small_cardiac_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Coronary sinus",
+  "wiki": "Coronary sinus"
+ },
+ "artery.ascending_aorta": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left ventricle",
+  "wiki": "Left ventricle"
+ },
+ "artery.arch_of_aorta": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Ascending aorta",
+  "wiki": "Ascending aorta"
+ },
+ "artery.brachiocephalic_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Arch of aorta",
+  "wiki": "Aortic arch"
+ },
+ "artery.common_carotid_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right: brachiocephalic trunk; left: arch of aorta",
+  "wiki": "Aortic arch, brachiocephalic artery"
+ },
+ "artery.subclavian_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right: brachiocephalic trunk; left: arch of aorta",
+  "wiki": "Aortic arch (left); Brachiocephalic (right)"
+ },
+ "artery.descending_thoracic_aorta": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Arch of aorta",
+  "wiki": "Descending aorta"
+ },
+ "artery.pulmonary_trunk": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right ventricle",
+  "wiki": "Right ventricle"
+ },
+ "artery.left_pulmonary_artery": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Pulmonary trunk",
+  "wiki": "Right ventricle"
+ },
+ "artery.right_pulmonary_artery": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Pulmonary trunk",
+  "wiki": "Right ventricle"
+ },
+ "vein.superior_vena_cava": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right atrium",
+  "wiki": "Right atrium"
+ },
+ "vein.inferior_vena_cava": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Right atrium",
+  "wiki": "Right atrium"
+ },
+ "vein.left_brachiocephalic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Superior vena cava",
+  "wiki": "Superior vena cava"
+ },
+ "vein.right_brachiocephalic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Superior vena cava",
+  "wiki": "Superior vena cava"
+ },
+ "vein.right_superior_pulmonary_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left atrium",
+  "wiki": "Left atrium"
+ },
+ "vein.right_inferior_pulmonary_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left atrium",
+  "wiki": "Left atrium"
+ },
+ "vein.left_superior_pulmonary_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left atrium",
+  "wiki": "Left atrium"
+ },
+ "vein.left_inferior_pulmonary_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Left atrium",
+  "wiki": "Left atrium"
+ },
+ "organ.trachea": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Inferior thyroid and bronchial arteries",
+  "wiki": "Tracheal branches of inferior thyroid artery"
+ },
+ "organ.right_main_bronchus": {
+  "status": "NO FIELD"
+ },
+ "organ.left_main_bronchus": {
+  "status": "NO FIELD"
+ },
+ "organ.upper_lobe_of_right_lung": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pulmonary arteries (blood for gas exchange); bronchial arteries (nutrition of the bronchial tree)",
+  "wiki": "Pulmonary artery"
+ },
+ "organ.middle_lobe_of_lung": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pulmonary arteries (blood for gas exchange); bronchial arteries (nutrition of the bronchial tree)",
+  "wiki": "Pulmonary artery"
+ },
+ "organ.lower_lobe_of_right_lung": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pulmonary arteries (blood for gas exchange); bronchial arteries (nutrition of the bronchial tree)",
+  "wiki": "Pulmonary artery"
+ },
+ "organ.upper_lobe_of_left_lung": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pulmonary arteries (blood for gas exchange); bronchial arteries (nutrition of the bronchial tree)",
+  "wiki": "Pulmonary artery"
+ },
+ "organ.lower_lobe_of_left_lung": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pulmonary arteries (blood for gas exchange); bronchial arteries (nutrition of the bronchial tree)",
+  "wiki": "Pulmonary artery"
+ },
+ "organ.esophagus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Inferior thyroid arteries (cervical part), esophageal branches of the thoracic aorta (thoracic part), left gastric artery (abdominal part)",
+  "wiki": "Esophageal arteries"
+ },
+ "vein.azygos_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Superior vena cava",
+  "wiki": "Superior vena cava"
+ },
+ "vein.hemiazygos_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Azygos vein",
+  "wiki": "Azygos vein"
+ },
+ "vein.accessory_hemiazygos_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Azygos vein",
+  "wiki": "Hemiazygos vein, azygos vein"
+ },
+ "organ.thymus": {
+  "status": "NO FIELD"
+ },
+ "artery.internal_thoracic_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Subclavian artery",
+  "wiki": "Subclavian artery"
+ },
+ "organ.stomach": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Branches of the celiac trunk: left and right gastric, left and right gastro-omental, short gastric arteries",
+  "wiki": "Right gastric artery, left gastric artery, right gastro-omental artery, left gastro-omental artery, short gastric arteries"
+ },
+ "organ.duodenum": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Gastroduodenal and superior pancreaticoduodenal arteries (celiac trunk) and inferior pancreaticoduodenal arteries (superior mesenteric); the foregut–midgut junction is at the major papilla",
+  "wiki": "Inferior pancreaticoduodenal artery, superior pancreaticoduodenal artery"
+ },
+ "organ.jejunum": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Jejunal arteries (superior mesenteric artery)",
+  "wiki": "Jejunal arteries"
+ },
+ "organ.ileum": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Ileal arteries and the ileocolic artery (superior mesenteric artery)",
+  "wiki": "Ileal arteries, ileocolic artery"
+ },
+ "organ.mesentery_of_small_intestine": {
+  "status": "NO FIELD"
+ },
+ "organ.ileocecal_junction": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Ileocolic artery",
+  "wiki": "Ileocolic artery"
+ },
+ "organ.appendix": {
+  "status": "NO SOURCE"
+ },
+ "organ.ascending_colon": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Ileocolic and right colic arteries (superior mesenteric artery)",
+  "wiki": "Right colic artery"
+ },
+ "organ.transverse_colon": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle colic artery (superior mesenteric) for most of it; the distal third via the left colic artery (inferior mesenteric) — the midgut–hindgut junction",
+  "wiki": "Middle colic artery"
+ },
+ "organ.descending_colon": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Left colic artery (inferior mesenteric artery)",
+  "wiki": "Left colic artery"
+ },
+ "organ.taeniae_coli": {
+  "status": "NO FIELD"
+ },
+ "organ.rectum": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Superior rectal (inferior mesenteric), middle rectal (internal iliac) and inferior rectal (internal pudendal) arteries",
+  "wiki": "Superior rectal artery (first two-thirds of rectum), middle rectal artery (last third of rectum)"
+ },
+ "organ.liver": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Hepatic artery proper (~25%) and hepatic portal vein (~75%); drains via the hepatic veins into the inferior vena cava",
+  "wiki": "Hepatic artery"
+ },
+ "organ.gallbladder": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Cystic artery, usually from the right hepatic artery, in the cystohepatic triangle",
+  "wiki": "Cystic artery"
+ },
+ "organ.cystic_duct": {
+  "status": "NO FIELD"
+ },
+ "organ.common_hepatic_duct": {
+  "status": "NO FIELD"
+ },
+ "organ.pancreas": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pancreaticoduodenal arteries (gastroduodenal and superior mesenteric) and pancreatic branches of the splenic artery",
+  "wiki": "Inferior pancreaticoduodenal artery, anterior superior pancreaticoduodenal artery, posterior superior pancreaticoduodenal artery, splenic artery"
+ },
+ "organ.pancreatic_duct": {
+  "status": "NO FIELD"
+ },
+ "organ.spleen": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Splenic artery (celiac trunk); drains via the splenic vein to the portal vein",
+  "wiki": "Splenic artery"
+ },
+ "organ.kidney": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Renal artery (segmental arteries are end arteries)",
+  "wiki": "Renal artery"
+ },
+ "organ.adrenal_gland": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Superior (inferior phrenic), middle (aorta) and inferior (renal) suprarenal arteries; the right suprarenal vein drains into the IVC, the left into the left renal vein",
+  "wiki": "Superior, middle and inferior suprarenal arteries"
+ },
+ "organ.ureter": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Branches of the renal, gonadal, common and internal iliac arteries along its course",
+  "wiki": "Superior vesical artery, vaginal artery, ureteral branches of renal artery"
+ },
+ "artery.renal_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Abdominal aorta",
+  "wiki": "Abdominal aorta"
+ },
+ "vein.left_renal_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "vein.right_renal_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "artery.abdominal_aorta": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Descending thoracic aorta",
+  "wiki": "Thoracic aorta"
+ },
+ "artery.celiac_trunk": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Abdominal aorta",
+  "wiki": "Abdominal aorta"
+ },
+ "artery.left_gastric_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Celiac trunk",
+  "wiki": "Celiac artery"
+ },
+ "artery.splenic_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Celiac trunk",
+  "wiki": "Celiac artery"
+ },
+ "artery.common_hepatic_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Celiac trunk",
+  "wiki": "Celiac artery"
+ },
+ "artery.superior_mesenteric_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Abdominal aorta",
+  "wiki": "Abdominal aorta"
+ },
+ "artery.inferior_mesenteric_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Abdominal aorta",
+  "wiki": "Abdominal aorta"
+ },
+ "artery.common_iliac_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Abdominal aorta",
+  "wiki": "Abdominal aorta"
+ },
+ "vein.hepatic_portal_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Liver",
+  "wiki": "Liver sinusoid"
+ },
+ "vein.splenic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Hepatic portal vein",
+  "wiki": "Hepatic portal vein"
+ },
+ "vein.superior_mesenteric_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Hepatic portal vein",
+  "wiki": "Hepatic portal vein"
+ },
+ "vein.inferior_mesenteric_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Splenic vein",
+  "wiki": "Splenic vein"
+ },
+ "vein.right_hepatic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "vein.middle_hepatic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "vein.left_hepatic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "organ.urinary_bladder": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Superior and inferior vesical arteries (internal iliac artery)",
+  "wiki": "Superior vesical artery; inferior vesical artery; umbilical artery; vaginal artery, internal pudendal artery, deep external pudendal artery"
+ },
+ "artery.internal_iliac_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Common iliac artery",
+  "wiki": "Common iliac artery"
+ },
+ "artery.external_iliac_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Common iliac artery",
+  "wiki": "Common iliac arteries"
+ },
+ "vein.right_common_iliac_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "vein.left_common_iliac_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior vena cava",
+  "wiki": "Inferior vena cava"
+ },
+ "artery.axillary_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Subclavian artery",
+  "wiki": "Subclavian artery"
+ },
+ "artery.brachial_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Axillary artery",
+  "wiki": "Axillary artery"
+ },
+ "artery.deep_brachial_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Brachial artery",
+  "wiki": "Brachial artery"
+ },
+ "artery.radial_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Brachial artery",
+  "wiki": "Brachial artery"
+ },
+ "artery.ulnar_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Brachial artery",
+  "wiki": "Brachial artery"
+ },
+ "artery.superficial_palmar_arterial_arch": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Ulnar artery",
+  "wiki": "Ulnar (primarily), Superficial palmar branch of the radial artery"
+ },
+ "artery.deep_palmar_arch": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Radial artery",
+  "wiki": "Radial artery (primarily), deep palmar branch of ulnar artery"
+ },
+ "vein.cephalic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Axillary vein",
+  "wiki": "Axillary vein and median cubital vein"
+ },
+ "vein.basilic_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Axillary vein",
+  "wiki": "Axillary vein, median cubital vein"
+ },
+ "vein.median_cubital_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Basilic vein",
+  "wiki": "Basilic vein"
+ },
+ "vein.axillary_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Subclavian vein",
+  "wiki": "Subclavian vein"
+ },
+ "vein.subclavian_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Brachiocephalic vein",
+  "wiki": "Brachiocephalic vein"
+ },
+ "connective.flexor_retinaculum_of_wrist": {
+  "status": "NO SOURCE"
+ },
+ "connective.interosseous_membrane_of_forearm": {
+  "status": "NO FIELD"
+ },
+ "artery.femoral_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "External iliac artery",
+  "wiki": "External iliac artery"
+ },
+ "artery.lateral_circumflex_femoral_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Deep femoral artery (sometimes the femoral artery)",
+  "wiki": "Deep femoral artery"
+ },
+ "artery.popliteal_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Femoral artery",
+  "wiki": "Femoral artery"
+ },
+ "artery.anterior_tibial_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Popliteal artery",
+  "wiki": "Popliteal artery"
+ },
+ "artery.posterior_tibial_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Popliteal artery",
+  "wiki": "Popliteal artery"
+ },
+ "artery.dorsalis_pedis_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Anterior tibial artery",
+  "wiki": "Anterior tibial artery"
+ },
+ "vein.great_saphenous_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Femoral vein",
+  "wiki": "Femoral vein"
+ },
+ "vein.small_saphenous_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Popliteal vein",
+  "wiki": "Popliteal vein"
+ },
+ "vein.femoral_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "External iliac vein",
+  "wiki": "External iliac vein"
+ },
+ "vein.popliteal_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Femoral vein",
+  "wiki": "Femoral vein"
+ },
+ "vein.deep_femoral_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Femoral vein",
+  "wiki": "Femoral vein"
+ },
+ "connective.iliotibial_tract": {
+  "status": "NO FIELD"
+ },
+ "connective.calcaneal_tendon": {
+  "status": "NO FIELD"
+ },
+ "connective.interosseous_membrane_of_leg": {
+  "status": "NO FIELD"
+ },
+ "connective.long_plantar_ligament": {
+  "status": "NO SOURCE"
+ },
+ "artery.internal_carotid_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Common carotid artery",
+  "wiki": "Common carotid artery"
+ },
+ "artery.vertebral_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Subclavian artery",
+  "wiki": "Subclavian artery"
+ },
+ "artery.inferior_thyroid_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Thyrocervical trunk",
+  "wiki": "Thyrocervical trunk"
+ },
+ "vein.internal_jugular_vein": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Brachiocephalic vein",
+  "wiki": "Brachiocephalic vein"
+ },
+ "organ.cornea": {
+  "status": "NO FIELD"
+ },
+ "organ.sclera": {
+  "status": "NO FIELD"
+ },
+ "organ.choroid": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Short posterior ciliary arteries (ophthalmic artery)",
+  "wiki": "Short posterior ciliary arteries, long posterior ciliary arteries"
+ },
+ "organ.corona_ciliaris": {
+  "status": "NO FIELD"
+ },
+ "organ.iris": {
+  "status": "NO SOURCE"
+ },
+ "organ.lens": {
+  "status": "NO SOURCE"
+ },
+ "organ.retina": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Central retinal artery (from the ophthalmic artery) for the inner layers; choroid for the outer layers",
+  "wiki": "Central retinal artery"
+ },
+ "organ.vitreous_body": {
+  "status": "NO FIELD"
+ },
+ "organ.lacrimal_gland": {
+  "status": "NO FIELD"
+ },
+ "organ.nasolacrimal_duct": {
+  "status": "NO FIELD"
+ },
+ "nerve.optic_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Retina"
+ },
+ "nerve.ophthalmic_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Trigeminal nerve (CN V)",
+  "wiki": "Trigeminal nerve"
+ },
+ "nerve.frontal_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Ophthalmic nerve",
+  "wiki": "Ophthalmic nerve"
+ },
+ "nerve.supra_orbital_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Frontal nerve",
+  "wiki": "Frontal nerve"
+ },
+ "nerve.supratrochlear_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Frontal nerve",
+  "wiki": "Frontal nerve"
+ },
+ "nerve.lacrimal_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Ophthalmic nerve",
+  "wiki": "Ophthalmic nerve"
+ },
+ "nerve.nasociliary_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Ophthalmic nerve",
+  "wiki": "Ophthalmic nerve"
+ },
+ "nerve.trochlear_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Midbrain"
+ },
+ "nerve.superior_branch_of_oculomotor_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Oculomotor nucleus, Edinger-Westphal nucleus"
+ },
+ "nerve.inferior_branch_of_oculomotor_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Oculomotor nucleus, Edinger-Westphal nucleus"
+ },
+ "nerve.ciliary_ganglion": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Oculomotor nerve (CN III)",
+  "wiki": "Sensory root of ciliary ganglion sympathetic root of ciliary ganglion parasympathetic root of ciliary ganglion"
+ },
+ "connective.thyroid_cartilage": {
+  "status": "NO FIELD"
+ },
+ "connective.cricoid_cartilage": {
+  "status": "NO FIELD"
+ },
+ "connective.arytenoid_cartilage": {
+  "status": "NO FIELD"
+ },
+ "organ.epiglottis": {
+  "status": "NO FIELD"
+ },
+ "connective.thyrohyoid_membrane": {
+  "status": "NO SOURCE"
+ },
+ "connective.median_cricothyroid_ligament": {
+  "status": "NO SOURCE"
+ },
+ "organ.tongue": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Lingual artery",
+  "wiki": "Lingual, tonsillar branch, ascending pharyngeal"
+ },
+ "organ.submandibular_gland": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Facial artery (submental branch)",
+  "wiki": "Glandular branches of facial artery"
+ },
+ "organ.sublingual_gland": {
+  "status": "NO FIELD"
+ },
+ "organ.external_ear": {
+  "status": "NO FIELD"
+ },
+ "connective.intervertebral_disks": {
+  "status": "NO FIELD"
+ },
+ "connective.costal_cartilages": {
+  "status": "NO FIELD"
+ },
+ "connective.linea_alba": {
+  "status": "NO SOURCE"
+ },
+ "cns.precentral_gyrus": {
+  "status": "NO FIELD"
+ },
+ "cns.postcentral_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle cerebral artery (lateral surface) and anterior cerebral artery (medial surface)",
+  "wiki": "Middle cerebral artery"
+ },
+ "cns.superior_frontal_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Anterior cerebral artery",
+  "wiki": "Anterior cerebral"
+ },
+ "cns.middle_frontal_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle cerebral artery",
+  "wiki": "Middle cerebral"
+ },
+ "cns.inferior_frontal_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle cerebral artery",
+  "wiki": "Middle cerebral"
+ },
+ "cns.superior_temporal_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle cerebral artery",
+  "wiki": "Middle cerebral"
+ },
+ "cns.middle_temporal_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle cerebral artery",
+  "wiki": "Middle cerebral and ; posterior cerebral"
+ },
+ "cns.inferior_temporal_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle and posterior cerebral arteries",
+  "wiki": "Posterior cerebral"
+ },
+ "cns.superior_parietal_lobule": {
+  "status": "NO FIELD"
+ },
+ "cns.supramarginal_gyrus": {
+  "status": "NO FIELD"
+ },
+ "cns.angular_gyrus": {
+  "status": "NO FIELD"
+ },
+ "cns.occipital_lobe": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Posterior cerebral artery",
+  "wiki": "Posterior cerebral artery"
+ },
+ "cns.insula": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Middle cerebral artery (insular branches)",
+  "wiki": "Middle cerebral"
+ },
+ "cns.cingulate_gyrus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Anterior cerebral artery",
+  "wiki": "Anterior cerebral"
+ },
+ "cns.thalamus": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Branches of the posterior cerebral and posterior communicating arteries",
+  "wiki": "Posterior cerebral artery and branches"
+ },
+ "cns.hypothalamus": {
+  "status": "NO FIELD"
+ },
+ "cns.caudate_nucleus": {
+  "status": "NO FIELD"
+ },
+ "cns.putamen": {
+  "status": "NO FIELD"
+ },
+ "cns.globus_pallidus": {
+  "status": "NO FIELD"
+ },
+ "cns.internal_capsule": {
+  "status": "NO FIELD"
+ },
+ "cns.hippocampus": {
+  "status": "NO FIELD"
+ },
+ "cns.amygdala": {
+  "status": "NO FIELD"
+ },
+ "cns.corpus_callosum": {
+  "status": "NO FIELD"
+ },
+ "cns.fornix_of_forebrain": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Anterior and posterior cerebral arteries",
+  "wiki": "Small medial central branches of the anterior communicating artery"
+ },
+ "cns.lateral_ventricle": {
+  "status": "NO FIELD"
+ },
+ "cns.interventricular_foramen": {
+  "status": "NO FIELD"
+ },
+ "cns.third_ventricle": {
+  "status": "NO FIELD"
+ },
+ "cns.cerebral_aqueduct": {
+  "status": "NO FIELD"
+ },
+ "cns.fourth_ventricle": {
+  "status": "NO FIELD"
+ },
+ "cns.choroid_plexus_of_cerebral_hemisphere": {
+  "status": "NO FIELD"
+ },
+ "cns.central_canal_of_spinal_cord": {
+  "status": "NO FIELD"
+ },
+ "cns.midbrain": {
+  "status": "NO FIELD"
+ },
+ "cns.pons": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Pontine branches of the basilar artery",
+  "wiki": "Pontine arteries"
+ },
+ "cns.medulla_oblongata": {
+  "status": "NO FIELD"
+ },
+ "cns.cerebellum": {
+  "status": "MISMATCH",
+  "field": "supply",
+  "ours": "Superior cerebellar, anterior inferior and posterior inferior cerebellar arteries",
+  "wiki": "SCA, AICA, PICA"
+ },
+ "cns.superior_colliculus": {
+  "status": "NO FIELD"
+ },
+ "cns.inferior_colliculus": {
+  "status": "NO FIELD"
+ },
+ "cns.mammillary_body": {
+  "status": "NO FIELD"
+ },
+ "organ.pituitary_gland": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "Superior and inferior hypophysial arteries (internal carotid artery)",
+  "wiki": "Superior hypophyseal artery, infundibular artery, prechiasmal artery, inferior hypophyseal artery, capsular artery, artery of the inferior cavernous sinus"
+ },
+ "organ.pineal_body": {
+  "status": "NO FIELD"
+ },
+ "artery.basilar_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Vertebral arteries",
+  "wiki": "Vertebral arteries"
+ },
+ "artery.anterior_cerebral_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Internal carotid artery",
+  "wiki": "Internal carotid artery"
+ },
+ "artery.middle_cerebral_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Internal carotid artery",
+  "wiki": "Internal carotid arteries"
+ },
+ "artery.posterior_cerebral_artery": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Basilar artery",
+  "wiki": "Basilar artery (most common in adults)"
+ },
+ "artery.anterior_communicating_artery": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Anterior cerebral arteries"
+ },
+ "artery.posterior_communicating_artery": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Internal carotid artery"
+ }
+}

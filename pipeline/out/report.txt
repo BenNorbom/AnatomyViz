@@ -1,9 +1,21 @@
-Meshes: 661 | structures: bones 119, muscles 205 | excluded meshes: 3
+Meshes: 2224 | structures: Bones 119, Muscles 211, Organs 73, Arteries 282, Veins 160, Nerves 20, Brain & CNS 59, Cartilage & ligaments 40 | excluded meshes: 32
+Skipped cavity/space mesh (duplicates a wall mesh): FJ1301 Left lacrimal lake
+Skipped cavity/space mesh (duplicates a wall mesh): FJ1352 Right lacrimal lake
+Skipped cavity/space mesh (duplicates a wall mesh): FJ1763 Interpeduncular fossa
+Skipped cavity/space mesh (duplicates a wall mesh): FJ1811 Interpeduncular fossa
+Skipped cavity/space mesh (duplicates a wall mesh): FJ2422 Cavity of left ventricle
+Skipped cavity/space mesh (duplicates a wall mesh): FJ2423 Cavity of right ventricle
+Skipped cavity/space mesh (duplicates a wall mesh): FJ2424 Cavity of right atrium
+Skipped cavity/space mesh (duplicates a wall mesh): FJ2425 Cavity of left atrium
+Skipped cavity/space mesh (duplicates a wall mesh): FJ3427 Descending aorta
 Added by part-of-muscle name rule: FJ1520 Ascending part of right trapezius
 Added by part-of-muscle name rule: FJ1520M Ascending part of left trapezius
 Added by part-of-muscle name rule: FJ1521 Descending part of right trapezius
 Added by part-of-muscle name rule: FJ1521M Descending part of left trapezius
-3.0→4.0 warp: 458 reference pairs; leave-one-out error median 4.1 mm, p90 19.1 mm, max 69.0 mm
+3.0→4.0 warp (musculoskeletal): 458 reference pairs; leave-one-out error median 4.1 mm, p90 19.1 mm, max 69.0 mm
+  organs: rejected 59 inconsistent reference(s): Lateral head of right gastrocnemius (21 mm), Lateral head of left gastrocnemius (20 mm), Medial head of right gastrocnemius (28 mm), Medial head of left gastrocnemius (19 mm), Left adductor magnus (23 mm), Right extensor digitorum longus (15 mm), Left extensor digitorum longus (20 mm), Left fibularis brevis (17 mm), Right fibularis longus (47 mm), Left fibularis longus (36 mm), Right gracilis (15 mm), Left gracilis (19 mm), Right iliacus (17 mm), Left iliacus (16 mm), Right iliotibial tract (26 mm), Left iliotibial tract (24 mm), Right rectus femoris (29 mm), Left rectus femoris (19 mm), Right sartorius (19 mm), Left sartorius (39 mm), Right semimembranosus (50 mm), Left semimembranosus (45 mm), Right semitendinosus (53 mm), Left semitendinosus (51 mm), Right tensor fasciae latae (21 mm), Left tensor fasciae latae (21 mm), Right tibialis anterior (23 mm), Left tibialis anterior (26 mm), Right tibialis posterior (17 mm), Clavicular part of right pectoralis major (22 mm), External intercostal muscle (69 mm), Innermost intercostal muscle (49 mm), Internal intercostal muscle (31 mm), Set of right levatores costarum breves (18 mm), Set of left levatores costarum breves (22 mm), Set of left levatores costarum longi (16 mm), Tendinous arch of levator ani (42 mm), Clavicular part of right deltoid (32 mm), Clavicular part of left deltoid (31 mm), Right extensor digitorum (15 mm), Left extensor digitorum (23 mm), Right infraspinatus muscle (22 mm), Left infraspinatus muscle (24 mm), Right subscapularis (25 mm), Left subscapularis (22 mm), Spinal part of right deltoid (29 mm), Spinal part of left deltoid (28 mm), Ascending part of left trapezius (21 mm), Right iliocostalis thoracis (19 mm), Left iliocostalis thoracis (15 mm), Right sternocleidomastoid (18 mm), Posterior papillary muscle of right ventricle (23 mm), Septal papillary muscle of right ventricle (29 mm), Intervertebral disk of seventh thoracic vertebra (20 mm), Intervertebral disk of eighth thoracic vertebra (29 mm), Intervertebral disk of ninth thoracic vertebra (28 mm), Left fibula (34 mm), Left tibia (24 mm), Right fibula (43 mm)
+  organs: rejected 3 inconsistent reference(s): Right adductor magnus (17 mm), Right extensor hallucis longus (18 mm), Left soleus (15 mm)
+3.0→4.0 warp (organs): 396 reference pairs; leave-one-out error median 3.5 mm, p90 8.7 mm, max 14.4 mm
   import right latissimus dorsi: local warp error ≈ 4.6 mm (p90 of 8 nearest refs)
   import left latissimus dorsi: local warp error ≈ 4.8 mm (p90 of 8 nearest refs)
   import right rectus abdominis: local warp error ≈ 5.3 mm (p90 of 8 nearest refs)
@@ -65,28 +77,253 @@ Added by part-of-muscle name rule: FJ1521M Descending part of left trapezius
   import left nasalis: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
   import right procerus: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
   import left procerus: local warp error ≈ 3.3 mm (p90 of 8 nearest refs)
-BP3D 3.0 gap fill: imported 53 meshes (24 structures).
+  import upper lobe of right lung: local warp error ≈ 3.6 mm (p90 of 8 nearest refs)
+  import lower lobe of right lung: local warp error ≈ 4.2 mm (p90 of 8 nearest refs)
+  import upper lobe of left lung: local warp error ≈ 4.5 mm (p90 of 8 nearest refs)
+  import lower lobe of left lung: local warp error ≈ 6.2 mm (p90 of 8 nearest refs)
+  import middle lobe of lung: local warp error ≈ 7.6 mm (p90 of 8 nearest refs)
+BP3D 3.0 gap fill: imported 58 meshes (27 structures).
+Duplicate meshes removed: 10
+  FJ2552 "Tendinous arch of levator ani" duplicates FJ1465M "Tendinous arch of levator ani" -> dropped
+  FJ1812 "Lamina terminalis" duplicates FJ1764 "Lamina terminalis" -> dropped
+  FJ2013 "Celiac artery" duplicates FJ1846 "Celiac artery" -> dropped
+  FJ1846 "Celiac artery" duplicates FJ3421 "Celiac trunk" -> dropped
+  FJ3082 "Pre-hepatic portal vein" duplicates FJ1853 "Hepatic portal vein" -> dropped
+  FJ2386 "Caudate lobe branch of right hepatic artery" duplicates FJ1916 "Caudate lobe branch of right hepatic artery" -> dropped
+  FJ2394 "Right lobe branch of right hepatic artery" duplicates FJ1924 "Right lobe branch of right hepatic artery" -> dropped
+  FJ2025 "Marginal colic artery" duplicates FJ3534 "Marginal artery of colon" -> dropped
+  FJ2769 "Cricoid cartilage" duplicates FJ2440 "Cricoid cartilage" -> dropped
+  FJ3094 "Left duct of caudate lobe of liver" duplicates FJ1883 "Caudate lobe tributary of left hepatic biliary tree" -> dropped
 Skipped 17 unnamed 4.0 meshes (no FMA id in file): FJ1450.obj, FJ1451.obj, FJ1454.obj, FJ1455.obj, FJ1465.obj, FJ1525.obj, FJ1543.obj, FJ1547.obj, FJ1548.obj, FJ1549.obj, FJ1550.obj, FJ1552.obj, FJ1553.obj, FJ1656.obj, FJ1664.obj, FJ1665.obj, FJ1719.obj
 Convention: spleen x=85 mm (+ = patient left), right kidney x=-59 mm.
+Non-mirrored left/right splits: 171
+  connective.tendon_of_levator_palpebrae_superioris [right] -> connective.right_tendon_of_levator_palpebrae_superioris
+  connective.intermediate_tendon [right] -> connective.right_intermediate_tendon
+  artery.precuneal_branch_of_pericallosal_artery [left] -> artery.left_precuneal_branch_of_pericallosal_artery
+  artery.precuneal_branch_of_pericallosal_artery [right] -> artery.right_precuneal_branch_of_pericallosal_artery
+  artery.callosomarginal_artery [left] -> artery.left_callosomarginal_artery
+  artery.callosomarginal_artery [right] -> artery.right_callosomarginal_artery
+  artery.intermediomedial_branch_of_callosomarginal_artery [left] -> artery.left_intermediomedial_branch_of_callosomarginal_artery (forced)
+  artery.intermediomedial_branch_of_callosomarginal_artery [right] -> artery.right_intermediomedial_branch_of_callosomarginal_artery (forced)
+  artery.paracentral_branch_of_callosomarginal_artery [left] -> artery.left_paracentral_branch_of_callosomarginal_artery (forced)
+  artery.paracentral_branch_of_callosomarginal_artery [right] -> artery.right_paracentral_branch_of_callosomarginal_artery (forced)
+  artery.pericallosal_artery [left] -> artery.left_pericallosal_artery
+  artery.pericallosal_artery [right] -> artery.right_pericallosal_artery
+  artery.posteromedial_branch_of_callosomarginal_artery [left] -> artery.left_posteromedial_branch_of_callosomarginal_artery (forced)
+  artery.posteromedial_branch_of_callosomarginal_artery [right] -> artery.right_posteromedial_branch_of_callosomarginal_artery (forced)
+  cns.brachium_of_superior_colliculus [left] -> cns.left_brachium_of_superior_colliculus
+  cns.brachium_of_superior_colliculus [right] -> cns.right_brachium_of_superior_colliculus
+  cns.stria_medullaris_of_thalamus [left] -> cns.left_stria_medullaris_of_thalamus
+  cns.stria_medullaris_of_thalamus [right] -> cns.right_stria_medullaris_of_thalamus
+  cns.stria_terminalis [left] -> cns.left_stria_terminalis
+  vein.portal_vein [left] -> vein.left_portal_vein
+  vein.portal_vein [right] -> vein.right_portal_vein
+  vein.caudate_lobe_branch_of_portal_vein [left] -> vein.left_caudate_lobe_branch_of_portal_vein
+  vein.caudate_lobe_branch_of_portal_vein [right] -> vein.right_caudate_lobe_branch_of_portal_vein
+  artery.caudate_lobe_branch_of_hepatic_artery [left] -> artery.left_caudate_lobe_branch_of_hepatic_artery
+  artery.caudate_lobe_branch_of_hepatic_artery [right] -> artery.right_caudate_lobe_branch_of_hepatic_artery
+  artery.superior_epigastric_artery [left] -> artery.left_superior_epigastric_artery (forced)
+  artery.superior_epigastric_artery [right] -> artery.right_superior_epigastric_artery (forced)
+  vein.musculophrenic_vein [left] -> vein.left_musculophrenic_vein (forced)
+  vein.musculophrenic_vein [right] -> vein.right_musculophrenic_vein (forced)
+  vein.internal_thoracic_vein [right] -> vein.right_internal_thoracic_vein
+  artery.anterior_segmental_artery [left] -> artery.left_anterior_segmental_artery
+  artery.anterior_segmental_artery [right] -> artery.right_anterior_segmental_artery
+  artery.superior_segmental_branch_of_renal_artery [left] -> artery.left_superior_segmental_branch_of_renal_artery
+  artery.superior_segmental_branch_of_renal_artery [right] -> artery.right_superior_segmental_branch_of_renal_artery
+  artery.posterior_segmental_branch_of_renal_artery [left] -> artery.left_posterior_segmental_branch_of_renal_artery
+  artery.posterior_segmental_branch_of_renal_artery [right] -> artery.right_posterior_segmental_branch_of_renal_artery
+  vein.superficial_epigastric_vein [left] -> vein.left_superficial_epigastric_vein (forced)
+  vein.superficial_epigastric_vein [right] -> vein.right_superficial_epigastric_vein (forced)
+  vein.fibular_vein [left] -> vein.left_fibular_vein
+  vein.fibular_vein [right] -> vein.right_fibular_vein
+  artery.medial_proper_palmar_digital_artery_of_middle_finger [right] -> artery.right_medial_proper_palmar_digital_artery_of_middle_finger
+  artery.medial_proper_palmar_digital_artery_of_ring_finger [right] -> artery.right_medial_proper_palmar_digital_artery_of_ring_finger
+  vein.hepatic_vein [left] -> vein.left_hepatic_vein
+  vein.hepatic_vein [right] -> vein.right_hepatic_vein
+  artery.anterior_interventricular_branch_of_coronary_artery [left] -> artery.left_anterior_interventricular_branch_of_coronary_artery
+  artery.diagonal_branch_of_anterior_descending_branch_of_coronary_artery [left] -> artery.left_diagonal_branch_of_anterior_descending_branch_of_coronary_artery
+  artery.conus_branch_of_anterior_interventricular_branch_of_coronary_artery [left] -> artery.left_conus_branch_of_anterior_interventricular_branch_of_coronary_artery
+  artery.circumflex_branch_of_coronary_artery [left] -> artery.left_circumflex_branch_of_coronary_artery
+  artery.marginal_branch_of_coronary_artery [right] -> artery.right_marginal_branch_of_coronary_artery
+  artery.conus_artery [right] -> artery.right_conus_artery
+  artery.first_anterior_ventricular_branch_of_coronary_artery [right] -> artery.right_first_anterior_ventricular_branch_of_coronary_artery
+  artery.posterior_interventricular_branch_of_coronary_artery [right] -> artery.right_posterior_interventricular_branch_of_coronary_artery
+  vein.posterior_vein_of_ventricle [left] -> vein.posterior_vein_of_left_ventricle
+  vein.marginal_vein [left] -> vein.left_marginal_vein
+  vein.marginal_vein [right] -> vein.right_marginal_vein
+  artery.first_posterior_ventricular_branch_of_coronary_artery [right] -> artery.right_first_posterior_ventricular_branch_of_coronary_artery
+  artery.coronary_artery [left] -> artery.left_coronary_artery
+  artery.coronary_artery [right] -> artery.right_coronary_artery
+  artery.first_septal_branch_of_posterior_interventricular_artery [right] -> artery.right_first_septal_branch_of_posterior_interventricular_artery
+  artery.second_septal_branch_of_posterior_interventricular_artery [right] -> artery.right_second_septal_branch_of_posterior_interventricular_artery
+  connective.corniculate_cartilage [left] -> connective.left_corniculate_cartilage
+  connective.corniculate_cartilage [right] -> connective.right_corniculate_cartilage
+  connective.vocal_ligament [left] -> connective.left_vocal_ligament
+  connective.vocal_ligament [right] -> connective.right_vocal_ligament
+  artery.posterior_basal_segmental_artery [left] -> artery.left_posterior_basal_segmental_artery
+  artery.lateral_basal_segmental_artery [left] -> artery.left_lateral_basal_segmental_artery
+  artery.anterior_basal_segmental_artery [left] -> artery.left_anterior_basal_segmental_artery
+  artery.medial_basal_segmental_artery [left] -> artery.left_medial_basal_segmental_artery
+  artery.superior_segmental_artery [left] -> artery.left_superior_segmental_artery
+  artery.posterior_segmental_artery [left] -> artery.left_posterior_segmental_artery
+  artery.apical_segmental_artery [left] -> artery.left_apical_segmental_artery
+  artery.pulmonary_artery [left] -> artery.left_pulmonary_artery (forced)
+  artery.pulmonary_artery [right] -> artery.right_pulmonary_artery (forced)
+  vein.superior_pulmonary_vein [left] -> vein.left_superior_pulmonary_vein (forced)
+  vein.superior_pulmonary_vein [right] -> vein.right_superior_pulmonary_vein (forced)
+  vein.apical_segmental_vein [left] -> vein.left_apical_segmental_vein
+  vein.apical_segmental_vein [right] -> vein.right_apical_segmental_vein
+  vein.inferior_pulmonary_vein [left] -> vein.left_inferior_pulmonary_vein (forced)
+  vein.inferior_pulmonary_vein [right] -> vein.right_inferior_pulmonary_vein (forced)
+  vein.anterior_basal_segmental_vein [left] -> vein.left_anterior_basal_segmental_vein
+  vein.anterior_basal_segmental_vein [right] -> vein.right_anterior_basal_segmental_vein
+  artery.apical_part_of_apical_segmental_artery [right] -> artery.right_apical_part_of_apical_segmental_artery
+  artery.apical_part_of_posterior_segmental_artery [right] -> artery.right_apical_part_of_posterior_segmental_artery
+  artery.posterior_part_of_posterior_segmental_artery [right] -> artery.right_posterior_part_of_posterior_segmental_artery
+  artery.upper_lobar_artery [right] -> artery.right_upper_lobar_artery
+  artery.posterior_branch_of_anterior_segmental_artery [right] -> artery.right_posterior_branch_of_anterior_segmental_artery
+  artery.anterior_branch_of_anterior_segmental_artery [right] -> artery.right_anterior_branch_of_anterior_segmental_artery
+  artery.anterior_part_of_apical_segmental_artery [right] -> artery.right_anterior_part_of_apical_segmental_artery
+  artery.lateral_branch_of_superior_segmental_artery [right] -> artery.right_lateral_branch_of_superior_segmental_artery
+  artery.medial_branch_of_superior_segmental_artery [right] -> artery.right_medial_branch_of_superior_segmental_artery
+  artery.superior_branch_of_superior_segmental_artery [right] -> artery.right_superior_branch_of_superior_segmental_artery
+  artery.lateral_branch_of_anterior_basal_segmental_artery [right] -> artery.right_lateral_branch_of_anterior_basal_segmental_artery
+  artery.basal_branch_of_anterior_basal_segmental_artery [right] -> artery.right_basal_branch_of_anterior_basal_segmental_artery
+  artery.lateral_branch_of_lateral_basal_segmental_artery [right] -> artery.right_lateral_branch_of_lateral_basal_segmental_artery
+  artery.mediobasal_branch_of_posterior_basal_segmental_artery [right] -> artery.right_mediobasal_branch_of_posterior_basal_segmental_artery
+  artery.accessory_subsuperior_branch_of_posterior_basal_segmental_artery [right] -> artery.right_accessory_subsuperior_branch_of_posterior_basal_segmental_artery
+  artery.laterobasal_branch_of_posterior_basal_segmental_artery [right] -> artery.right_laterobasal_branch_of_posterior_basal_segmental_artery
+  vein.inferior_part_of_anterior_segmental_vein [right] -> vein.right_inferior_part_of_anterior_segmental_vein
+  vein.superior_part_of_anterior_segmental_vein [right] -> vein.right_superior_part_of_anterior_segmental_vein
+  vein.anterior_part_of_apical_segmental_vein [right] -> vein.right_anterior_part_of_apical_segmental_vein
+  vein.superior_segmental_vein [right] -> vein.right_superior_segmental_vein
+  vein.medial_basal_segmental_vein [right] -> vein.right_medial_basal_segmental_vein
+  vein.apical_part_of_apical_segmental_vein [right] -> vein.right_apical_part_of_apical_segmental_vein
+  vein.anterior_superior_segmental_branch_of_portal_vein [right] -> vein.right_anterior_superior_segmental_branch_of_portal_vein
+  vein.anterior_inferior_segmental_branch_of_portal_vein [right] -> vein.right_anterior_inferior_segmental_branch_of_portal_vein
+  artery.hepatic_artery [left] -> artery.left_hepatic_artery
+  artery.hepatic_artery [right] -> artery.right_hepatic_artery
+  vein.lateral_inferior_segmental_tributary_of_hepatic_vein [left] -> vein.left_lateral_inferior_segmental_tributary_of_hepatic_vein
+  vein.lateral_superior_segmental_tributary_of_hepatic_vein [left] -> vein.left_lateral_superior_segmental_tributary_of_hepatic_vein
+  vein.medial_superior_segmental_tributary_of_hepatic_vein [left] -> vein.left_medial_superior_segmental_tributary_of_hepatic_vein
+  vein.posterior_inferior_segmental_branch_of_portal_vein [right] -> vein.right_posterior_inferior_segmental_branch_of_portal_vein
+  vein.posterior_superior_segmental_branch_of_portal_vein [right] -> vein.right_posterior_superior_segmental_branch_of_portal_vein
+  vein.posterior_inferior_segmental_tributary_of_hepatic_vein [right] -> vein.right_posterior_inferior_segmental_tributary_of_hepatic_vein
+  vein.posterior_superior_segmental_tributary_of_hepatic_vein [right] -> vein.right_posterior_superior_segmental_tributary_of_hepatic_vein
+  vein.anterior_superior_segmental_tributary_of_hepatic_vein [right] -> vein.right_anterior_superior_segmental_tributary_of_hepatic_vein
+  vein.lateral_inferior_segmental_branch_of_portal_vein [left] -> vein.left_lateral_inferior_segmental_branch_of_portal_vein
+  vein.lateral_superior_segmental_branch_of_portal_vein [left] -> vein.left_lateral_superior_segmental_branch_of_portal_vein
+  vein.medial_superior_segmental_branch_of_portal_vein [left] -> vein.left_medial_superior_segmental_branch_of_portal_vein
+  vein.medial_inferior_segmental_branch_of_portal_vein [left] -> vein.left_medial_inferior_segmental_branch_of_portal_vein
+  artery.ascending_branch_of_colic_artery [left] -> artery.left_ascending_branch_of_colic_artery
+  vein.colic_vein [left] -> vein.left_colic_vein (forced)
+  vein.colic_vein [right] -> vein.right_colic_vein (forced)
+  artery.descending_branch_of_colic_artery [left] -> artery.left_descending_branch_of_colic_artery
+  vein.common_iliac_vein [left] -> vein.left_common_iliac_vein
+  vein.common_iliac_vein [right] -> vein.right_common_iliac_vein
+  vein.internal_iliac_vein [left] -> vein.left_internal_iliac_vein
+  vein.internal_iliac_vein [right] -> vein.right_internal_iliac_vein
+  artery.posterior_division_of_renal_artery [left] -> artery.left_posterior_division_of_renal_artery
+  artery.posterior_division_of_renal_artery [right] -> artery.right_posterior_division_of_renal_artery
+  vein.renal_vein [left] -> vein.left_renal_vein (forced)
+  vein.renal_vein [right] -> vein.right_renal_vein (forced)
+  vein.suprarenal_vein [left] -> vein.left_suprarenal_vein (forced)
+  vein.suprarenal_vein [right] -> vein.right_suprarenal_vein (forced)
+  vein.brachiocephalic_vein [left] -> vein.left_brachiocephalic_vein
+  vein.brachiocephalic_vein [right] -> vein.right_brachiocephalic_vein
+  vein.external_iliac_vein [left] -> vein.left_external_iliac_vein
+  vein.external_iliac_vein [right] -> vein.right_external_iliac_vein
+  vein.ascending_lumbar_vein [left] -> vein.left_ascending_lumbar_vein
+  vein.ascending_lumbar_vein [right] -> vein.right_ascending_lumbar_vein
+  artery.colic_artery [left] -> artery.left_colic_artery
+  artery.colic_artery [right] -> artery.right_colic_artery
+  artery.gastric_artery [left] -> artery.left_gastric_artery (forced)
+  artery.gastric_artery [right] -> artery.right_gastric_artery (forced)
+  vein.gastric_vein [left] -> vein.left_gastric_vein (forced)
+  vein.gastric_vein [right] -> vein.right_gastric_vein (forced)
+  artery.gastro_epiploic_artery [left] -> artery.left_gastro_epiploic_artery
+  artery.gastro_epiploic_artery [right] -> artery.right_gastro_epiploic_artery
+  vein.gastroepiploic_vein [left] -> vein.left_gastroepiploic_vein
+  vein.gastroepiploic_vein [right] -> vein.right_gastroepiploic_vein
+  artery.inferior_epigastric_artery [left] -> artery.left_inferior_epigastric_artery (forced)
+  artery.inferior_epigastric_artery [right] -> artery.right_inferior_epigastric_artery (forced)
+  vein.inferior_epigastric_vein [left] -> vein.left_inferior_epigastric_vein (forced)
+  vein.inferior_epigastric_vein [right] -> vein.right_inferior_epigastric_vein (forced)
+  artery.superficial_epigastric_artery [left] -> artery.left_superficial_epigastric_artery (forced)
+  artery.superficial_epigastric_artery [right] -> artery.right_superficial_epigastric_artery (forced)
+  vein.superior_epigastric_vein [left] -> vein.left_superior_epigastric_vein (forced)
+  vein.superior_epigastric_vein [right] -> vein.right_superior_epigastric_vein (forced)
+  organ.intrahepatic_bile_ducts [left] -> organ.left_intrahepatic_bile_ducts
+  organ.intrahepatic_bile_ducts [right] -> organ.right_intrahepatic_bile_ducts
+  organ.papillary_muscles_of_ventricle [left] -> organ.papillary_muscles_of_left_ventricle
+  organ.papillary_muscles_of_ventricle [right] -> organ.papillary_muscles_of_right_ventricle
+  organ.atrium [left] -> organ.left_atrium (forced)
+  organ.atrium [right] -> organ.right_atrium (forced)
+  organ.segmental_bronchi [left] -> merged into organ.left_segmental_bronchi
+  organ.segmental_bronchi [right] -> merged into organ.right_segmental_bronchi
+  organ.main_bronchus [left] -> organ.left_main_bronchus (forced)
+  organ.main_bronchus [right] -> organ.right_main_bronchus (forced)
+  organ.upper_lobe_of_lung [left] -> organ.upper_lobe_of_left_lung (forced)
+  organ.upper_lobe_of_lung [right] -> organ.upper_lobe_of_right_lung (forced)
+  organ.lower_lobe_of_lung [left] -> organ.lower_lobe_of_left_lung
+  organ.lower_lobe_of_lung [right] -> organ.lower_lobe_of_right_lung
 Side-label corrections from geometry: 4
-  FJ1469 "Left flexor pollicis brevis" at x=-279 mm -> side corrected to right
+  FJ1469 "Left flexor pollicis brevis" at x=-280 mm -> side corrected to right
   FJ1469M "Right flexor pollicis brevis" at x=264 mm -> side corrected to left
   FJ2754 "Left middle pharyngeal constrictor" at x=-19 mm -> side corrected to right
   FJ2742 "Right middle pharyngeal constrictor" at x=2 mm -> side corrected to left
-Laterality checked on 277 paired structures.
-bones: simplified 1540938 -> 589932 vertices (error bound 0.2% of each mesh radius)
+Laterality checked on 546 paired structures.
+bones: simplified 1540938 -> 589884 vertices (error bound 0.2% of each mesh radius)
 bones.glb: 1.9 MB
-muscles: simplified 7847208 -> 1947270 vertices (error bound 0.2% of each mesh radius)
-muscles.glb: 8.4 MB
+muscles: simplified 7969446 -> 1975800 vertices (error bound 0.2% of each mesh radius)
+muscles.glb: 8.5 MB
+organs: simplified 2577108 -> 910176 vertices (error bound 0.2% of each mesh radius)
+organs.glb: 3.4 MB
+arteries: simplified 2763714 -> 1618080 vertices (error bound 0.05% of each mesh radius)
+arteries.glb: 4.9 MB
+veins: simplified 2708130 -> 1060110 vertices (error bound 0.05% of each mesh radius)
+veins.glb: 3.1 MB
+nerves: simplified 153000 -> 129402 vertices (error bound 0.05% of each mesh radius)
+nerves.glb: 0.4 MB
+cns: simplified 1381470 -> 536652 vertices (error bound 0.2% of each mesh radius)
+cns.glb: 1.6 MB
+connective: simplified 772170 -> 336018 vertices (error bound 0.2% of each mesh radius)
+connective.glb: 1.3 MB
 
 STRUCTURES:
+nerve.anterior_ethmoidal_nerve	Anterior ethmoidal nerve	L1 R1 M0		bp3d-4.0
+connective.check_ligament_of_lateral_rectus	Check ligament of lateral rectus	L1 R1 M0		bp3d-4.0
+nerve.ciliary_ganglion	Ciliary ganglion	L1 R1 M0		bp3d-4.0
+nerve.frontal_nerve	Frontal nerve	L1 R1 M0		bp3d-4.0
+connective.common_tendinous_ring	Common tendinous ring	L1 R1 M0		bp3d-4.0
+connective.check_ligament_of_medial_rectus	Check ligament of medial rectus	L1 R1 M0		bp3d-4.0
+nerve.inferior_branch_of_oculomotor_nerve	Inferior branch of oculomotor nerve	L1 R1 M0		bp3d-4.0
 muscle.inferior_oblique	Inferior oblique	L1 R1 M0		bp3d-4.0
 muscle.inferior_rectus	Inferior rectus	L1 R1 M0		bp3d-4.0
+nerve.infratrochlear_nerve	Infratrochlear nerve	L1 R1 M0		bp3d-4.0
+nerve.lacrimal_nerve	Lacrimal nerve	L1 R1 M0		bp3d-4.0
 muscle.lateral_rectus	Lateral rectus	L1 R1 M0		bp3d-4.0
 muscle.levator_palpebrae_superioris	Levator palpebrae superioris	L1 R1 M0		bp3d-4.0
 muscle.medial_rectus	Medial rectus	L1 R1 M0		bp3d-4.0
+nerve.nasociliary_nerve	Nasociliary nerve	L1 R1 M0		bp3d-4.0
+nerve.communicating_branch_of_nasociliary_nerve_with_left_ciliary_ganglion	Communicating branch of nasociliary nerve with left ciliary ganglion	L0 R0 M1		bp3d-4.0
+nerve.ophthalmic_nerve	Ophthalmic nerve	L1 R1 M0		bp3d-4.0
+nerve.optic_nerve	Optic nerve	L2 R2 M0		bp3d-4.0
+nerve.posterior_ethmoidal_nerve	Posterior ethmoidal nerve	L1 R1 M0		bp3d-4.0
+nerve.long_ciliary_nerve	Long ciliary nerve	L1 R1 M0		bp3d-4.0
+nerve.short_ciliary_nerve	Short ciliary nerve	L0 R0 M2		bp3d-4.0
+connective.suspensory_ligament_of_lens	Suspensory ligament of lens	L1 R1 M0		bp3d-4.0
+nerve.superior_branch_of_oculomotor_nerve	Superior branch of oculomotor nerve	L1 R1 M0		bp3d-4.0
 muscle.superior_oblique	Superior oblique	L1 R1 M0		bp3d-4.0
 muscle.superior_rectus	Superior rectus	L1 R1 M0		bp3d-4.0
+connective.tarsal_plate_of_upper_eyelid	Tarsal plate of upper eyelid	L1 R1 M0		bp3d-4.0
+nerve.supra_orbital_nerve	Supra-orbital nerve	L1 R1 M0		bp3d-4.0
+nerve.supratrochlear_nerve	Supratrochlear nerve	L1 R1 M0		bp3d-4.0
+connective.tarsal_plate_of_lower_eyelid	Tarsal plate of lower eyelid	L1 R1 M0		bp3d-4.0
+connective.trochlea_of_superior_oblique	Trochlea of superior oblique	L1 R1 M0		bp3d-4.0
+nerve.trochlear_nerve	Trochlear nerve	L1 R1 M0		bp3d-4.0
+nerve.communicating_branch_of_nasociliary_nerve_with_right_ciliary_ganglion	Communicating branch of nasociliary nerve with right ciliary ganglion	L0 R0 M1		bp3d-4.0
 muscle.first_lumbrical_of_foot	First lumbrical of foot	L1 R1 M0		bp3d-4.0
 muscle.first_plantar_interosseous_of_foot	First plantar interosseous of foot	L1 R1 M0		bp3d-4.0
 muscle.second_lumbrical_of_foot	Second lumbrical of foot	L1 R1 M0		bp3d-4.0
@@ -96,6 +333,7 @@ muscle.third_plantar_interosseous_of_foot	Third plantar interosseous of foot	L1 
 muscle.fourth_lumbrical_of_foot	Fourth lumbrical of foot	L1 R1 M0		bp3d-4.0
 muscle.abductor_digiti_minimi_of_foot	Abductor digiti minimi of foot	L1 R1 M0		bp3d-4.0
 muscle.flexor_digiti_minimi_brevis_of_foot	Flexor digiti minimi brevis of foot	L1 R1 M0		bp3d-4.0
+connective.interosseous_membrane_of_leg	Interosseous membrane of leg	L1 R1 M0		bp3d-4.0
 muscle.flexor_hallucis_brevis	Flexor hallucis brevis	L2 R2 M0	lateral head, medial head	bp3d-4.0
 muscle.gastrocnemius	Gastrocnemius	L2 R2 M0	lateral head, medial head	bp3d-4.0
 muscle.biceps_femoris	Biceps femoris	L2 R2 M0	long head, short head	bp3d-4.0
@@ -106,6 +344,7 @@ muscle.adductor_brevis	Adductor brevis	L1 R1 M0		bp3d-4.0
 muscle.adductor_longus	Adductor longus	L1 R1 M0		bp3d-4.0
 muscle.adductor_magnus	Adductor magnus	L1 R1 M0		bp3d-4.0
 muscle.adductor_minimus	Adductor minimus	L1 R1 M0		bp3d-4.0
+connective.calcaneal_tendon	Calcaneal tendon	L1 R1 M0		bp3d-4.0
 muscle.extensor_digitorum_longus	Extensor digitorum longus	L1 R1 M0		bp3d-4.0
 muscle.extensor_hallucis_brevis	Extensor hallucis brevis	L1 R1 M0		bp3d-4.0
 muscle.extensor_hallucis_longus	Extensor hallucis longus	L1 R1 M0		bp3d-4.0
@@ -123,6 +362,8 @@ muscle.gluteus_medius	Gluteus medius	L1 R1 M0		bp3d-4.0
 muscle.gluteus_minimus	Gluteus minimus	L1 R1 M0		bp3d-4.0
 muscle.gracilis	Gracilis	L1 R1 M0		bp3d-4.0
 muscle.iliacus	Iliacus	L1 R1 M0		bp3d-4.0
+connective.iliotibial_tract	Iliotibial tract	L1 R1 M0		bp3d-4.0
+connective.long_plantar_ligament	Long plantar ligament	L1 R1 M0		bp3d-4.0
 muscle.obturator_externus	Obturator externus	L1 R1 M0		bp3d-4.0
 muscle.obturator_internus	Obturator internus	L1 R1 M0		bp3d-4.0
 muscle.pectineus	Pectineus	L1 R1 M0		bp3d-4.0
@@ -143,6 +384,7 @@ muscle.vastus_intermedius	Vastus intermedius	L1 R1 M0		bp3d-4.0
 muscle.vastus_lateralis	Vastus lateralis	L1 R1 M0		bp3d-4.0
 muscle.vastus_medialis	Vastus medialis	L1 R1 M0		bp3d-4.0
 muscle.pectoralis_major	Pectoralis major	L3 R3 M0	abdominal part, clavicular part, sternocostal part	bp3d-4.0
+connective.linea_alba	Linea alba	L0 R0 M1		bp3d-4.0
 muscle.coccygeus	Coccygeus	L2 R1 M0		bp3d-4.0
 muscle.external_intercostal	External intercostal	L0 R0 M1		bp3d-4.0
 muscle.external_oblique	External oblique	L1 R1 M0		bp3d-4.0
@@ -155,14 +397,19 @@ muscle.puborectalis	Puborectalis	L2 R1 M0		bp3d-4.0
 muscle.serratus_anterior	Serratus anterior	L1 R1 M0		bp3d-4.0
 muscle.subclavius	Subclavius	L1 R1 M0		bp3d-4.0
 muscle.transversus_thoracis	Transversus thoracis	L1 R1 M0		bp3d-4.0
+muscle.levatores_costarum_breves	Levatores costarum breves	L1 R1 M0		bp3d-4.0
+muscle.levatores_costarum_longi	Levatores costarum longi	L1 R1 M0		bp3d-4.0
+connective.tendinous_arch_of_levator_ani	Tendinous arch of levator ani	L0 R0 M2		bp3d-4.0
 muscle.abductor_digiti_minimi_of_hand	Abductor digiti minimi of hand	L1 R1 M0		bp3d-4.0
 muscle.deltoid	Deltoid	L3 R3 M0	acromial part, clavicular part, spinal part	bp3d-4.0
 muscle.flexor_pollicis_brevis	Flexor pollicis brevis	L2 R2 M0	superficial head	bp3d-4.0
 muscle.flexor_digiti_minimi_brevis_of_hand	Flexor digiti minimi brevis of hand	L1 R1 M0		bp3d-4.0
+connective.flexor_retinaculum_of_wrist	Flexor retinaculum of wrist	L1 R1 M0		bp3d-4.0
 muscle.extensor_carpi_ulnaris	Extensor carpi ulnaris	L2 R2 M0		bp3d-4.0
 muscle.flexor_carpi_ulnaris	Flexor carpi ulnaris	L2 R2 M0	humeral head, ulnar head	bp3d-4.0
 muscle.pronator_teres	Pronator teres	L2 R2 M0	humeral head, ulnar head	bp3d-4.0
 muscle.flexor_digitorum_superficialis	Flexor digitorum superficialis	L2 R2 M0		bp3d-4.0
+connective.interosseous_membrane_of_forearm	Interosseous membrane of forearm	L1 R1 M0		bp3d-4.0
 muscle.triceps_brachii	Triceps brachii	L3 R3 M0	lateral head, long head, medial head	bp3d-4.0
 muscle.biceps_brachii	Biceps brachii	L2 R2 M0	long head, short head	bp3d-4.0
 muscle.adductor_pollicis	Adductor pollicis	L2 R2 M0	oblique head, transverse head	bp3d-4.0
@@ -218,7 +465,11 @@ muscle.splenius_capitis	Splenius capitis	L1 R1 M0		bp3d-4.0
 muscle.splenius_cervicis	Splenius cervicis	L1 R1 M0		bp3d-4.0
 muscle.lateral_lumbar_intertransversarius	Lateral lumbar intertransversarius	L0 R0 M1		bp3d-4.0
 muscle.medial_lumbar_intertransversarius	Medial lumbar intertransversarius	L0 R0 M1		bp3d-4.0
+muscle.anterior_cervical_intertransversarii	Anterior cervical intertransversarii	L0 R0 M1		bp3d-4.0
+muscle.interspinales_lumborum	Interspinales lumborum	L0 R0 M1		bp3d-4.0
 muscle.interspinalis_thoracis	Interspinalis thoracis	L1 R1 M0		bp3d-4.0
+muscle.interspinales_cervicis	Interspinales cervicis	L0 R0 M1		bp3d-4.0
+muscle.posterior_cervical_intertransversarii	Posterior cervical intertransversarii	L0 R0 M1		bp3d-4.0
 muscle.trapezius	Trapezius	L3 R3 M0	transverse part, ascending part, descending part	bp3d-4.0
 muscle.digastric	Digastric	L3 R2 M0		bp3d-4.0
 muscle.longus_colli	Longus colli	L3 R0 M0	inferior oblique part, superior oblique part, vertical intermediate part	bp3d-4.0
@@ -241,26 +492,331 @@ muscle.sternohyoid	Sternohyoid	L1 R1 M0		bp3d-4.0
 muscle.sternothyroid	Sternothyroid	L1 R1 M0		bp3d-4.0
 muscle.stylohyoid	Stylohyoid	L1 R1 M0		bp3d-4.0
 muscle.thyrohyoid	Thyrohyoid	L1 R1 M0		bp3d-4.0
+artery.anterior_cerebral_artery	Anterior cerebral artery	L1 R1 M0		bp3d-4.0
+artery.anterior_communicating_artery	Anterior communicating artery	L0 R0 M1		bp3d-4.0
+artery.anterior_inferior_cerebellar_artery	Anterior inferior cerebellar artery	L0 R0 M1		bp3d-4.0
+artery.anterior_spinal_artery	Anterior spinal artery	L1 R1 M0		bp3d-4.0
+artery.anterior_choroidal_artery	Anterior choroidal artery	L1 R1 M0		bp3d-4.0
+artery.anterior_temporal_artery	Anterior temporal artery	L1 R1 M0		bp3d-4.0
+artery.middle_cerebral_artery	Middle cerebral artery	L3 R3 M0	insular part, sphenoid part	bp3d-4.0
+artery.anterior_temporal_branch_of_lateral_occipital_artery	Anterior temporal branch of lateral occipital artery	L1 R1 M0		bp3d-4.0
+artery.anterolateral_central_branch_of_middle_cerebral_artery	Anterolateral central branch of middle cerebral artery	L2 R2 M0		bp3d-4.0
+artery.artery_of_central_sulcus	Artery of central sulcus	L0 R0 M2		bp3d-4.0
+artery.artery_of_postcentral_sulcus	Artery of postcentral sulcus	L1 R1 M0		bp3d-4.0
+artery.anterior_parietal_artery	Anterior parietal artery	L1 R1 M0		bp3d-4.0
+artery.artery_of_precentral_sulcus	Artery of precentral sulcus	L3 R3 M0		bp3d-4.0
+artery.basilar_artery	Basilar artery	L0 R0 M2		bp3d-4.0
+artery.branch_of_middle_cerebral_artery_to_right_angular_gyrus	Branch of middle cerebral artery to right angular gyrus	L0 R0 M1		bp3d-4.0
+artery.branch_of_middle_cerebral_artery_to_left_angular_gyrus	Branch of middle cerebral artery to left angular gyrus	L0 R0 M1		bp3d-4.0
+artery.branch_of_anterior_choroidal_artery_to_posterior_limb_of_right_internal_capsule	Branch of anterior choroidal artery to posterior limb of right internal capsule	L0 R0 M1		bp3d-4.0
+artery.branch_of_anterior_choroidal_artery_to_posterior_limb_of_left_internal_capsule	Branch of anterior choroidal artery to posterior limb of left internal capsule	L0 R0 M1		bp3d-4.0
+artery.thalamogeniculate_artery	Thalamogeniculate artery	L1 R1 M0		bp3d-4.0
+artery.splenial_artery	Splenial artery	L2 R2 M0		bp3d-4.0
+artery.hypothalamic_branch_of_posterior_communicating_artery	Hypothalamic branch of posterior communicating artery	L1 R1 M0		bp3d-4.0
+artery.middle_temporal_branch_of_lateral_occipital_artery	Middle temporal branch of lateral occipital artery	L1 R1 M0		bp3d-4.0
+artery.internal_carotid_artery	Internal carotid artery	L1 R1 M0		bp3d-4.0
+artery.lateral_branch_of_superior_cerebellar_artery	Lateral branch of superior cerebellar artery	L1 R1 M0		bp3d-4.0
+artery.lateral_branch_of_pontine_artery	Lateral branch of pontine artery	L1 R1 M0		bp3d-4.0
+artery.lateral_frontobasal_artery	Lateral frontobasal artery	L2 R2 M0		bp3d-4.0
+artery.lateral_occipital_artery	Lateral occipital artery	L1 R1 M0		bp3d-4.0
+artery.medial_branch_of_superior_cerebellar_artery	Medial branch of superior cerebellar artery	L1 R1 M0		bp3d-4.0
+artery.medial_branch_of_pontine_artery	Medial branch of pontine artery	L1 R1 M0		bp3d-4.0
+artery.medial_frontobasal_artery	Medial frontobasal artery	L1 R1 M0		bp3d-4.0
+artery.medial_occipital_artery	Medial occipital artery	L1 R1 M0		bp3d-4.0
+artery.middle_temporal_branch_of_middle_cerebral_artery	Middle temporal branch of middle cerebral artery	L1 R1 M0		bp3d-4.0
+artery.ophthalmic_artery	Ophthalmic artery	L1 R1 M0		bp3d-4.0
+artery.posterior_inferior_cerebellar_artery	Posterior inferior cerebellar artery	L13 R13 M0		bp3d-4.0
+artery.polar_temporal_artery	Polar temporal artery	L1 R1 M0		bp3d-4.0
+artery.posterior_communicating_artery	Posterior communicating artery	L1 R1 M0		bp3d-4.0
+artery.posterior_cerebral_artery	Posterior cerebral artery	L2 R2 M0	postcommunicating part, precommunicating part	bp3d-4.0
+artery.posterior_parietal_artery	Posterior parietal artery	L1 R1 M0		bp3d-4.0
+artery.posterior_temporal_branch_of_middle_cerebral_artery	Posterior temporal branch of middle cerebral artery	L1 R1 M0		bp3d-4.0
+artery.inferior_terminal_branch_of_middle_cerebral_artery	Inferior terminal branch of middle cerebral artery	L1 R1 M0		bp3d-4.0
+artery.posterior_temporal_branches_of_lateral_occipital_artery	Posterior temporal branches of lateral occipital artery	L0 R0 M1		bp3d-4.0
+artery.thalamoperforating_artery	Thalamoperforating artery	L1 R1 M0		bp3d-4.0
+artery.posteromedial_central_branch_of_posterior_cerebral_artery	Posteromedial central branch of posterior cerebral artery	L1 R1 M0		bp3d-4.0
+artery.prefrontal_artery	Prefrontal artery	L1 R1 M0		bp3d-4.0
+artery.vertebral_artery	Vertebral artery	L1 R1 M0		bp3d-4.0
+artery.superior_cerebellar_artery	Superior cerebellar artery	L1 R1 M0		bp3d-4.0
+artery.posterior_medial_choroidal_artery	Posterior medial choroidal artery	L1 R1 M0		bp3d-4.0
+artery.superior_vermian_branch_of_medial_branch_of_superior_cerebellar_artery	Superior vermian branch of medial branch of superior cerebellar artery	L1 R1 M0		bp3d-4.0
+artery.temporo_occipital_branch_of_middle_cerebral_artery	Temporo-occipital branch of middle cerebral artery	L1 R1 M0		bp3d-4.0
+cns.third_ventricle	Third ventricle	L0 R0 M1		bp3d-4.0
+cns.fourth_ventricle	Fourth ventricle	L0 R0 M1		bp3d-4.0
+cns.angular_gyrus	Angular gyrus	L1 R1 M0		bp3d-4.0
+cns.anterior_commissure	Anterior commissure	L0 R0 M1		bp3d-4.0
+cns.central_canal_of_spinal_cord	Central canal of spinal cord	L0 R0 M1		bp3d-4.0
+cns.cerebral_aqueduct	Cerebral aqueduct	L0 R0 M1		bp3d-4.0
+cns.cingulate_gyrus	Cingulate gyrus	L1 R1 M0		bp3d-4.0
+cns.commissure_of_fornix_of_forebrain	Commissure of fornix of forebrain	L0 R0 M1		bp3d-4.0
+cns.corpus_callosum	Corpus callosum	L0 R0 M1		bp3d-4.0
+cns.habenula	Habenula	L0 R0 M1		bp3d-4.0
+cns.inferior_frontal_gyrus	Inferior frontal gyrus	L1 R1 M0		bp3d-4.0
+cns.inferior_temporal_gyrus	Inferior temporal gyrus	L1 R1 M0		bp3d-4.0
+cns.insula	Insula	L1 R1 M0		bp3d-4.0
+cns.internal_capsule	Internal capsule	L1 R1 M0		bp3d-4.0
+cns.interventricular_foramen	Interventricular foramen	L0 R0 M1		bp3d-4.0
+cns.amygdala	Amygdala	L1 R1 M0		bp3d-4.0
+cns.caudate_nucleus	Caudate nucleus	L1 R1 M0		bp3d-4.0
+cns.choroid_plexus_of_cerebral_hemisphere	Choroid plexus of cerebral hemisphere	L0 R0 M2		bp3d-4.0
+cns.fornix_of_forebrain	Fornix of forebrain	L1 R1 M0		bp3d-4.0
+cns.globus_pallidus	Globus pallidus	L1 R1 M0		bp3d-4.0
+cns.white_matter_of_cerebral_hemisphere	White matter of cerebral hemisphere	L1 R1 M0		bp3d-4.0
+cns.hippocampus	Hippocampus	L1 R1 M0		bp3d-4.0
+cns.hypothalamus	Hypothalamus	L0 R0 M2		bp3d-4.0
+cns.brachium_of_inferior_colliculus	Brachium of inferior colliculus	L1 R1 M0		bp3d-4.0
+cns.inferior_colliculus	Inferior colliculus	L1 R1 M0		bp3d-4.0
+cns.lamina_terminalis	Lamina terminalis	L0 R0 M1		bp3d-4.0
+cns.lateral_geniculate_body	Lateral geniculate body	L1 R1 M0		bp3d-4.0
+cns.lateral_ventricle	Lateral ventricle	L1 R1 M0		bp3d-4.0
+cns.mammillary_body	Mammillary body	L0 R0 M2		bp3d-4.0
+cns.medulla_oblongata	Medulla oblongata	L0 R0 M2		bp3d-4.0
+cns.midbrain	Midbrain	L0 R0 M2		bp3d-4.0
+nerve.optic_chiasm	Optic chiasm	L0 R0 M2		bp3d-4.0
+nerve.optic_tract	Optic tract	L1 R1 M0		bp3d-4.0
+cns.peduncle_of_midbrain	Peduncle of midbrain	L0 R0 M2		bp3d-4.0
+cns.pons	Pons	L0 R0 M2		bp3d-4.0
+cns.putamen	Putamen	L1 R1 M0		bp3d-4.0
+cns.stria_terminalis	Stria terminalis	L0 R0 M1		bp3d-4.0
+cns.superior_colliculus	Superior colliculus	L1 R1 M0		bp3d-4.0
+cns.tuber_cinereum	Tuber cinereum	L0 R0 M2		bp3d-4.0
+cns.cerebellum	Cerebellum	L0 R0 M2		bp3d-4.0
+cns.thalamus	Thalamus	L1 R1 M0		bp3d-4.0
+cns.fusiform_gyrus	Fusiform gyrus	L1 R1 M0		bp3d-4.0
+cns.parahippocampal_gyrus	Parahippocampal gyrus	L1 R1 M0		bp3d-4.0
+cns.middle_frontal_gyrus	Middle frontal gyrus	L1 R1 M0		bp3d-4.0
+cns.middle_temporal_gyrus	Middle temporal gyrus	L1 R1 M0		bp3d-4.0
+cns.occipital_lobe	Occipital lobe	L1 R1 M0		bp3d-4.0
+cns.orbital_gyrus	Orbital gyrus	L0 R0 M2		bp3d-4.0
+cns.postcentral_gyrus	Postcentral gyrus	L1 R1 M0		bp3d-4.0
+cns.posterior_commissure	Posterior commissure	L0 R0 M1		bp3d-4.0
+cns.precentral_gyrus	Precentral gyrus	L1 R1 M0		bp3d-4.0
+cns.medial_geniculate_body	Medial geniculate body	L1 R1 M0		bp3d-4.0
+cns.septum_of_telencephalon	Septum of telencephalon	L0 R0 M1		bp3d-4.0
+cns.superior_frontal_gyrus	Superior frontal gyrus	L1 R1 M0		bp3d-4.0
+cns.superior_parietal_lobule	Superior parietal lobule	L1 R1 M0		bp3d-4.0
+cns.superior_temporal_gyrus	Superior temporal gyrus	L2 R2 M0	anterior part of superior temporal gyrus, posterior part of superior temporal gyrus	bp3d-4.0
+cns.supramarginal_gyrus	Supramarginal gyrus	L1 R1 M0		bp3d-4.0
+connective.tentorium_cerebelli	Tentorium cerebelli	L0 R0 M1		bp3d-4.0
+vein.hepatic_portal_vein	Hepatic portal vein	L0 R0 M1		bp3d-4.0
+vein.tributary_of_middle_hepatic_vein	Tributary of middle hepatic vein	L0 R0 M1		bp3d-4.0
+artery.lobe_branch_of_left_hepatic_artery	Lobe branch of left hepatic artery	L0 R0 M1		bp3d-4.0
+artery.lobe_branch_of_right_hepatic_artery	Lobe branch of right hepatic artery	L0 R0 M1		bp3d-4.0
+artery.superior_mesenteric_artery	Superior mesenteric artery	L0 R0 M3		bp3d-4.0
+artery.descending_thoracic_aorta	Descending thoracic aorta	L0 R0 M1		bp3d-4.0
+artery.abdominal_aorta	Abdominal aorta	L0 R0 M1		bp3d-4.0
+artery.bronchial_artery	Bronchial artery	L0 R0 M1		bp3d-4.0
+artery.esophageal_artery	Esophageal artery	L0 R0 M1		bp3d-4.0
+artery.superior_intercostal_artery	Superior intercostal artery	L1 R1 M0		bp3d-4.0
+artery.internal_thoracic_artery	Internal thoracic artery	L1 R1 M0		bp3d-4.0
+artery.lateral_thoracic_artery	Lateral thoracic artery	L1 R1 M0		bp3d-4.0
+artery.first_posterior_intercostal_artery	First posterior intercostal artery	L1 R1 M0		bp3d-4.0
+artery.second_posterior_intercostal_artery	Second posterior intercostal artery	L1 R1 M0		bp3d-4.0
+artery.posterior_intercostal_arteries	Posterior intercostal arteries	L0 R0 M2		bp3d-4.0
+artery.subcostal_artery	Subcostal artery	L1 R1 M0		bp3d-4.0
+artery.musculophrenic_artery	Musculophrenic artery	L1 R1 M0		bp3d-4.0
+vein.accessory_hemiazygos_vein	Accessory hemiazygos vein	L0 R0 M1		bp3d-4.0
+vein.anterior_intercostal_veins	Anterior intercostal veins	L0 R0 M2		bp3d-4.0
+vein.superior_intercostal_vein	Superior intercostal vein	L1 R1 M0		bp3d-4.0
+vein.subcostal_vein	Subcostal vein	L1 R1 M0		bp3d-4.0
+artery.ileal_branch_of_inferior_branch_of_ileocolic_artery	Ileal branch of inferior branch of ileocolic artery	L0 R0 M1		bp3d-4.0
+artery.renal_artery	Renal artery	L2 R2 M0		bp3d-4.0
+artery.inferior_segmental_branch_of_renal_artery	Inferior segmental branch of renal artery	L1 R1 M0		bp3d-4.0
+artery.dorsalis_pedis_artery	Dorsalis pedis artery	L1 R1 M0		bp3d-4.0
+artery.descending_branch_of_lateral_circumflex_femoral_artery	Descending branch of lateral circumflex femoral artery	L1 R1 M0		bp3d-4.0
+artery.distal_perforating_artery	Distal perforating artery	L0 R0 M2		bp3d-4.0
+vein.dorsal_venous_arch_of_foot	Dorsal venous arch of foot	L2 R2 M0		bp3d-4.0
+artery.anterior_tibial_artery	Anterior tibial artery	L1 R1 M0		bp3d-4.0
+artery.anterior_tibial_recurrent_artery	Anterior tibial recurrent artery	L1 R1 M0		bp3d-4.0
+artery.arcuate_artery	Arcuate artery	L1 R1 M0		bp3d-4.0
+artery.deep_plantar_artery	Deep plantar artery	L1 R1 M0		bp3d-4.0
+artery.descending_genicular_artery	Descending genicular artery	L1 R1 M0		bp3d-4.0
+artery.dorsal_digital_artery_of_foot	Dorsal digital artery of foot	L0 R0 M2		bp3d-4.0
+artery.femoral_artery	Femoral artery	L1 R1 M0		bp3d-4.0
+artery.inferior_lateral_genicular_artery	Inferior lateral genicular artery	L1 R1 M0		bp3d-4.0
+artery.inferior_medial_genicular_artery	Inferior medial genicular artery	L1 R1 M0		bp3d-4.0
+artery.lateral_circumflex_femoral_artery	Lateral circumflex femoral artery	L1 R1 M0		bp3d-4.0
+artery.lateral_plantar_artery	Lateral plantar artery	L1 R1 M0		bp3d-4.0
+artery.lateral_superior_genicular_artery	Lateral superior genicular artery	L1 R1 M0		bp3d-4.0
+artery.lateral_tarsal_artery	Lateral tarsal artery	L1 R1 M0		bp3d-4.0
+artery.medial_plantar_artery	Medial plantar artery	L1 R1 M0		bp3d-4.0
+artery.medial_superior_genicular_artery	Medial superior genicular artery	L1 R1 M0		bp3d-4.0
+artery.middle_genicular_artery	Middle genicular artery	L1 R1 M0		bp3d-4.0
+artery.plantar_arch	Plantar arch	L1 R1 M0		bp3d-4.0
+artery.popliteal_artery	Popliteal artery	L1 R1 M0		bp3d-4.0
+artery.posterior_tibial_artery	Posterior tibial artery	L1 R1 M0		bp3d-4.0
+artery.superficial_medial_plantar_artery	Superficial medial plantar artery	L1 R1 M0		bp3d-4.0
+artery.perforating_arteries	Perforating arteries	L0 R0 M4		bp3d-4.0
+artery.calcaneal_branches_of_posterior_tibial_artery	Calcaneal branches of posterior tibial artery	L0 R0 M2		bp3d-4.0
+artery.common_plantar_digital_arteries	Common plantar digital arteries	L0 R0 M2		bp3d-4.0
+artery.dorsal_digital_arteries	Dorsal digital arteries	L0 R0 M4		bp3d-4.0
+artery.plantar_digital_arteries_proper	Plantar digital arteries proper	L0 R0 M3		bp3d-4.0
+artery.plantar_metatarsal_artery	Plantar metatarsal artery	L0 R0 M2		bp3d-4.0
+vein.anterior_tibial_vein	Anterior tibial vein	L2 R2 M0		bp3d-4.0
+vein.deep_femoral_vein	Deep femoral vein	L1 R1 M0		bp3d-4.0
+vein.perforating_veins	Perforating veins	L0 R0 M5		bp3d-4.0
+vein.femoral_vein	Femoral vein	L1 R1 M0		bp3d-4.0
+vein.great_saphenous_vein	Great saphenous vein	L1 R1 M0		bp3d-4.0
+vein.genicular_vein	Genicular vein	L4 R4 M0		bp3d-4.0
+vein.tributary_of_plantar_venous_arch	Tributary of plantar venous arch	L0 R0 M4		bp3d-4.0
+vein.popliteal_vein	Popliteal vein	L1 R1 M0		bp3d-4.0
+vein.posterior_tibial_vein	Posterior tibial vein	L1 R1 M0		bp3d-4.0
+vein.plantar_digital_veins	Plantar digital veins	L0 R0 M2		bp3d-4.0
+vein.small_saphenous_vein	Small saphenous vein	L1 R1 M0		bp3d-4.0
+vein.plantar_venous_arch_of_foot	Plantar venous arch of foot	L1 R1 M0		bp3d-4.0
+vein.dorsal_digital_veins	Dorsal digital veins	L0 R0 M2		bp3d-4.0
+vein.dorsal_metacarpal_vein	Dorsal metacarpal vein	L0 R0 M2		bp3d-4.0
+vein.lateral_circumflex_femoral_vein	Lateral circumflex femoral vein	L1 R1 M0		bp3d-4.0
+vein.medial_circumflex_femoral_vein	Medial circumflex femoral vein	L1 R1 M0		bp3d-4.0
+vein.plantar_metatarsal_vein	Plantar metatarsal vein	L0 R0 M2		bp3d-4.0
+artery.inferior_thyroid_artery	Inferior thyroid artery	L1 R1 M0		bp3d-4.0
+artery.acromial_branch_of_thoraco_acromial_artery	Acromial branch of thoraco-acromial artery	L1 R1 M0		bp3d-4.0
+artery.anterior_circumflex_humeral_artery	Anterior circumflex humeral artery	L1 R1 M0		bp3d-4.0
+vein.anterior_circumflex_humeral_vein	Anterior circumflex humeral vein	L1 R1 M0		bp3d-4.0
+artery.anterior_interosseous_artery	Anterior interosseous artery	L1 R1 M0		bp3d-4.0
+artery.inferior_ulnar_collateral_artery	Inferior ulnar collateral artery	L1 R1 M0		bp3d-4.0
+artery.axillary_artery	Axillary artery	L1 R1 M0		bp3d-4.0
+vein.axillary_vein	Axillary vein	L1 R1 M0		bp3d-4.0
+vein.basilic_vein	Basilic vein	L1 R1 M0		bp3d-4.0
+artery.brachial_artery	Brachial artery	L1 R1 M0		bp3d-4.0
+vein.cephalic_vein	Cephalic vein	L1 R1 M0		bp3d-4.0
+artery.circumflex_scapular_artery	Circumflex scapular artery	L1 R1 M0		bp3d-4.0
+vein.circumflex_scapular_vein	Circumflex scapular vein	L1 R1 M0		bp3d-4.0
+artery.common_interosseous_artery	Common interosseous artery	L1 R1 M0		bp3d-4.0
+artery.costocervical_trunk	Costocervical trunk	L1 R1 M0		bp3d-4.0
+artery.deep_brachial_artery	Deep brachial artery	L1 R1 M0		bp3d-4.0
+artery.deep_cervical_artery	Deep cervical artery	L1 R1 M0		bp3d-4.0
+artery.deep_palmar_arch	Deep palmar arch	L1 R1 M0		bp3d-4.0
+vein.dorsal_venous_network_of_hand	Dorsal venous network of hand	L1 R1 M0		bp3d-4.0
+vein.deep_palmar_venous_arch	Deep palmar venous arch	L1 R1 M0		bp3d-4.0
+artery.deltoid_branch_of_thoraco_acromial_artery	Deltoid branch of thoraco-acromial artery	L1 R1 M0		bp3d-4.0
+artery.dorsal_carpal_branch_of_radial_artery	Dorsal carpal branch of radial artery	L1 R1 M0		bp3d-4.0
+artery.dorsal_scapular_artery	Dorsal scapular artery	L1 R1 M0		bp3d-4.0
+vein.lateral_thoracic_vein	Lateral thoracic vein	L1 R1 M0		bp3d-4.0
+vein.median_antebrachial_vein	Median antebrachial vein	L1 R1 M0		bp3d-4.0
+vein.median_cubital_vein	Median cubital vein	L1 R1 M0		bp3d-4.0
+artery.dorsal_carpal_branch_of_ulnar_artery	Dorsal carpal branch of ulnar artery	L1 R1 M0		bp3d-4.0
+artery.palmar_metacarpal_artery	Palmar metacarpal artery	L1 R1 M0		bp3d-4.0
+vein.palmar_metacarpal_vein	Palmar metacarpal vein	L3 R3 M0		bp3d-4.0
+artery.posterior_circumflex_humeral_artery	Posterior circumflex humeral artery	L2 R2 M0		bp3d-4.0
+artery.posterior_ulnar_recurrent_artery	Posterior ulnar recurrent artery	L1 R1 M0		bp3d-4.0
+artery.radial_artery	Radial artery	L1 R1 M0		bp3d-4.0
+artery.radial_recurrent_artery	Radial recurrent artery	L1 R1 M0		bp3d-4.0
+vein.radial_vein	Radial vein	L1 R1 M0		bp3d-4.0
+artery.recurrent_interosseous_artery	Recurrent interosseous artery	L1 R1 M0		bp3d-4.0
+artery.subscapular_artery	Subscapular artery	L1 R1 M0		bp3d-4.0
+vein.subscapular_vein	Subscapular vein	L1 R1 M0		bp3d-4.0
+artery.superficial_palmar_arterial_arch	Superficial palmar arterial arch	L1 R1 M0		bp3d-4.0
+vein.superficial_palmar_venous_arch	Superficial palmar venous arch	L1 R1 M0		bp3d-4.0
+vein.suprascapular_vein	Suprascapular vein	L1 R1 M0		bp3d-4.0
+artery.suprascapular_artery	Suprascapular artery	L1 R1 M0		bp3d-4.0
+artery.thoraco_acromial_artery	Thoraco-acromial artery	L1 R1 M0		bp3d-4.0
+artery.thoracodorsal_artery	Thoracodorsal artery	L1 R1 M0		bp3d-4.0
+vein.thoracodorsal_vein	Thoracodorsal vein	L1 R1 M0		bp3d-4.0
+artery.thyrocervical_trunk	Thyrocervical trunk	L1 R1 M0		bp3d-4.0
+artery.superficial_cervical_artery	Superficial cervical artery	L1 R1 M0		bp3d-4.0
+artery.transverse_cervical_artery	Transverse cervical artery	L1 R1 M0		bp3d-4.0
+artery.ulnar_artery	Ulnar artery	L1 R1 M0		bp3d-4.0
+artery.anterior_ulnar_recurrent_artery	Anterior ulnar recurrent artery	L1 R1 M0		bp3d-4.0
+vein.ulnar_vein	Ulnar vein	L1 R1 M0		bp3d-4.0
+artery.radial_collateral_branch_of_deep_brachial_artery	Radial collateral branch of deep brachial artery	L1 R1 M0		bp3d-4.0
+vein.medial_brachial_vein	Medial brachial vein	L1 R1 M0		bp3d-4.0
+artery.arteria_radialis_indicis	Arteria radialis indicis	L2 R2 M0		bp3d-4.0
+artery.first_common_palmar_digital_artery	First common palmar digital artery	L1 R1 M0		bp3d-4.0
+artery.second_common_palmar_digital_artery	Second common palmar digital artery	L1 R1 M0		bp3d-4.0
+artery.third_common_palmar_digital_artery	Third common palmar digital artery	L1 R1 M0		bp3d-4.0
+vein.proper_palmar_digital_vein_of_little_finger	Proper palmar digital vein of little finger	L3 R3 M0		bp3d-4.0
+vein.common_palmar_digital_vein	Common palmar digital vein	L0 R0 M2		bp3d-4.0
+vein.proper_palmar_digital_vein_of_index_finger	Proper palmar digital vein of index finger	L2 R2 M0		bp3d-4.0
+vein.proper_palmar_digital_vein_of_middle_finger	Proper palmar digital vein of middle finger	L2 R2 M0		bp3d-4.0
+vein.proper_palmar_digital_vein_of_ring_finger	Proper palmar digital vein of ring finger	L2 R2 M0		bp3d-4.0
+artery.pectoral_branch_of_thoraco_acromial_artery	Pectoral branch of thoraco-acromial artery	L1 R1 M0		bp3d-4.0
+artery.middle_collateral_branch_of_deep_brachial_artery	Middle collateral branch of deep brachial artery	L1 R1 M0		bp3d-4.0
+artery.medial_proper_palmar_digital_artery_of_index_finger	Medial proper palmar digital artery of index finger	L1 R1 M0		bp3d-4.0
+artery.lateral_proper_palmar_digital_artery_of_middle_finger	Lateral proper palmar digital artery of middle finger	L1 R1 M0		bp3d-4.0
+artery.lateral_proper_palmar_digital_artery_of_ring_finger	Lateral proper palmar digital artery of ring finger	L1 R1 M0		bp3d-4.0
+artery.lateral_proper_palmar_digital_artery_of_little_finger	Lateral proper palmar digital artery of little finger	L1 R1 M0		bp3d-4.0
+artery.fourth_common_palmar_digital_artery	Fourth common palmar digital artery	L1 R1 M0		bp3d-4.0
+artery.arteria_princeps_pollicis	Arteria princeps pollicis	L2 R2 M0		bp3d-4.0
+artery.dorsal_metacarpal_arteries	Dorsal metacarpal arteries	L0 R0 M2		bp3d-4.0
+artery.superior_ulnar_collateral_artery	Superior ulnar collateral artery	L1 R1 M0		bp3d-4.0
+vein.middle_hepatic_vein	Middle hepatic vein	L0 R0 M1		bp3d-4.0
+connective.cricoid_cartilage	Cricoid cartilage	L0 R0 M1		bp3d-4.0
+connective.major_alar_cartilage	Major alar cartilage	L1 R1 M0		bp3d-4.0
+connective.lateral_nasal_cartilage	Lateral nasal cartilage	L1 R1 M0		bp3d-4.0
+connective.septal_nasal_cartilage	Septal nasal cartilage	L0 R0 M1		bp3d-4.0
+artery.splenic_artery	Splenic artery	L0 R0 M4		bp3d-4.0
+artery.first_anterior_branch_of_anterior_interventricular_branch_of_left_coronary_artery	First anterior branch of anterior interventricular branch of left coronary artery	L0 R0 M2		bp3d-4.0
+artery.third_anterior_branch_of_anterior_interventricular_branch_of_left_coronary_artery	Third anterior branch of anterior interventricular branch of left coronary artery	L0 R0 M2		bp3d-4.0
+artery.second_anterior_branch_of_anterior_interventricular_branch_of_left_coronary_artery	Second anterior branch of anterior interventricular branch of left coronary artery	L0 R0 M1		bp3d-4.0
+vein.coronary_sinus	Coronary sinus	L0 R0 M1		bp3d-4.0
+vein.great_cardiac_vein	Great cardiac vein	L0 R0 M1		bp3d-4.0
+vein.anterior_interventricular_vein	Anterior interventricular vein	L0 R0 M9		bp3d-4.0
+vein.middle_cardiac_vein	Middle cardiac vein	L0 R0 M14		bp3d-4.0
+vein.small_cardiac_vein	Small cardiac vein	L0 R0 M2		bp3d-4.0
+vein.anterior_cardiac_vein	Anterior cardiac vein	L0 R0 M2		bp3d-4.0
+artery.septal_branch_of_anterior_interventricular_artery	Septal branch of anterior interventricular artery	L0 R0 M3		bp3d-4.0
 muscle.genioglossus	Genioglossus	L1 R1 M0		bp3d-4.0
 muscle.hyoglossus	Hyoglossus	L1 R1 M0		bp3d-4.0
 muscle.inferior_pharyngeal_constrictor	Inferior pharyngeal constrictor	L1 R1 M0		bp3d-4.0
 muscle.levator_veli_palatini	Levator veli palatini	L1 R1 M0		bp3d-4.0
 muscle.middle_pharyngeal_constrictor	Middle pharyngeal constrictor	L1 R1 M0		bp3d-4.0
 muscle.palatopharyngeus	Palatopharyngeus	L1 R1 M0		bp3d-4.0
+connective.pterygomandibular_raphe	Pterygomandibular raphe	L1 R1 M0		bp3d-4.0
 muscle.salpingopharyngeus	Salpingopharyngeus	L1 R1 M0		bp3d-4.0
 muscle.stylopharyngeus	Stylopharyngeus	L1 R1 M0		bp3d-4.0
 muscle.superior_pharyngeal_constrictor	Superior pharyngeal constrictor	L1 R1 M0		bp3d-4.0
 muscle.tensor_veli_palatini	Tensor veli palatini	L1 R1 M0		bp3d-4.0
+connective.pharyngeal_raphe	Pharyngeal raphe	L0 R0 M1		bp3d-4.0
 muscle.uvular	Uvular	L0 R0 M1		bp3d-4.0
+connective.stylohyoid_ligament	Stylohyoid ligament	L1 R1 M0		bp3d-4.0
+connective.hyo_epiglottic_ligament	Hyo-epiglottic ligament	L0 R0 M1		bp3d-4.0
 bone.hyoid_bone	Hyoid bone	L0 R0 M2		bp3d-4.0
+connective.cuneiform_cartilage	Cuneiform cartilage	L1 R1 M0		bp3d-4.0
 muscle.aryepiglotticus	Aryepiglotticus	L1 R1 M0		bp3d-4.0
+connective.arytenoid_cartilage	Arytenoid cartilage	L1 R1 M0		bp3d-4.0
 muscle.lateral_crico_arytenoid	Lateral crico-arytenoid	L1 R1 M0		bp3d-4.0
+connective.lateral_thyrohyoid_ligament	Lateral thyrohyoid ligament	L1 R1 M0		bp3d-4.0
 muscle.oblique_arytenoid	Oblique arytenoid	L1 R1 M0		bp3d-4.0
 muscle.cricothyroid	Cricothyroid	L2 R2 M0	oblique part, straight part	bp3d-4.0
 muscle.posterior_crico_arytenoid	Posterior crico-arytenoid	L1 R1 M0		bp3d-4.0
 muscle.thyro_arytenoid	Thyro-arytenoid	L2 R2 M0		bp3d-4.0
+connective.thyrohyoid_membrane	Thyrohyoid membrane	L1 R1 M0		bp3d-4.0
 muscle.vocalis	Vocalis	L1 R1 M0		bp3d-4.0
+connective.median_cricothyroid_ligament	Median cricothyroid ligament	L0 R0 M1		bp3d-4.0
+connective.median_thyrohyoid_ligament	Median thyrohyoid ligament	L0 R0 M1		bp3d-4.0
+connective.thyro_epiglottic_ligament	Thyro-epiglottic ligament	L0 R0 M1		bp3d-4.0
+connective.thyroid_cartilage	Thyroid cartilage	L0 R0 M1		bp3d-4.0
 muscle.transverse_arytenoid	Transverse arytenoid	L0 R0 M1		bp3d-4.0
+artery.inferior_lingular_artery	Inferior lingular artery	L0 R0 M2		bp3d-4.0
+artery.superior_lingular_artery	Superior lingular artery	L0 R0 M4		bp3d-4.0
+vein.posterior_segmental_vein	Posterior segmental vein	L10 R7 M0		bp3d-4.0
+vein.anterior_segmental_vein	Anterior segmental vein	L3 R2 M0		bp3d-4.0
+vein.inferior_lingular_vein	Inferior lingular vein	L0 R0 M2		bp3d-4.0
+vein.superior_lingular_vein	Superior lingular vein	L0 R0 M2		bp3d-4.0
+vein.posterior_basal_segmental_vein	Posterior basal segmental vein	L4 R9 M0		bp3d-4.0
+vein.lateral_basal_segmental_vein	Lateral basal segmental vein	L4 R4 M0		bp3d-4.0
+artery.pulmonary_trunk	Pulmonary trunk	L0 R0 M1		bp3d-4.0
+artery.anterior_branch_of_lateral_segmental_artery	Anterior branch of lateral segmental artery	L0 R0 M2		bp3d-4.0
+artery.posterior_branch_of_lateral_segmental_artery	Posterior branch of lateral segmental artery	L0 R0 M2		bp3d-4.0
+artery.superior_branch_of_medial_segmental_artery	Superior branch of medial segmental artery	L0 R0 M2		bp3d-4.0
+artery.inferior_branch_of_medial_segmental_artery	Inferior branch of medial segmental artery	L0 R0 M2		bp3d-4.0
+vein.superior_part_of_medial_segmental_vein	Superior part of medial segmental vein	L0 R0 M1		bp3d-4.0
+vein.inferior_part_of_medial_segmental_vein	Inferior part of medial segmental vein	L0 R0 M2		bp3d-4.0
+vein.anterior_part_of_lateral_segmental_vein	Anterior part of lateral segmental vein	L0 R0 M3		bp3d-4.0
+vein.posterior_part_of_lateral_segmental_vein	Posterior part of lateral segmental vein	L0 R0 M3		bp3d-4.0
+artery.anterior_inferior_segmental_hepatic_artery	Anterior inferior segmental hepatic artery	L0 R0 M1		bp3d-4.0
+artery.anterior_superior_segmental_hepatic_artery	Anterior superior segmental hepatic artery	L0 R0 M1		bp3d-4.0
+artery.common_hepatic_artery	Common hepatic artery	L0 R0 M1		bp3d-4.0
+artery.hepatic_artery_proper	Hepatic artery proper	L0 R0 M1		bp3d-4.0
+vein.anterior_inferior_segmental_tributary_of_middle_hepatic_vein	Anterior inferior segmental tributary of middle hepatic vein	L0 R0 M2		bp3d-4.0
+vein.medial_inferior_segmental_tributary_of_middle_hepatic_vein	Medial inferior segmental tributary of middle hepatic vein	L0 R0 M2		bp3d-4.0
+artery.lateral_superior_segmental_hepatic_artery	Lateral superior segmental hepatic artery	L0 R0 M2		bp3d-4.0
+artery.lateral_inferior_segmental_hepatic_artery	Lateral inferior segmental hepatic artery	L0 R0 M1		bp3d-4.0
+artery.medial_inferior_segmental_hepatic_artery	Medial inferior segmental hepatic artery	L0 R0 M1		bp3d-4.0
+artery.medial_superior_segmental_hepatic_artery	Medial superior segmental hepatic artery	L0 R0 M1		bp3d-4.0
+artery.posterior_inferior_segmental_hepatic_artery	Posterior inferior segmental hepatic artery	L0 R0 M1		bp3d-4.0
+artery.posterior_superior_segmental_hepatic_artery	Posterior superior segmental hepatic artery	L0 R0 M2		bp3d-4.0
 muscle.diaphragm	Diaphragm	L0 R0 M1		bp3d-4.0
 bone.hip_bone	Hip bone	L1 R1 M0		bp3d-4.0
 bone.xiphoid_process	Xiphoid process	L0 R0 M1		bp3d-4.0
@@ -301,6 +857,7 @@ bone.distal_phalanx_of_ring_finger	Distal phalanx of ring finger	L1 R1 M0		bp3d-
 bone.distal_phalanx_of_thumb	Distal phalanx of thumb	L1 R1 M0		bp3d-4.0
 bone.ethmoid	Ethmoid bone	L0 R0 M1		bp3d-4.0
 bone.frontal_bone	Frontal bone	L0 R0 M1		bp3d-4.0
+connective.intervertebral_disks	Intervertebral discs	L0 R0 M23	intervertebral disk of axis, intervertebral disk of fourth thoracic vertebra, intervertebral disk of fifth thoracic vertebra, intervertebral disk of sixth thoracic vertebra, intervertebral disk of seventh thoracic vertebra, intervertebral disk of eighth thoracic vertebra, intervertebral disk of ninth thoracic vertebra, intervertebral disk of tenth thoracic vertebra, intervertebral disk of eleventh thoracic vertebra, intervertebral disk, intervertebral disk of first lumbar vertebra, intervertebral disk of third cervical vertebra, intervertebral disk of second lumbar vertebra, intervertebral disk of third lumbar vertebra, intervertebral disk of fourth lumbar vertebra, intervertebral disk of fifth lumbar vertebra, intervertebral disk of fourth cervical vertebra, intervertebral disk of fifth cervical vertebra, intervertebral disk of sixth cervical vertebra, intervertebral disk of seventh cervical vertebra, intervertebral disk of first thoracic vertebra, intervertebral disk of second thoracic vertebra, intervertebral disk of third thoracic vertebra	bp3d-4.0
 bone.tenth_rib	Tenth rib	L1 R1 M0		bp3d-4.0
 bone.eleventh_rib	Eleventh rib	L1 R1 M0		bp3d-4.0
 bone.twelfth_rib	Twelfth rib	L1 R1 M0		bp3d-4.0
@@ -314,6 +871,7 @@ bone.seventh_rib	Seventh rib	L1 R1 M0		bp3d-4.0
 bone.eighth_rib	Eighth rib	L1 R1 M0		bp3d-4.0
 bone.ninth_rib	Ninth rib	L1 R1 M0		bp3d-4.0
 bone.clavicle	Clavicle	L1 R1 M0		bp3d-4.0
+connective.costal_cartilages	Costal cartilages	L7 R7 M0	first costal cartilage, second costal cartilage, third costal cartilage, fourth costal cartilage, fifth costal cartilage, sixth costal cartilage, seventh costal cartilage	bp3d-4.0
 bone.first_metacarpal_bone	First metacarpal bone	L1 R1 M0		bp3d-4.0
 bone.first_metatarsal_bone	First metatarsal bone	L1 R1 M0		bp3d-4.0
 bone.second_metacarpal_bone	Second metacarpal bone	L1 R1 M0		bp3d-4.0
@@ -380,6 +938,130 @@ bone.proximal_phalanx_of_second_toe	Proximal phalanx of second toe	L1 R1 M0		bp3
 bone.sacrum	Sacrum	L0 R0 M1		bp3d-4.0
 bone.sphenoid_bone	Sphenoid bone	L0 R0 M1		bp3d-4.0
 bone.vomer	Vomer	L0 R0 M1		bp3d-4.0
+artery.anterior_inferior_pancreaticoduodenal_artery	Anterior inferior pancreaticoduodenal artery	L0 R0 M1		bp3d-4.0
+artery.anterior_cecal_artery	Anterior cecal artery	L0 R0 M1		bp3d-4.0
+artery.anterior_superior_pancreaticoduodenal_artery	Anterior superior pancreaticoduodenal artery	L0 R0 M1		bp3d-4.0
+artery.appendicular_artery	Appendicular artery	L0 R0 M1		bp3d-4.0
+artery.arch_of_aorta	Arch of aorta	L0 R0 M1		bp3d-4.0
+artery.ascending_aorta	Ascending aorta	L0 R0 M1		bp3d-4.0
+artery.ascending_branch_of_inferior_branch_of_ileocolic_artery	Ascending branch of inferior branch of ileocolic artery	L0 R0 M1		bp3d-4.0
+vein.ileocolic_vein	Ileocolic vein	L0 R0 M2		bp3d-4.0
+vein.azygos_vein	Azygos vein	L0 R0 M1		bp3d-4.0
+artery.brachiocephalic_artery	Brachiocephalic artery	L0 R0 M1		bp3d-4.0
+artery.bronchial_branch_of_arch_of_aorta	Bronchial branch of arch of aorta	L0 R0 M1		bp3d-4.0
+artery.caudal_pancreatic_artery	Caudal pancreatic artery	L0 R0 M1		bp3d-4.0
+artery.celiac_trunk	Celiac trunk	L0 R0 M1		bp3d-4.0
+artery.dorsal_pancreatic_artery	Dorsal pancreatic artery	L0 R0 M1		bp3d-4.0
+artery.oesophageal_branches_of_thoracic_aorta	Oesophageal branches of thoracic aorta	L0 R0 M1		bp3d-4.0
+artery.gastroduodenal_artery	Gastroduodenal artery	L0 R0 M1		bp3d-4.0
+artery.great_pancreatic_artery	Great pancreatic artery	L0 R0 M1		bp3d-4.0
+vein.hemiazygos_vein	Hemiazygos vein	L0 R0 M1		bp3d-4.0
+artery.ileal_artery	Ileal artery	L0 R0 M1		bp3d-4.0
+vein.ileal_vein	Ileal vein	L0 R0 M1		bp3d-4.0
+artery.ileocolic_artery	Ileocolic artery	L0 R0 M1		bp3d-4.0
+vein.inferior_vena_cava	Inferior vena cava	L0 R0 M2		bp3d-4.0
+artery.inferior_mesenteric_artery	Inferior mesenteric artery	L0 R0 M1		bp3d-4.0
+vein.inferior_mesenteric_vein	Inferior mesenteric vein	L0 R0 M1		bp3d-4.0
+artery.inferior_pancreatic_artery	Inferior pancreatic artery	L0 R0 M1		bp3d-4.0
+artery.inferior_pancreaticoduodenal_artery	Inferior pancreaticoduodenal artery	L0 R0 M1		bp3d-4.0
+vein.inferior_phrenic_vein	Inferior phrenic vein	L0 R0 M6		bp3d-4.0
+artery.anterior_division_of_renal_artery	Anterior division of renal artery	L6 R6 M0		bp3d-4.0
+artery.common_iliac_artery	Common iliac artery	L1 R1 M0		bp3d-4.0
+artery.external_iliac_artery	External iliac artery	L1 R1 M0		bp3d-4.0
+artery.inferior_suprarenal_artery	Inferior suprarenal artery	L1 R1 M0		bp3d-4.0
+artery.internal_iliac_artery	Internal iliac artery	L1 R1 M0		bp3d-4.0
+artery.middle_suprarenal_artery	Middle suprarenal artery	L1 R1 M0		bp3d-4.0
+artery.subclavian_artery	Subclavian artery	L1 R1 M0		bp3d-4.0
+artery.ureteric_segment_of_renal_artery	Ureteric segment of renal artery	L1 R2 M0		bp3d-4.0
+artery.common_carotid_artery	Common carotid artery	L1 R1 M0		bp3d-4.0
+vein.internal_jugular_vein	Internal jugular vein	L1 R1 M0		bp3d-4.0
+vein.subclavian_vein	Subclavian vein	L1 R1 M0		bp3d-4.0
+vein.ascending_lumbar_vein	Ascending lumbar vein	L0 R0 M1		bp3d-4.0
+vein.iliolumbar_vein	Iliolumbar vein	L1 R1 M0		bp3d-4.0
+vein.inferior_gluteal_vein	Inferior gluteal vein	L1 R1 M0		bp3d-4.0
+artery.inferior_phrenic_artery	Inferior phrenic artery	L7 R8 M0		bp3d-4.0
+vein.internal_pudendal_vein	Internal pudendal vein	L1 R1 M0		bp3d-4.0
+vein.lateral_sacral_vein	Lateral sacral vein	L1 R1 M0		bp3d-4.0
+vein.obturator_vein	Obturator vein	L1 R1 M0		bp3d-4.0
+vein.superior_gluteal_vein	Superior gluteal vein	L1 R1 M0		bp3d-4.0
+artery.marginal_artery_of_colon	Marginal artery of colon	L0 R0 M1		bp3d-4.0
+vein.median_sacral_vein	Median sacral vein	L0 R0 M1		bp3d-4.0
+artery.middle_colic_artery	Middle colic artery	L0 R0 M1		bp3d-4.0
+vein.middle_colic_vein	Middle colic vein	L0 R0 M1		bp3d-4.0
+vein.pancreaticoduodenal_vein	Pancreaticoduodenal vein	L0 R0 M3		bp3d-4.0
+artery.posterior_inferior_pancreaticoduodenal_artery	Posterior inferior pancreaticoduodenal artery	L0 R0 M1		bp3d-4.0
+artery.posterior_cecal_artery	Posterior cecal artery	L0 R0 M1		bp3d-4.0
+artery.posterior_superior_pancreaticoduodenal_artery	Posterior superior pancreaticoduodenal artery	L0 R0 M1		bp3d-4.0
+vein.lumbar_vein	Lumbar vein	L0 R0 M2		bp3d-4.0
+artery.lumbar_artery	Lumbar artery	L0 R0 M2		bp3d-4.0
+artery.sigmoid_artery	Sigmoid artery	L0 R0 M1		bp3d-4.0
+vein.sigmoid_vein	Sigmoid vein	L0 R0 M1		bp3d-4.0
+vein.splenic_vein	Splenic vein	L0 R0 M1		bp3d-4.0
+vein.superior_vena_cava	Superior vena cava	L0 R0 M1		bp3d-4.0
+vein.superior_mesenteric_vein	Superior mesenteric vein	L0 R0 M1		bp3d-4.0
+vein.superior_phrenic_vein	Superior phrenic vein	L0 R0 M7		bp3d-4.0
+artery.superior_rectal_artery	Superior rectal artery	L0 R0 M1		bp3d-4.0
+vein.superior_rectal_vein	Superior rectal vein	L0 R0 M1		bp3d-4.0
+organ.gingiva	Gingiva	L0 R0 M2	gingiva of upper jaw, gingiva of lower jaw	bp3d-4.0
+organ.lower_teeth	Teeth (lower)	L7 R7 M0	lower first secondary molar tooth, lower first secondary premolar tooth, lower second secondary molar tooth, lower second secondary premolar tooth, lower central secondary incisor tooth, lower lateral secondary incisor tooth, lower secondary canine tooth	bp3d-4.0
+organ.upper_teeth	Teeth (upper)	L7 R7 M0	upper first secondary molar tooth, upper first secondary premolar tooth, upper second secondary molar tooth, upper second secondary premolar tooth, upper central secondary incisor tooth, upper lateral secondary incisor tooth, upper secondary canine tooth	bp3d-4.0
+organ.anterior_chamber_of_eyeball	Anterior chamber of eyeball	L1 R1 M0		bp3d-4.0
+organ.choroid	Choroid	L2 R2 M0		bp3d-4.0
+organ.corona_ciliaris	Corona ciliaris	L1 R1 M0		bp3d-4.0
+organ.cornea	Cornea	L1 R1 M0		bp3d-4.0
+organ.iris	Iris	L1 R1 M0		bp3d-4.0
+organ.lacrimal_canaliculus	Lacrimal canaliculus	L1 R1 M0		bp3d-4.0
+organ.lacrimal_gland	Lacrimal gland	L1 R1 M0		bp3d-4.0
+organ.nasolacrimal_duct	Nasolacrimal duct	L1 R1 M0		bp3d-4.0
+organ.lens	Lens	L1 R1 M0		bp3d-4.0
+organ.lacrimal_sac	Lacrimal sac	L1 R1 M0		bp3d-4.0
+organ.retina	Retina	L1 R1 M0		bp3d-4.0
+organ.sclera	Sclera	L1 R1 M0		bp3d-4.0
+organ.vitreous_body	Vitreous body	L1 R1 M0		bp3d-4.0
+organ.pineal_body	Pineal body	L0 R0 M1		bp3d-4.0
+organ.pituitary_gland	Pituitary gland	L0 R0 M1		bp3d-4.0
+organ.liver	Liver	L0 R0 M10	hepatovenous segment ix, hepatovenous segment vii, caudate lobe of liver, hepatovenous segment ii, hepatovenous segment iii, hepatovenous segment iv, hepatovenous segment v, hepatovenous segment vi, hepatovenous segment viii	bp3d-4.0
+organ.pancreas	Pancreas	L0 R0 M2		bp3d-4.0
+organ.pancreatic_duct	Pancreatic duct	L0 R0 M2		bp3d-4.0
+organ.pulmonary_valve	Pulmonary valve	L0 R0 M3	anterior cusp of pulmonary valve, posterior cusp of pulmonary valve	bp3d-4.0
+organ.mitral_valve	Mitral valve	L0 R0 M2	anterior leaflet of mitral valve, posterior leaflet of mitral valve	bp3d-4.0
+organ.tricuspid_valve	Tricuspid valve	L0 R0 M3	anterior leaflet of tricuspid valve, posterior leaflet of tricuspid valve, septal leaflet of tricuspid valve	bp3d-4.0
+organ.aortic_valve	Aortic valve	L1 R1 M1	posterior cusp of aortic valve, anterior cusp of aortic valve	bp3d-4.0
+organ.ventricle	Ventricles of the heart (wall)	L0 R0 M1		bp3d-4.0
+organ.left_segmental_bronchi	Left segmental bronchi	L0 R0 M45	inferior lingular bronchial tree, superior lingular bronchial tree, medial basal segmental bronchial tree, anterior segmental bronchial tree, apical segmental bronchial tree, lateral basal segmental bronchial tree, posterior basal segmental bronchial tree, posterior segmental bronchial tree, superior segmental bronchial tree, anterior basal segmental bronchial tree	bp3d-4.0
+organ.right_segmental_bronchi	Right segmental bronchi	L0 R0 M53	lateral segmental bronchial tree, medial segmental bronchial tree, anterior basal segmental bronchial tree, anterior segmental bronchial tree, apical segmental bronchial tree, lateral basal segmental bronchial tree, medial basal segmental bronchial tree, posterior basal segmental bronchial tree, posterior segmental bronchial tree, superior segmental bronchial tree	bp3d-4.0
+organ.trachea	Trachea	L0 R0 M1		bp3d-4.0
+organ.spleen	Spleen	L0 R0 M1		bp3d-4.0
+organ.esophagus	Esophagus	L0 R0 M1		bp3d-4.0
+organ.stomach	Stomach	L0 R0 M1		bp3d-4.0
+organ.appendix	Appendix	L0 R0 M1		bp3d-4.0
+organ.ascending_colon	Ascending colon	L0 R0 M1		bp3d-4.0
+organ.descending_colon	Descending colon	L0 R0 M1		bp3d-4.0
+organ.taeniae_coli	Taeniae coli	L0 R0 M3	taenia libera, taenia mesocolica, taenia omentalis	bp3d-4.0
+organ.rectum	Rectum	L0 R0 M1		bp3d-4.0
+organ.transverse_colon	Transverse colon	L0 R0 M1		bp3d-4.0
+organ.duodenum	Duodenum	L0 R0 M1		bp3d-4.0
+organ.ileum	Ileum	L0 R0 M31	proximal part of ileum, middle part of ileum, distal part of ileum	bp3d-4.0
+organ.ileocecal_junction	Ileocecal junction	L0 R0 M1		bp3d-4.0
+organ.jejunum	Jejunum	L0 R0 M23	proximal part of jejunum, middle part of jejunum, distal part of jejunum	bp3d-4.0
+organ.tongue	Tongue	L0 R0 M1		bp3d-4.0
+organ.sublingual_gland	Sublingual gland	L1 R1 M0		bp3d-4.0
+organ.submandibular_gland	Submandibular gland	L1 R1 M0		bp3d-4.0
+organ.epiglottis	Epiglottis	L0 R0 M1		bp3d-4.0
+organ.conus_elasticus	Conus elasticus	L1 R1 M0		bp3d-4.0
+organ.external_ear	External ear	L0 R0 M1		bp3d-4.0
+organ.lip	Lip	L0 R0 M1		bp3d-4.0
+organ.gallbladder	Gallbladder	L0 R0 M1		bp3d-4.0
+organ.common_hepatic_duct	Common hepatic duct	L0 R0 M1		bp3d-4.0
+organ.cystic_duct	Cystic duct	L0 R0 M1		bp3d-4.0
+organ.adrenal_gland	Adrenal gland	L1 R1 M0		bp3d-4.0
+organ.ureter	Ureter	L1 R1 M0		bp3d-4.0
+organ.kidney	Kidney	L1 R1 M0		bp3d-4.0
+organ.urinary_bladder	Urinary bladder	L0 R0 M1		bp3d-4.0
+organ.thymus	Thymus	L1 R1 M0		bp3d-4.0
+organ.mesentery_of_small_intestine	Mesentery of small intestine	L0 R0 M1		bp3d-4.0
+organ.mesoappendix	Mesoappendix	L0 R0 M1		bp3d-4.0
+organ.transverse_mesocolon	Transverse mesocolon	L0 R0 M1		bp3d-4.0
 muscle.latissimus_dorsi	Latissimus dorsi	L1 R1 M0		bp3d-3.0
 muscle.rectus_abdominis	Rectus abdominis	L1 R1 M0		bp3d-3.0
 muscle.internal_oblique	Internal oblique	L1 R1 M0		bp3d-3.0
@@ -404,3 +1086,173 @@ muscle.medial_pterygoid	Medial pterygoid	L1 R1 M0		bp3d-3.0
 muscle.lateral_pterygoid	Lateral pterygoid	L2 R2 M0	lower head, upper head	bp3d-3.0
 muscle.nasalis	Nasalis	L1 R1 M0		bp3d-3.0
 muscle.procerus	Procerus	L1 R1 M0		bp3d-3.0
+organ.middle_lobe_of_lung	Middle lobe of right lung	L0 R0 M1		bp3d-3.0
+connective.right_tendon_of_levator_palpebrae_superioris	Right tendon of levator palpebrae superioris	L0 R0 M1		bp3d-4.0
+connective.right_intermediate_tendon	Right intermediate tendon	L0 R0 M1		bp3d-4.0
+artery.left_precuneal_branch_of_pericallosal_artery	Left precuneal branch of pericallosal artery	L0 R0 M1		bp3d-4.0
+artery.right_precuneal_branch_of_pericallosal_artery	Right precuneal branch of pericallosal artery	L0 R0 M1		bp3d-4.0
+artery.left_callosomarginal_artery	Left callosomarginal artery	L0 R0 M1		bp3d-4.0
+artery.right_callosomarginal_artery	Right callosomarginal artery	L0 R0 M1		bp3d-4.0
+artery.left_intermediomedial_branch_of_callosomarginal_artery	Left intermediomedial branch of callosomarginal artery	L0 R0 M1		bp3d-4.0
+artery.right_intermediomedial_branch_of_callosomarginal_artery	Right intermediomedial branch of callosomarginal artery	L0 R0 M1		bp3d-4.0
+artery.left_paracentral_branch_of_callosomarginal_artery	Left paracentral branch of callosomarginal artery	L0 R0 M3		bp3d-4.0
+artery.right_paracentral_branch_of_callosomarginal_artery	Right paracentral branch of callosomarginal artery	L0 R0 M3		bp3d-4.0
+artery.left_pericallosal_artery	Left pericallosal artery	L0 R0 M1		bp3d-4.0
+artery.right_pericallosal_artery	Right pericallosal artery	L0 R0 M1		bp3d-4.0
+artery.left_posteromedial_branch_of_callosomarginal_artery	Left posteromedial branch of callosomarginal artery	L0 R0 M1		bp3d-4.0
+artery.right_posteromedial_branch_of_callosomarginal_artery	Right posteromedial branch of callosomarginal artery	L0 R0 M1		bp3d-4.0
+cns.left_brachium_of_superior_colliculus	Left brachium of superior colliculus	L0 R0 M1		bp3d-4.0
+cns.right_brachium_of_superior_colliculus	Right brachium of superior colliculus	L0 R0 M1		bp3d-4.0
+cns.left_stria_medullaris_of_thalamus	Left stria medullaris of thalamus	L0 R0 M1		bp3d-4.0
+cns.right_stria_medullaris_of_thalamus	Right stria medullaris of thalamus	L0 R0 M1		bp3d-4.0
+cns.left_stria_terminalis	Left stria terminalis	L0 R0 M1		bp3d-4.0
+vein.left_portal_vein	Left portal vein	L0 R0 M3		bp3d-4.0
+vein.right_portal_vein	Right portal vein	L0 R0 M3		bp3d-4.0
+vein.left_caudate_lobe_branch_of_portal_vein	Left caudate lobe branch of portal vein	L0 R0 M1		bp3d-4.0
+vein.right_caudate_lobe_branch_of_portal_vein	Right caudate lobe branch of portal vein	L0 R0 M1		bp3d-4.0
+artery.left_caudate_lobe_branch_of_hepatic_artery	Left caudate lobe branch of hepatic artery	L0 R0 M1		bp3d-4.0
+artery.right_caudate_lobe_branch_of_hepatic_artery	Right caudate lobe branch of hepatic artery	L0 R0 M1		bp3d-4.0
+artery.left_superior_epigastric_artery	Left superior epigastric artery	L0 R0 M1		bp3d-4.0
+artery.right_superior_epigastric_artery	Right superior epigastric artery	L0 R0 M1		bp3d-4.0
+vein.left_musculophrenic_vein	Left musculophrenic vein	L0 R0 M1		bp3d-4.0
+vein.right_musculophrenic_vein	Right musculophrenic vein	L0 R0 M1		bp3d-4.0
+vein.right_internal_thoracic_vein	Right internal thoracic vein	L0 R0 M1		bp3d-4.0
+artery.left_anterior_segmental_artery	Left anterior segmental artery	L0 R0 M8		bp3d-4.0
+artery.right_anterior_segmental_artery	Right anterior segmental artery	L0 R0 M2		bp3d-4.0
+artery.left_superior_segmental_branch_of_renal_artery	Left superior segmental branch of renal artery	L0 R0 M1		bp3d-4.0
+artery.right_superior_segmental_branch_of_renal_artery	Right superior segmental branch of renal artery	L0 R0 M1		bp3d-4.0
+artery.left_posterior_segmental_branch_of_renal_artery	Left posterior segmental branch of renal artery	L0 R0 M2		bp3d-4.0
+artery.right_posterior_segmental_branch_of_renal_artery	Right posterior segmental branch of renal artery	L0 R0 M1		bp3d-4.0
+vein.left_superficial_epigastric_vein	Left superficial epigastric vein	L0 R0 M1		bp3d-4.0
+vein.right_superficial_epigastric_vein	Right superficial epigastric vein	L0 R0 M1		bp3d-4.0
+vein.left_fibular_vein	Left fibular vein	L0 R0 M2		bp3d-4.0
+vein.right_fibular_vein	Right fibular vein	L0 R0 M3		bp3d-4.0
+artery.right_medial_proper_palmar_digital_artery_of_middle_finger	Right medial proper palmar digital artery of middle finger	L0 R0 M1		bp3d-4.0
+artery.right_medial_proper_palmar_digital_artery_of_ring_finger	Right medial proper palmar digital artery of ring finger	L0 R0 M1		bp3d-4.0
+vein.left_hepatic_vein	Left hepatic vein	L0 R0 M1		bp3d-4.0
+vein.right_hepatic_vein	Right hepatic vein	L0 R0 M1		bp3d-4.0
+artery.left_anterior_interventricular_branch_of_coronary_artery	Left anterior interventricular branch of coronary artery	L0 R0 M1		bp3d-4.0
+artery.left_diagonal_branch_of_anterior_descending_branch_of_coronary_artery	Left diagonal branch of anterior descending branch of coronary artery	L0 R0 M10		bp3d-4.0
+artery.left_conus_branch_of_anterior_interventricular_branch_of_coronary_artery	Left conus branch of anterior interventricular branch of coronary artery	L0 R0 M2		bp3d-4.0
+artery.left_circumflex_branch_of_coronary_artery	Left circumflex branch of coronary artery	L0 R0 M6		bp3d-4.0
+artery.right_marginal_branch_of_coronary_artery	Right marginal branch of coronary artery	L0 R0 M5		bp3d-4.0
+artery.right_conus_artery	Right conus artery	L0 R0 M2		bp3d-4.0
+artery.right_first_anterior_ventricular_branch_of_coronary_artery	Right first anterior ventricular branch of coronary artery	L0 R0 M3		bp3d-4.0
+artery.right_posterior_interventricular_branch_of_coronary_artery	Right posterior interventricular branch of coronary artery	L0 R0 M9		bp3d-4.0
+vein.posterior_vein_of_left_ventricle	Posterior vein of left ventricle	L0 R0 M10		bp3d-4.0
+vein.left_marginal_vein	Left marginal vein	L0 R0 M3		bp3d-4.0
+vein.right_marginal_vein	Right marginal vein	L0 R0 M3		bp3d-4.0
+artery.right_first_posterior_ventricular_branch_of_coronary_artery	Right first posterior ventricular branch of coronary artery	L0 R0 M9		bp3d-4.0
+artery.left_coronary_artery	Left coronary artery	L0 R0 M1		bp3d-4.0
+artery.right_coronary_artery	Right coronary artery	L0 R0 M1		bp3d-4.0
+artery.right_first_septal_branch_of_posterior_interventricular_artery	Right first septal branch of posterior interventricular artery	L0 R0 M1		bp3d-4.0
+artery.right_second_septal_branch_of_posterior_interventricular_artery	Right second septal branch of posterior interventricular artery	L0 R0 M1		bp3d-4.0
+connective.left_corniculate_cartilage	Left corniculate cartilage	L0 R0 M1		bp3d-4.0
+connective.right_corniculate_cartilage	Right corniculate cartilage	L0 R0 M1		bp3d-4.0
+connective.left_vocal_ligament	Left vocal ligament	L0 R0 M1		bp3d-4.0
+connective.right_vocal_ligament	Right vocal ligament	L0 R0 M1		bp3d-4.0
+artery.left_posterior_basal_segmental_artery	Left posterior basal segmental artery	L0 R0 M6		bp3d-4.0
+artery.left_lateral_basal_segmental_artery	Left lateral basal segmental artery	L0 R0 M4		bp3d-4.0
+artery.left_anterior_basal_segmental_artery	Left anterior basal segmental artery	L0 R0 M3		bp3d-4.0
+artery.left_medial_basal_segmental_artery	Left medial basal segmental artery	L0 R0 M2		bp3d-4.0
+artery.left_superior_segmental_artery	Left superior segmental artery	L0 R0 M7		bp3d-4.0
+artery.left_posterior_segmental_artery	Left posterior segmental artery	L0 R0 M3		bp3d-4.0
+artery.left_apical_segmental_artery	Left apical segmental artery	L0 R0 M4		bp3d-4.0
+artery.left_pulmonary_artery	Left pulmonary artery	L0 R0 M1		bp3d-4.0
+artery.right_pulmonary_artery	Right pulmonary artery	L0 R0 M1		bp3d-4.0
+vein.left_superior_pulmonary_vein	Left superior pulmonary vein	L0 R0 M2		bp3d-4.0
+vein.right_superior_pulmonary_vein	Right superior pulmonary vein	L0 R0 M1		bp3d-4.0
+vein.left_apical_segmental_vein	Left apical segmental vein	L0 R0 M7		bp3d-4.0
+vein.right_apical_segmental_vein	Right apical segmental vein	L0 R0 M1		bp3d-4.0
+vein.left_inferior_pulmonary_vein	Left inferior pulmonary vein	L0 R0 M3		bp3d-4.0
+vein.right_inferior_pulmonary_vein	Right inferior pulmonary vein	L0 R0 M1		bp3d-4.0
+vein.left_anterior_basal_segmental_vein	Left anterior basal segmental vein	L0 R0 M4		bp3d-4.0
+vein.right_anterior_basal_segmental_vein	Right anterior basal segmental vein	L0 R0 M2		bp3d-4.0
+artery.right_apical_part_of_apical_segmental_artery	Right apical part of apical segmental artery	L0 R0 M4		bp3d-4.0
+artery.right_apical_part_of_posterior_segmental_artery	Right apical part of posterior segmental artery	L0 R0 M3		bp3d-4.0
+artery.right_posterior_part_of_posterior_segmental_artery	Right posterior part of posterior segmental artery	L0 R0 M3		bp3d-4.0
+artery.right_upper_lobar_artery	Right upper lobar artery	L0 R0 M1		bp3d-4.0
+artery.right_posterior_branch_of_anterior_segmental_artery	Right posterior branch of anterior segmental artery	L0 R0 M3		bp3d-4.0
+artery.right_anterior_branch_of_anterior_segmental_artery	Right anterior branch of anterior segmental artery	L0 R0 M4		bp3d-4.0
+artery.right_anterior_part_of_apical_segmental_artery	Right anterior part of apical segmental artery	L0 R0 M4		bp3d-4.0
+artery.right_lateral_branch_of_superior_segmental_artery	Right lateral branch of superior segmental artery	L0 R0 M3		bp3d-4.0
+artery.right_medial_branch_of_superior_segmental_artery	Right medial branch of superior segmental artery	L0 R0 M3		bp3d-4.0
+artery.right_superior_branch_of_superior_segmental_artery	Right superior branch of superior segmental artery	L0 R0 M3		bp3d-4.0
+artery.right_lateral_branch_of_anterior_basal_segmental_artery	Right lateral branch of anterior basal segmental artery	L0 R0 M1		bp3d-4.0
+artery.right_basal_branch_of_anterior_basal_segmental_artery	Right basal branch of anterior basal segmental artery	L0 R0 M2		bp3d-4.0
+artery.right_lateral_branch_of_lateral_basal_segmental_artery	Right lateral branch of lateral basal segmental artery	L0 R0 M4		bp3d-4.0
+artery.right_mediobasal_branch_of_posterior_basal_segmental_artery	Right mediobasal branch of posterior basal segmental artery	L0 R0 M2		bp3d-4.0
+artery.right_accessory_subsuperior_branch_of_posterior_basal_segmental_artery	Right accessory subsuperior branch of posterior basal segmental artery	L0 R0 M2		bp3d-4.0
+artery.right_laterobasal_branch_of_posterior_basal_segmental_artery	Right laterobasal branch of posterior basal segmental artery	L0 R0 M2		bp3d-4.0
+vein.right_inferior_part_of_anterior_segmental_vein	Right inferior part of anterior segmental vein	L0 R0 M1		bp3d-4.0
+vein.right_superior_part_of_anterior_segmental_vein	Right superior part of anterior segmental vein	L0 R0 M1		bp3d-4.0
+vein.right_anterior_part_of_apical_segmental_vein	Right anterior part of apical segmental vein	L0 R0 M2		bp3d-4.0
+vein.right_superior_segmental_vein	Right superior segmental vein	L0 R0 M6		bp3d-4.0
+vein.right_medial_basal_segmental_vein	Right medial basal segmental vein	L0 R0 M2		bp3d-4.0
+vein.right_apical_part_of_apical_segmental_vein	Right apical part of apical segmental vein	L0 R0 M3		bp3d-4.0
+vein.right_anterior_superior_segmental_branch_of_portal_vein	Right anterior superior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+vein.right_anterior_inferior_segmental_branch_of_portal_vein	Right anterior inferior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+artery.left_hepatic_artery	Left hepatic artery	L0 R0 M1		bp3d-4.0
+artery.right_hepatic_artery	Right hepatic artery	L0 R0 M1		bp3d-4.0
+vein.left_lateral_inferior_segmental_tributary_of_hepatic_vein	Left lateral inferior segmental tributary of hepatic vein	L0 R0 M3		bp3d-4.0
+vein.left_lateral_superior_segmental_tributary_of_hepatic_vein	Left lateral superior segmental tributary of hepatic vein	L0 R0 M1		bp3d-4.0
+vein.left_medial_superior_segmental_tributary_of_hepatic_vein	Left medial superior segmental tributary of hepatic vein	L0 R0 M1		bp3d-4.0
+vein.right_posterior_inferior_segmental_branch_of_portal_vein	Right posterior inferior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+vein.right_posterior_superior_segmental_branch_of_portal_vein	Right posterior superior segmental branch of portal vein	L0 R0 M2		bp3d-4.0
+vein.right_posterior_inferior_segmental_tributary_of_hepatic_vein	Right posterior inferior segmental tributary of hepatic vein	L0 R0 M2		bp3d-4.0
+vein.right_posterior_superior_segmental_tributary_of_hepatic_vein	Right posterior superior segmental tributary of hepatic vein	L0 R0 M1		bp3d-4.0
+vein.right_anterior_superior_segmental_tributary_of_hepatic_vein	Right anterior superior segmental tributary of hepatic vein	L0 R0 M1		bp3d-4.0
+vein.left_lateral_inferior_segmental_branch_of_portal_vein	Left lateral inferior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+vein.left_lateral_superior_segmental_branch_of_portal_vein	Left lateral superior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+vein.left_medial_superior_segmental_branch_of_portal_vein	Left medial superior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+vein.left_medial_inferior_segmental_branch_of_portal_vein	Left medial inferior segmental branch of portal vein	L0 R0 M1		bp3d-4.0
+artery.left_ascending_branch_of_colic_artery	Left ascending branch of colic artery	L0 R0 M1		bp3d-4.0
+vein.left_colic_vein	Left colic vein	L0 R0 M3		bp3d-4.0
+vein.right_colic_vein	Right colic vein	L0 R0 M1		bp3d-4.0
+artery.left_descending_branch_of_colic_artery	Left descending branch of colic artery	L0 R0 M1		bp3d-4.0
+vein.left_common_iliac_vein	Left common iliac vein	L0 R0 M1		bp3d-4.0
+vein.right_common_iliac_vein	Right common iliac vein	L0 R0 M1		bp3d-4.0
+vein.left_internal_iliac_vein	Left internal iliac vein	L0 R0 M3		bp3d-4.0
+vein.right_internal_iliac_vein	Right internal iliac vein	L0 R0 M6		bp3d-4.0
+artery.left_posterior_division_of_renal_artery	Left posterior division of renal artery	L0 R0 M3		bp3d-4.0
+artery.right_posterior_division_of_renal_artery	Right posterior division of renal artery	L0 R0 M3		bp3d-4.0
+vein.left_renal_vein	Left renal vein	L0 R0 M2		bp3d-4.0
+vein.right_renal_vein	Right renal vein	L0 R0 M2		bp3d-4.0
+vein.left_suprarenal_vein	Left suprarenal vein	L0 R0 M1		bp3d-4.0
+vein.right_suprarenal_vein	Right suprarenal vein	L0 R0 M1		bp3d-4.0
+vein.left_brachiocephalic_vein	Left brachiocephalic vein	L0 R0 M1		bp3d-4.0
+vein.right_brachiocephalic_vein	Right brachiocephalic vein	L0 R0 M1		bp3d-4.0
+vein.left_external_iliac_vein	Left external iliac vein	L0 R0 M4		bp3d-4.0
+vein.right_external_iliac_vein	Right external iliac vein	L0 R0 M1		bp3d-4.0
+vein.left_ascending_lumbar_vein	Left ascending lumbar vein	L0 R0 M1		bp3d-4.0
+vein.right_ascending_lumbar_vein	Right ascending lumbar vein	L0 R0 M1		bp3d-4.0
+artery.left_colic_artery	Left colic artery	L0 R0 M1		bp3d-4.0
+artery.right_colic_artery	Right colic artery	L0 R0 M1		bp3d-4.0
+artery.left_gastric_artery	Left gastric artery	L0 R0 M1		bp3d-4.0
+artery.right_gastric_artery	Right gastric artery	L0 R0 M1		bp3d-4.0
+vein.left_gastric_vein	Left gastric vein	L0 R0 M1		bp3d-4.0
+vein.right_gastric_vein	Right gastric vein	L0 R0 M1		bp3d-4.0
+artery.left_gastro_epiploic_artery	Left gastro-epiploic artery	L0 R0 M1		bp3d-4.0
+artery.right_gastro_epiploic_artery	Right gastro-epiploic artery	L0 R0 M1		bp3d-4.0
+vein.left_gastroepiploic_vein	Left gastroepiploic vein	L0 R0 M1		bp3d-4.0
+vein.right_gastroepiploic_vein	Right gastroepiploic vein	L0 R0 M1		bp3d-4.0
+artery.left_inferior_epigastric_artery	Left inferior epigastric artery	L0 R0 M1		bp3d-4.0
+artery.right_inferior_epigastric_artery	Right inferior epigastric artery	L0 R0 M1		bp3d-4.0
+vein.left_inferior_epigastric_vein	Left inferior epigastric vein	L0 R0 M1		bp3d-4.0
+vein.right_inferior_epigastric_vein	Right inferior epigastric vein	L0 R0 M1		bp3d-4.0
+artery.left_superficial_epigastric_artery	Left superficial epigastric artery	L0 R0 M1		bp3d-4.0
+artery.right_superficial_epigastric_artery	Right superficial epigastric artery	L0 R0 M1		bp3d-4.0
+vein.left_superior_epigastric_vein	Left superior epigastric vein	L0 R0 M1		bp3d-4.0
+vein.right_superior_epigastric_vein	Right superior epigastric vein	L0 R0 M1		bp3d-4.0
+organ.left_intrahepatic_bile_ducts	Left intrahepatic bile ducts	L0 R0 M8	caudate lobe tributary of hepatic biliary tree, lateral superior tributary of hepatic biliary tree, lateral inferior tributary of hepatic biliary tree, hepatic duct, medial inferior tributary of hepatic biliary tree, medial superior tributary of hepatic biliary tree	bp3d-4.0
+organ.right_intrahepatic_bile_ducts	Right intrahepatic bile ducts	L0 R0 M6	anterior superior tributary of hepatic biliary tree, anterior inferior tributary of hepatic biliary tree, posterior inferior tributary of hepatic biliary tree, posterior superior tributary of hepatic biliary tree, hepatic duct	bp3d-4.0
+organ.papillary_muscles_of_left_ventricle	Papillary muscles of left ventricle	L0 R0 M2	anterolateral head of lateral papillary muscle of ventricle, lateral papillary muscle of ventricle	bp3d-4.0
+organ.papillary_muscles_of_right_ventricle	Papillary muscles of right ventricle	L0 R0 M3	anterior papillary muscle of ventricle, posterior papillary muscle of ventricle, septal papillary muscle of ventricle	bp3d-4.0
+organ.left_atrium	Left atrium	L0 R0 M1		bp3d-4.0
+organ.right_atrium	Right atrium	L0 R0 M1		bp3d-4.0
+organ.left_main_bronchus	Left main bronchus	L0 R0 M1	main bronchus	bp3d-4.0
+organ.right_main_bronchus	Right main bronchus	L0 R0 M1	main bronchus proper	bp3d-4.0
+organ.upper_lobe_of_left_lung	Upper lobe of left lung	L0 R0 M1		bp3d-3.0
+organ.upper_lobe_of_right_lung	Upper lobe of right lung	L0 R0 M1		bp3d-3.0
+organ.lower_lobe_of_left_lung	Lower lobe of left lung	L0 R0 M1		bp3d-3.0
+organ.lower_lobe_of_right_lung	Lower lobe of right lung	L0 R0 M1		bp3d-3.0

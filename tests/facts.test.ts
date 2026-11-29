@@ -4,6 +4,8 @@ import path from 'node:path'
 import { FACTS } from '../src/shared/facts'
 import { MANUAL_REVIEW } from '../src/shared/factReview'
 import { ALL_LESSONS } from '../src/shared/curriculum'
+import { STRUCTURE_FACTS } from '../src/shared/structureFacts'
+import { STRUCTURE_REVIEW } from '../src/shared/factReview'
 
 const cross = JSON.parse(fs.readFileSync(path.join(__dirname, '../pipeline/out/fact-crosscheck.json'), 'utf8'))
 const attach = fs.readFileSync(path.join(__dirname, '../pipeline/out/attachment-crosscheck.md'), 'utf8')
@@ -46,5 +48,50 @@ describe('muscle facts review gate (unreviewed facts never ship)', () => {
     expect(FACTS['muscle.flexor_digitorum_profundus'].n).toMatch(/ulnar[\s\S]*anterior interosseous/)
     expect(FACTS['muscle.gluteus_maximus'].n).toMatch(/Inferior gluteal/)
     expect(FACTS['muscle.biceps_femoris'].n).toMatch(/common fibular/)
+  })
+})
+
+describe('organ / vessel / nerve / brain facts review gate', () => {
+  const cross = JSON.parse(fs.readFileSync(path.join(__dirname, '../pipeline/out/structure-crosscheck.json'), 'utf8'))
+  const taught = [...new Set(ALL_LESSONS.flatMap((l) => l.structures))].filter((id) => !/^(bone|muscle)\./.test(id))
+  it('every taught non-musculoskeletal structure has facts, and every fact is for a real structure', () => {
+    expect(taught.filter((id) => !STRUCTURE_FACTS[id])).toEqual([])
+    expect(Object.keys(STRUCTURE_FACTS).filter((id) => !manifest.structures[id])).toEqual([])
+  })
+  it('every fact was cross-checked', () => {
+    expect(Object.keys(STRUCTURE_FACTS).filter((id) => !cross[id])).toEqual([])
+  })
+  it('everything that did not agree automatically has a manual review entry', () => {
+    const unresolved = Object.entries<any>(cross)
+      .filter(([, r]) => r.status !== 'AGREE')
+      .map(([id]) => id)
+      .filter((id) => !STRUCTURE_REVIEW[id])
+    expect(unresolved).toEqual([])
+  })
+  it('vessels and nerves have a short quiz answer; fields fit their system', () => {
+    for (const [id, f] of Object.entries(STRUCTURE_FACTS)) {
+      const sys = manifest.structures[id].system
+      if (sys === 'artery' || sys === 'vein' || sys === 'nerve') {
+        expect(f.from, id).toBeTruthy()
+        expect(f.from!.length, id).toBeLessThan(60)
+      } else expect(f.from, id).toBeUndefined()
+    }
+  })
+  it('known high-yield facts are stated correctly', () => {
+    expect(STRUCTURE_FACTS['artery.celiac_trunk'].where).toMatch(/T12/)
+    expect(STRUCTURE_FACTS['artery.superior_mesenteric_artery'].where).toMatch(/L1/)
+    expect(STRUCTURE_FACTS['artery.inferior_mesenteric_artery'].where).toMatch(/L3/)
+    expect(STRUCTURE_FACTS['artery.abdominal_aorta'].where).toMatch(/L4/)
+    expect(STRUCTURE_FACTS['vein.inferior_vena_cava'].where).toMatch(/T8/)
+    expect(STRUCTURE_FACTS['organ.esophagus'].where).toMatch(/T10/)
+    expect(STRUCTURE_FACTS['vein.great_saphenous_vein'].from).toBe('Femoral vein')
+    expect(STRUCTURE_FACTS['vein.small_saphenous_vein'].from).toBe('Popliteal vein')
+    expect(STRUCTURE_FACTS['vein.left_renal_vein'].where).toMatch(/anterior to the aorta/)
+    expect(STRUCTURE_FACTS['vein.hepatic_portal_vein'].where).toMatch(/superior mesenteric and splenic/)
+    expect(STRUCTURE_FACTS['artery.brachiocephalic_artery'].from).toBe('Arch of aorta')
+    expect(STRUCTURE_FACTS['artery.vertebral_artery'].from).toBe('Subclavian artery')
+    expect(STRUCTURE_FACTS['nerve.trochlear_nerve'].to).toMatch(/Superior oblique/)
+    expect(STRUCTURE_FACTS['organ.right_main_bronchus'].relations).toMatch(/shorter and more vertical/)
+    expect(STRUCTURE_FACTS['organ.mitral_valve'].relations).toMatch(/Two cusps/)
   })
 })

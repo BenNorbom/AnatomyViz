@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import path from 'node:path'
 import { launch, waitFor3D, SHOTS } from './helpers'
 
-test('explore renders bones+muscles and orientation readout is correct', async () => {
+test('explore renders the default body and orientation readout is correct', async () => {
   const { app, page, errors } = await launch()
   await page.getByTestId('nav-explore').click()
   await waitFor3D(page)

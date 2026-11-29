@@ -1,57 +1,20 @@
-FMA61961	anterior commissure	-> anterior commissure
 FMA72909	anterior limb of left internal capsule	-> anterior limb of internal capsule
 FMA72908	anterior limb of right internal capsule	-> anterior limb of internal capsule
 FMA7260	anterior papillary muscle of right ventricle	-> anterior papillary muscle of ventricle
-FMA72801	anterior part of left superior temporal gyrus	-> superior temporal gyrus
-FMA72800	anterior part of right superior temporal gyrus	-> superior temporal gyrus
 FMA46768	aponeurosis of epicranius	-> aponeurosis of epicranius
-FMA14542	appendix	-> appendix
-FMA3768	arch of aorta	-> arch of aorta
-FMA3736	ascending aorta	-> ascending aorta
-FMA73464	brachium of left inferior colliculus	-> brachium of inferior colliculus
-FMA73462	brachium of left superior colliculus	-> brachium of superior colliculus
-FMA73463	brachium of right inferior colliculus	-> brachium of inferior colliculus
-FMA73461	brachium of right superior colliculus	-> brachium of superior colliculus
 FMA7409	bronchus	-> bronchus
-FMA50737	celiac artery	-> celiac artery
-FMA78497	central canal of spinal cord	-> central canal of spinal cord
-FMA67944	cerebellum	-> cerebellum
-FMA78467	cerebral aqueduct	-> cerebral aqueduct
-FMA274029	choroid plexus of left cerebral hemisphere	-> choroid plexus of cerebral hemisphere
-FMA274027	choroid plexus of right cerebral hemisphere	-> choroid plexus of cerebral hemisphere
-FMA3895	circumflex branch of left coronary artery	-> circumflex branch of coronary artery
-FMA61970	commissure of fornix of forebrain	-> commissure of fornix of forebrain
-FMA14771	common hepatic artery	-> common hepatic artery
-FMA4706	coronary sinus	-> coronary sinus
-FMA86464	corpus callosum	-> corpus callosum
 FMA19618	corpus cavernosum of penis	-> corpus cavernosum of penis
 FMA49005	deep part of left masseter	-> masseter
 FMA49004	deep part of right masseter	-> masseter
 FMA3784	descending aorta	-> descending aorta
-FMA7206	duodenum	-> duodenum
 FMA52780	ear	-> ear
-FMA7131	esophagus	-> esophagus
 FMA21930	external anal sphincter	-> external anal sphincter
 FMA12513	eyeball	-> eyeball
-FMA40121	flexor retinaculum of left wrist	-> flexor retinaculum of wrist
-FMA40120	flexor retinaculum of right wrist	-> flexor retinaculum of wrist
-FMA78469	fourth ventricle	-> fourth ventricle
 FMA76893	free taenia	-> free taenia
-FMA7202	gallbladder	-> gallbladder
 FMA59764	gingiva of lower jaw	-> gingiva of lower jaw
 FMA59763	gingiva of upper jaw	-> gingiva of upper jaw
 FMA18247	glans penis	-> glans penis
-FMA4707	great cardiac vein	-> great cardiac vein
-FMA62032	habenula	-> habenula
-FMA7208	ileum	-> ileum
-FMA14750	inferior mesenteric artery	-> inferior mesenteric artery
-FMA10951	inferior vena cava	-> inferior vena cava
-FMA23708	interosseous membrane of left forearm	-> interosseous membrane of forearm
-FMA35193	interosseous membrane of left leg	-> interosseous membrane of leg
-FMA23707	interosseous membrane of right forearm	-> interosseous membrane of forearm
-FMA35192	interosseous membrane of right leg	-> interosseous membrane of leg
 FMA83740	interpeduncular fossa	-> interpeduncular fossa
-FMA75351	interventricular foramen	-> interventricular foramen
 FMA25058	intervertebral disk of axis	-> intervertebral disk of axis
 FMA13505	intervertebral disk of eighth thoracic vertebra	-> intervertebral disk of eighth thoracic vertebra
 FMA13508	intervertebral disk of eleventh thoracic vertebra	-> intervertebral disk of eleventh thoracic vertebra
@@ -75,20 +38,8 @@ FMA13896	intervertebral disk of third cervical vertebra	-> intervertebral disk o
 FMA16035	intervertebral disk of third lumbar vertebra	-> intervertebral disk of third lumbar vertebra
 FMA13500	intervertebral disk of third thoracic vertebra	-> intervertebral disk of third thoracic vertebra
 FMA13509	intervertebral disk of twelfth thoracic vertebra	-> intervertebral disk of twelfth thoracic vertebra
-FMA7207	jejunum	-> jejunum
-FMA61975	lamina terminalis	-> lamina terminalis
 FMA72702	left accessory short gyrus	-> accessory short gyrus
-FMA15630	left adrenal gland	-> adrenal gland
-FMA72833	left amygdala	-> amygdala
-FMA72670	left angular gyrus	-> angular gyrus
-FMA4761	left brachiocephalic vein	-> brachiocephalic vein
 FMA46836	left buccinator	-> buccinator
-FMA264844	left calcaneal tendon	-> calcaneal tendon
-FMA72827	left caudate nucleus	-> caudate nucleus
-FMA72718	left cingulate gyrus	-> cingulate gyrus
-FMA4058	left common carotid artery	-> common carotid artery
-FMA14766	left common iliac artery	-> common iliac artery
-FMA21388	left common iliac vein	-> common iliac vein
 FMA46797	left corrugator supercilii	-> corrugator supercilii
 FMA19236	left deferent duct	-> deferent duct
 FMA46830	left depressor anguli oris	-> depressor anguli oris
@@ -96,36 +47,17 @@ FMA46818	left depressor labii inferioris	-> depressor labii inferioris
 FMA55609	left depressor septi nasi	-> depressor septi nasi
 FMA18257	left epididymis	-> epididymis
 FMA51143	left extensor digitorum brevis	-> extensor digitorum brevis
-FMA18807	left external iliac artery	-> external iliac artery
-FMA18886	left external iliac vein	-> external iliac vein
 FMA8112	left fifth costal cartilage	-> fifth costal cartilage
 FMA8005	left first costal cartilage	-> first costal cartilage
-FMA72925	left fornix of forebrain	-> fornix of forebrain
 FMA8167	left fourth costal cartilage	-> fourth costal cartilage
 FMA46760	left frontalis	-> frontalis
-FMA72690	left fusiform gyrus	-> fusiform gyrus
-FMA14768	left gastric artery	-> gastric artery
-FMA72831	left globus pallidus	-> globus pallidus
-FMA72714	left hippocampus	-> hippocampus
-FMA58777	left iliotibial tract	-> iliotibial tract
-FMA73435	left inferior colliculus	-> inferior colliculus
-FMA72688	left inferior temporal gyrus	-> inferior temporal gyrus
 FMA21965	left inguinal ligament	-> inguinal ligament
-FMA72978	left insula	-> insula
-FMA264840	left intermediate tendon	-> intermediate tendon
-FMA18810	left internal iliac artery	-> internal iliac artery
-FMA18888	left internal iliac vein	-> internal iliac vein
-FMA4762	left internal jugular vein	-> internal jugular vein
 FMA13893	left internal oblique	-> internal oblique
-FMA7205	left kidney	-> kidney
-FMA73304	left lateral geniculate body	-> lateral geniculate body
-FMA78450	left lateral ventricle	-> lateral ventricle
 FMA13359	left latissimus dorsi	-> latissimus dorsi
 FMA46824	left levator anguli oris	-> levator anguli oris
 FMA46807	left levator labii superioris	-> levator labii superioris
 FMA46804	left levator labii superioris alaeque nasi	-> levator labii superioris alaeque nasi
 FMA71195	left lobe of thymus	-> lobe of thymus
-FMA44250	left long plantar ligament	-> long plantar ligament
 FMA57143	left lower central secondary incisor tooth	-> lower central secondary incisor tooth
 FMA55704	left lower first secondary molar tooth	-> lower first secondary molar tooth
 FMA55693	left lower first secondary premolar tooth	-> lower first secondary premolar tooth
@@ -133,44 +65,24 @@ FMA57141	left lower lateral secondary incisor tooth	-> lower lateral secondary i
 FMA55703	left lower second secondary molar tooth	-> lower second secondary molar tooth
 FMA55692	left lower second secondary premolar tooth	-> lower second secondary premolar tooth
 FMA55687	left lower secondary canine tooth	-> lower secondary canine tooth
-FMA73310	left medial geniculate body	-> medial geniculate body
 FMA49013	left medial pterygoid	-> medial pterygoid
 FMA46827	left mentalis	-> mentalis
-FMA72656	left middle frontal gyrus	-> middle frontal gyrus
-FMA72686	left middle temporal gyrus	-> middle temporal gyrus
 FMA22879	left multifidus	-> multifidus
 FMA55607	left nasalis	-> nasalis
-FMA72976	left occipital lobe	-> occipital lobe
 FMA46762	left occipitalis	-> occipitalis
-FMA50878	left optic nerve	-> optic nerve
-FMA67936	left optic tract	-> optic tract
-FMA72706	left parahippocampal gyrus	-> parahippocampal gyrus
-FMA72666	left postcentral gyrus	-> postcentral gyrus
-FMA72662	left precentral gyrus	-> precentral gyrus
 FMA55611	left procerus	-> procerus
-FMA72829	left putamen	-> putamen
 FMA22347	left pyramidalis	-> pyramidalis
 FMA22349	left quadratus lumborum	-> quadratus lumborum
 FMA13378	left rectus abdominis	-> rectus abdominis
-FMA14753	left renal artery	-> renal artery
-FMA14336	left renal vein	-> renal vein
 FMA46840	left risorius	-> risorius
 FMA8031	left second costal cartilage	-> second costal cartilage
 FMA19388	left seminal vesicle	-> seminal vesicle
 FMA8275	left seventh costal cartilage	-> seventh costal cartilage
 FMA8221	left sixth costal cartilage	-> sixth costal cartilage
 FMA22782	left spinalis cervicis	-> spinalis cervicis
-FMA73414	left stria medullaris of thalamus	-> stria medullaris of thalamus
-FMA72940	left stria terminalis	-> stria terminalis
-FMA4694	left subclavian artery	-> subclavian artery
-FMA4763	left subclavian vein	-> subclavian vein
-FMA73423	left superior colliculus	-> superior colliculus
-FMA72654	left superior frontal gyrus	-> superior frontal gyrus
-FMA72668	left supramarginal gyrus	-> supramarginal gyrus
 FMA49008	left temporalis	-> temporalis
 FMA46764	left temporoparietalis	-> temporoparietalis
 FMA7212	left testis	-> testis
-FMA258716	left thalamus	-> thalamus
 FMA8058	left third costal cartilage	-> third costal cartilage
 FMA22345	left transversus abdominis	-> transversus abdominis
 FMA55682	left upper central secondary incisor tooth	-> upper central secondary incisor tooth
@@ -180,56 +92,26 @@ FMA55683	left upper lateral secondary incisor tooth	-> upper lateral secondary i
 FMA55700	left upper second secondary molar tooth	-> upper second secondary molar tooth
 FMA55691	left upper second secondary premolar tooth	-> upper second secondary premolar tooth
 FMA55799	left upper secondary canine tooth	-> upper secondary canine tooth
-FMA15572	left ureter	-> ureter
 FMA46813	left zygomaticus major	-> zygomaticus major
 FMA46815	left zygomaticus minor	-> zygomaticus minor
-FMA11336	linea alba	-> linea alba
-FMA7197	liver	-> liver
 FMA49023	lower head of left lateral pterygoid	-> lateral pterygoid
 FMA49022	lower head of right lateral pterygoid	-> lateral pterygoid
 FMA7371	lower lobe of left lung	-> lower lobe of lung
 FMA7337	lower lobe of right lung	-> lower lobe of lung
-FMA74877	mammillary body	-> mammillary body
-FMA3818	marginal branch of right coronary artery	-> marginal branch of coronary artery
-FMA62004	medulla oblongata	-> medulla oblongata
 FMA76891	mesocolic taenia	-> mesocolic taenia
-FMA4713	middle cardiac vein	-> middle cardiac vein
 FMA7383	middle lobe of lung	-> middle lobe of lung
-FMA7235	mitral valve	-> mitral valve
 FMA76892	omental taenia	-> omental taenia
-FMA62045	optic chiasm	-> optic chiasm
 FMA46841	orbicularis oris	-> orbicularis oris
 FMA46783	orbital part of left orbicularis oculi	-> orbicularis oculi
 FMA46782	orbital part of right orbicularis oculi	-> orbicularis oculi
 FMA46786	palpebral part of left orbicularis oculi	-> orbicularis oculi
 FMA46785	palpebral part of right orbicularis oculi	-> orbicularis oculi
-FMA10419	pancreatic duct	-> pancreatic duct
-FMA62394	peduncle of midbrain	-> peduncle of midbrain
-FMA62033	pineal body	-> pineal body
-FMA13889	pituitary gland	-> pituitary gland
-FMA67943	pons	-> pons
-FMA62072	posterior commissure	-> posterior commissure
 FMA7266	posterior papillary muscle of left ventricle	-> posterior papillary muscle of ventricle
 FMA7261	posterior papillary muscle of right ventricle	-> posterior papillary muscle of ventricle
-FMA72805	posterior part of left superior temporal gyrus	-> superior temporal gyrus
-FMA72804	posterior part of right superior temporal gyrus	-> superior temporal gyrus
 FMA9600	prostate	-> prostate
-FMA66326	pulmonary artery	-> pulmonary artery
-FMA7246	pulmonary valve	-> pulmonary valve
 FMA66643	pulmonary vein	-> pulmonary vein
-FMA14544	rectum	-> rectum
 FMA72701	right accessory short gyrus	-> accessory short gyrus
-FMA15629	right adrenal gland	-> adrenal gland
-FMA72832	right amygdala	-> amygdala
-FMA72669	right angular gyrus	-> angular gyrus
-FMA4751	right brachiocephalic vein	-> brachiocephalic vein
 FMA46835	right buccinator	-> buccinator
-FMA258847	right calcaneal tendon	-> calcaneal tendon
-FMA72826	right caudate nucleus	-> caudate nucleus
-FMA72717	right cingulate gyrus	-> cingulate gyrus
-FMA3941	right common carotid artery	-> common carotid artery
-FMA14765	right common iliac artery	-> common iliac artery
-FMA21387	right common iliac vein	-> common iliac vein
 FMA46796	right corrugator supercilii	-> corrugator supercilii
 FMA19235	right deferent duct	-> deferent duct
 FMA46829	right depressor anguli oris	-> depressor anguli oris
@@ -237,35 +119,17 @@ FMA46817	right depressor labii inferioris	-> depressor labii inferioris
 FMA55608	right depressor septi nasi	-> depressor septi nasi
 FMA18256	right epididymis	-> epididymis
 FMA51142	right extensor digitorum brevis	-> extensor digitorum brevis
-FMA18806	right external iliac artery	-> external iliac artery
-FMA18885	right external iliac vein	-> external iliac vein
 FMA8070	right fifth costal cartilage	-> fifth costal cartilage
 FMA7875	right first costal cartilage	-> first costal cartilage
-FMA72924	right fornix of forebrain	-> fornix of forebrain
 FMA7976	right fourth costal cartilage	-> fourth costal cartilage
 FMA46759	right frontalis	-> frontalis
-FMA72689	right fusiform gyrus	-> fusiform gyrus
-FMA72830	right globus pallidus	-> globus pallidus
-FMA72713	right hippocampus	-> hippocampus
-FMA58776	right iliotibial tract	-> iliotibial tract
-FMA73434	right inferior colliculus	-> inferior colliculus
-FMA72687	right inferior temporal gyrus	-> inferior temporal gyrus
 FMA21964	right inguinal ligament	-> inguinal ligament
-FMA72977	right insula	-> insula
-FMA258850	right intermediate tendon	-> intermediate tendon
-FMA18809	right internal iliac artery	-> internal iliac artery
-FMA18887	right internal iliac vein	-> internal iliac vein
-FMA4754	right internal jugular vein	-> internal jugular vein
 FMA13892	right internal oblique	-> internal oblique
-FMA7204	right kidney	-> kidney
-FMA73303	right lateral geniculate body	-> lateral geniculate body
-FMA78449	right lateral ventricle	-> lateral ventricle
 FMA13358	right latissimus dorsi	-> latissimus dorsi
 FMA46823	right levator anguli oris	-> levator anguli oris
 FMA46806	right levator labii superioris	-> levator labii superioris
 FMA46803	right levator labii superioris alaeque nasi	-> levator labii superioris alaeque nasi
 FMA71194	right lobe of thymus	-> lobe of thymus
-FMA44249	right long plantar ligament	-> long plantar ligament
 FMA57142	right lower central secondary incisor tooth	-> lower central secondary incisor tooth
 FMA55705	right lower first secondary molar tooth	-> lower first secondary molar tooth
 FMA55694	right lower first secondary premolar tooth	-> lower first secondary premolar tooth
@@ -273,45 +137,25 @@ FMA57140	right lower lateral secondary incisor tooth	-> lower lateral secondary 
 FMA55706	right lower second secondary molar tooth	-> lower second secondary molar tooth
 FMA55695	right lower second secondary premolar tooth	-> lower second secondary premolar tooth
 FMA55686	right lower secondary canine tooth	-> lower secondary canine tooth
-FMA73309	right medial geniculate body	-> medial geniculate body
 FMA49012	right medial pterygoid	-> medial pterygoid
 FMA46826	right mentalis	-> mentalis
-FMA72655	right middle frontal gyrus	-> middle frontal gyrus
-FMA72685	right middle temporal gyrus	-> middle temporal gyrus
 FMA22878	right multifidus	-> multifidus
 FMA55606	right nasalis	-> nasalis
-FMA72975	right occipital lobe	-> occipital lobe
 FMA46761	right occipitalis	-> occipitalis
-FMA50875	right optic nerve	-> optic nerve
-FMA62382	right optic tract	-> optic tract
-FMA72705	right parahippocampal gyrus	-> parahippocampal gyrus
-FMA72665	right postcentral gyrus	-> postcentral gyrus
 FMA76994	right posterolateral branch of right coronary artery	-> posterolateral branch of right coronary artery
-FMA72661	right precentral gyrus	-> precentral gyrus
 FMA55610	right procerus	-> procerus
-FMA72828	right putamen	-> putamen
 FMA22346	right pyramidalis	-> pyramidalis
 FMA22348	right quadratus lumborum	-> quadratus lumborum
 FMA13377	right rectus abdominis	-> rectus abdominis
-FMA14752	right renal artery	-> renal artery
-FMA14335	right renal vein	-> renal vein
 FMA46839	right risorius	-> risorius
 FMA7886	right second costal cartilage	-> second costal cartilage
 FMA19387	right seminal vesicle	-> seminal vesicle
 FMA8248	right seventh costal cartilage	-> seventh costal cartilage
 FMA8194	right sixth costal cartilage	-> sixth costal cartilage
 FMA22781	right spinalis cervicis	-> spinalis cervicis
-FMA73413	right stria medullaris of thalamus	-> stria medullaris of thalamus
-FMA72939	right stria terminalis	-> stria terminalis
-FMA3953	right subclavian artery	-> subclavian artery
-FMA4755	right subclavian vein	-> subclavian vein
-FMA73422	right superior colliculus	-> superior colliculus
-FMA72653	right superior frontal gyrus	-> superior frontal gyrus
-FMA72667	right supramarginal gyrus	-> supramarginal gyrus
 FMA49007	right temporalis	-> temporalis
 FMA46763	right temporoparietalis	-> temporoparietalis
 FMA7211	right testis	-> testis
-FMA258714	right thalamus	-> thalamus
 FMA7913	right third costal cartilage	-> third costal cartilage
 FMA22344	right transversus abdominis	-> transversus abdominis
 FMA55681	right upper central secondary incisor tooth	-> upper central secondary incisor tooth
@@ -321,55 +165,32 @@ FMA55680	right upper lateral secondary incisor tooth	-> upper lateral secondary 
 FMA55697	right upper second secondary molar tooth	-> upper second secondary molar tooth
 FMA55688	right upper second secondary premolar tooth	-> upper second secondary premolar tooth
 FMA55798	right upper secondary canine tooth	-> upper secondary canine tooth
-FMA15571	right ureter	-> ureter
 FMA46812	right zygomaticus major	-> zygomaticus major
 FMA46814	right zygomaticus minor	-> zygomaticus minor
 FMA7262	septal papillary muscle of right ventricle	-> septal papillary muscle of ventricle
 FMA61844	septum pellucidum	-> septum pellucidum
 FMA71567	set of anterior cardiac veins	-> anterior cardiac veins
-FMA71442	set of anterior cervical intertransversarii	-> anterior cervical intertransversarii
 FMA74141	set of dorsal interossei of left foot	-> dorsal interossei of foot
 FMA74140	set of dorsal interossei of right foot	-> dorsal interossei of foot
 FMA71098	set of eyebrows	-> eyebrows
 FMA70751	set of head hairs	-> head hairs
-FMA71309	set of interspinales cervicis	-> interspinales cervicis
-FMA71307	set of interspinales lumborum	-> interspinales lumborum
 FMA71308	set of interspinales thoracis	-> interspinales thoracis
 FMA71670	set of interventricular septal branches of left coronary artery	-> interventricular septal branches of coronary artery
 FMA71669	set of interventricular septal branches of right coronary artery	-> interventricular septal branches of coronary artery
 FMA71444	set of lateral lumbar intertransversarius muscles	-> lateral lumbar intertransversarius muscles
-FMA74078	set of left levatores costarum breves	-> levatores costarum breves
-FMA74076	set of left levatores costarum longi	-> levatores costarum longi
 FMA76775	set of medial lumbar intertransversarius muscles	-> medial lumbar intertransversarius muscles
 FMA71704	set of nasal cartilages	-> nasal cartilages
-FMA71443	set of posterior cervical intertransversarii	-> posterior cervical intertransversarii
 FMA76751	set of posterior veins of left ventricle	-> posterior veins of ventricle
 FMA70754	set of pubic hairs	-> pubic hairs
-FMA74077	set of right levatores costarum breves	-> levatores costarum breves
-FMA74075	set of right levatores costarum longi	-> levatores costarum longi
 FMA7163	skin	-> skin
-FMA7196	spleen	-> spleen
-FMA14773	splenic artery	-> splenic artery
-FMA14331	splenic vein	-> splenic vein
 FMA4685	stem of left coronary artery	-> stem of coronary artery
-FMA7148	stomach	-> stomach
 FMA49002	superficial part of left masseter	-> masseter
 FMA49001	superficial part of right masseter	-> masseter
-FMA14749	superior mesenteric artery	-> superior mesenteric artery
-FMA14332	superior mesenteric vein	-> superior mesenteric vein
-FMA4720	superior vena cava	-> superior vena cava
-FMA46442	tendinous arch of levator ani	-> tendinous arch of levator ani
-FMA78454	third ventricle	-> third ventricle
-FMA55099	thyroid cartilage	-> thyroid cartilage
-FMA7394	trachea	-> trachea
-FMA7234	tricuspid valve	-> tricuspid valve
 FMA3802	trunk of right coronary artery	-> trunk of coronary artery
-FMA62327	tuber cinereum	-> tuber cinereum
 FMA49025	upper head of left lateral pterygoid	-> lateral pterygoid
 FMA49024	upper head of right lateral pterygoid	-> lateral pterygoid
 FMA7370	upper lobe of left lung	-> upper lobe of lung
 FMA7333	upper lobe of right lung	-> upper lobe of lung
 FMA19667	urethra	-> urethra
-FMA15900	urinary bladder	-> urinary bladder
 FMA7274	wall of heart	-> wall of heart
 FMA61822	white matter structure of cerebral hemisphere	-> white matter structure of cerebral hemisphere

@@ -3,7 +3,8 @@ import { AnswerMatcher } from '@shared/answerMatch'
 import { ALL_LESSONS, CURRICULUM } from '@shared/curriculum'
 
 export type Side = 'left' | 'right' | 'mid'
-export type System = 'bone' | 'muscle'
+export type { System } from '@shared/systems'
+import type { System } from '@shared/systems'
 export type V3 = [number, number, number]
 
 export interface MeshInfo {
@@ -84,6 +85,11 @@ export function bboxOf(files: string[]): { min: V3; max: V3; center: V3; radius:
   const center: V3 = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2]
   const radius = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2
   return { min, max, center, radius }
+}
+
+/** Body systems needed to show these structures (bones always, for orientation). */
+export function systemsOf(ids: string[]): System[] {
+  return [...new Set<System>(['bone', ...ids.map((id) => STRUCTURES[id]?.system).filter((s): s is System => !!s)])]
 }
 
 /** Which curriculum unit a structure is taught in first (for region filters/stats). */

@@ -16,15 +16,16 @@
   - quadratus lumborum
   - masseter, temporalis and the pterygoids
   - the muscles of facial expression
-- Changes made: each of these meshes was warped into the 4.0 body by a measured, locally weighted displacement field (see `pipeline/v3fill.ts` and `pipeline/out/report.txt`). The derived meshes are shared under the same license.
+  - the five lung lobes
+- Changes made: each of these meshes was warped into the 4.0 body by a measured, locally weighted displacement field (see `pipeline/v3fill.ts` and `pipeline/out/report.txt`). Organs use a separate field in which reference pairs that disagree between the two releases (leave-one-out error over 15 mm) are dropped; the musculoskeletal field is unchanged. The derived meshes are shared under the same license.
 
 ### Changes made to all models
 
 - Converted from OBJ (mm, Z-up) to glTF (m, Y-up).
 - Recentred, welded, simplified within a strict error bound (0.2% of each mesh radius, under 0.5 mm for the largest muscles), and meshopt-compressed.
-- Parts grouped into whole muscles using FMA names.
+- Parts grouped into whole muscles, organs and vessels using FMA names (for example liver segments into the liver, valve cusps into valves). Duplicate overlapping meshes of the same structure are removed.
 - Four left/right labels corrected from geometry (listed in `pipeline/out/report.txt`).
-- Skin, the external anal sphincter (a perineal muscle) and all non-musculoskeletal systems are excluded.
+- Excluded: skin, hair, genital and sexual organs (including the prostate, testis, ductus deferens, seminal vesicle and urethra), the vessels and nerves named for them, and perineal muscles. The full list is in `pipeline/out/excluded.txt`.
 
 ## Ontology
 

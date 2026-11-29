@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Viewer, type Pin, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
-import { MESHES, STRUCTURES, matcher, meshesOf, sidesOf, type Side } from '../data/catalog'
+import { MESHES, STRUCTURES, matcher, meshesOf, sidesOf, systemsOf, type Side } from '../data/catalog'
 import { useApp } from '../state/store'
 import type { View } from '@shared/curriculum'
 import { FACTS } from '@shared/facts'
@@ -83,6 +83,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   const [feedback, setFeedback] = useState<Feedback>(null)
   const [typed, setTyped] = useState('')
   const [pins, setPins] = useState<Pin[]>([])
+  const [pinItems, setPinItems] = useState<{ id: string; side: Side }[]>([])
   const [placed, setPlaced] = useState<Record<string, string>>({}) // pinKey -> structureId
   const [picked, setPicked] = useState<string | null>(null)
   const [checked, setChecked] = useState(false)
@@ -90,6 +91,8 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   const q = questions[qi]
   const shown = useMemo(() => new Set(context ?? pool), [context, pool])
   const isBoneDrill = pool.every((id) => STRUCTURES[id]?.system === 'bone')
+  const isSoftDrill = pool.every((id) => STRUCTURES[id] && STRUCTURES[id].system !== 'bone' && STRUCTURES[id].system !== 'muscle')
+  const systems = useMemo(() => systemsOf([...shown]), [shown])
 
   const targetFiles = useMemo(() => {
     if (!q) return []
@@ -104,14 +107,14 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
       if (feedback?.wrongFiles?.includes(file)) return 'bad'
       if (targetFiles.includes(file)) return 'highlight'
       if (q?.type === 'pins' && checked) {
-        const item = q.items.find((it) => meshesOf(it.id, it.side).includes(file))
+        const item = pinItems.find((it) => meshesOf(it.id, it.side).includes(file))
         if (item) return placed[`${item.id}:${item.side}`] === item.id ? 'good' : 'bad'
       }
       if (shown.has(info.structureId)) return 'normal'
-      if (info.system === 'bone') return isBoneDrill ? 'dim' : 'normal'
+      if (info.system === 'bone') return isBoneDrill ? 'dim' : isSoftDrill ? 'ghost' : 'normal'
       return 'hidden'
     },
-    [feedback, targetFiles, q, checked, placed, shown, isBoneDrill]
+    [feedback, targetFiles, q, checked, placed, shown, isBoneDrill, isSoftDrill]
   )
   const styleKey = `${qi}:${feedback ? 1 : 0}:${checked ? 1 : 0}:${Object.keys(placed).length}`
 
@@ -125,6 +128,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
     setPlaced({})
     setPicked(null)
     setPins([])
+    setPinItems([])
     const all = [...shown].flatMap((id) => meshesOf(id))
     const run = async () => {
       // allow the style pass to apply before raycasting
@@ -136,10 +140,14 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
         const best = v.bestView(targetFiles, view)
         await v.focus(targetFiles, best, true, 2.2)
       } else if (q.type === 'pins') {
-        await v.focus(all, view)
-        const anchorFiles = q.items.map((it) => meshesOf(it.id, it.side).slice().sort((a, b) => MESHES[b].nv - MESHES[a].nv)[0])
-        const a = v.visibleAnchors(anchorFiles)
-        setPins(q.items.map((it, i) => ({ id: `${it.id}:${it.side}`, position: a[anchorFiles[i]].pos, content: null })))
+        // use the view that shows the most pinned structures; a structure hidden from it gets no pin
+        // (a pin must sit on visible surface of the structure it names)
+        const groups = q.items.map((it) => meshesOf(it.id, it.side).slice().sort((a, b) => MESHES[b].nv - MESHES[a].nv))
+        const { anchors: a } = v.pinAnchors(all, groups, view)
+        const nVisible = a.filter((x) => x.visible).length
+        const keep = nVisible >= 2 ? q.items.filter((_, i) => a[i].visible) : q.items
+        setPinItems(keep)
+        setPins(keep.map((it) => ({ id: `${it.id}:${it.side}`, position: a[q.items.indexOf(it)].pos, content: null })))
       } else {
         await v.focus(all, view)
       }
@@ -152,8 +160,8 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
     const w = window as any
     w.__highlightedName = () => (q?.type === 'name' ? STRUCTURES[q.id].fmaName : '')
     w.__nerveAnswer = () => (q?.type === 'nerve' ? nerveLabel(q.id) : '')
-    w.__pinOrder = () => (q?.type === 'pins' ? q.items.map((it) => STRUCTURES[it.id].name) : [])
-  }, [q])
+    w.__pinOrder = () => (q?.type === 'pins' ? pinItems.map((it) => STRUCTURES[it.id].name) : [])
+  }, [q, pinItems])
 
   const elapsed = () => Date.now() - started.current
   const finishQuestion = (ok: boolean, n = 1, nCorrect = ok ? 1 : 0) => setScore((s) => ({ correct: s.correct + nCorrect, total: s.total + n }))
@@ -222,19 +230,19 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   const checkPins = () => {
     if (!q || q.type !== 'pins') return
     let c = 0
-    for (const it of q.items) {
+    for (const it of pinItems) {
       const ok = placed[`${it.id}:${it.side}`] === it.id
       if (ok) c++
-      answer(it.id, 'identify', ok, elapsed() / q.items.length)
+      answer(it.id, 'identify', ok, elapsed() / pinItems.length)
     }
-    finishQuestion(c === q.items.length, q.items.length, c)
+    finishQuestion(c === pinItems.length, pinItems.length, c)
     setChecked(true)
   }
 
   const pinNodes: Pin[] =
     q?.type === 'pins'
       ? pins.map((p, i) => {
-          const item = q.items[i]
+          const item = pinItems[i]
           const placedId = placed[p.id]
           const status = checked ? (placedId === item.id ? 'good' : 'bad') : placedId ? 'drop' : ''
           return {
@@ -285,7 +293,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   return (
     <div className="workspace full">
       <div className="stage">
-        <Viewer ref={viewer} styleFn={styleFn} styleKey={styleKey} onPick={q.type === 'find' ? onPick : undefined} pins={pinNodes} />
+        <Viewer ref={viewer} systems={systems} styleFn={styleFn} styleKey={styleKey} onPick={q.type === 'find' ? onPick : undefined} pins={pinNodes} />
         <div className="toolbar">
           <button onClick={onExit}>← Exit</button>
           <span className="tag">{title}</span>
@@ -352,7 +360,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
             <>
               <div className="prompt">Label the numbered pins — click a name, then click its pin (or drag it).</div>
               <div className="wordbank">
-                {shuffleStable(q.items.map((it) => it.id), qi).map((id) => (
+                {shuffleStable(pinItems.map((it) => it.id), qi).map((id) => (
                   <span
                     key={id}
                     className={`word ${Object.values(placed).includes(id) ? 'used' : ''} ${picked === id ? 'picked' : ''}`}
@@ -366,12 +374,12 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
               </div>
               <div className="row" style={{ marginTop: 10 }}>
                 {!checked ? (
-                  <button className="primary" disabled={Object.keys(placed).length < q.items.length} onClick={checkPins}>
+                  <button className="primary" disabled={Object.keys(placed).length < pinItems.length} onClick={checkPins}>
                     Check labels
                   </button>
                 ) : (
                   <span className="feedback">
-                    {q.items.filter((it) => placed[`${it.id}:${it.side}`] === it.id).length} / {q.items.length} correct
+                    {pinItems.filter((it) => placed[`${it.id}:${it.side}`] === it.id).length} / {pinItems.length} correct
                   </span>
                 )}
               </div>

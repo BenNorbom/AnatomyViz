@@ -52,3 +52,62 @@ export const MANUAL_REVIEW: Record<string, string> = {
 export function reviewNote(id: string): string {
   return MANUAL_REVIEW[id] ?? 'Innervation and attachments agree with an independent source (automated cross-check).'
 }
+
+// ---------------- organs, vessels, nerves, brain, cartilage (src/shared/structureFacts.ts) ----------------
+// Cross-checked by pipeline/structure-crosscheck.ts against Wikipedia infoboxes (results in pipeline/out/).
+// Anything that did not agree automatically is resolved here by hand, with the reason.
+const MOORE = "No comparable infobox value; reviewed by hand against standard teaching (Moore's)"
+const group = (ids: string[], note: string) => Object.fromEntries(ids.map((id) => [id, note]))
+
+export const STRUCTURE_REVIEW: Record<string, string> = {
+  // ---- automated MISMATCH, resolved (wording only) ----
+  'artery.left_pulmonary_artery': 'Source infobox describes the pulmonary artery system as a whole (from the right ventricle); the left pulmonary artery itself arises from the pulmonary trunk (same anatomy).',
+  'artery.right_pulmonary_artery': 'Source infobox describes the pulmonary artery system as a whole (from the right ventricle); the right pulmonary artery itself arises from the pulmonary trunk (same anatomy).',
+  'nerve.ciliary_ganglion': 'Source lists the ganglion’s roots; its parasympathetic root is from the oculomotor nerve (CN III), as stated.',
+  'cns.cerebellum': 'Source lists "SCA, AICA, PICA" = superior cerebellar, anterior inferior and posterior inferior cerebellar arteries (same).',
+  // ---- no comparable infobox value: reviewed by hand ----
+  ...group(
+    ['organ.right_atrium', 'organ.left_atrium', 'organ.ventricle', 'organ.papillary_muscles_of_right_ventricle', 'organ.papillary_muscles_of_left_ventricle'],
+    `${MOORE}: chamber surfaces and borders, venous inflow, coronary supply and papillary muscle numbers.`
+  ),
+  ...group(
+    ['organ.tricuspid_valve', 'organ.pulmonary_valve', 'organ.mitral_valve', 'organ.aortic_valve'],
+    `${MOORE}: cusp numbers and auscultation sites (aortic R2, pulmonary L2, tricuspid left lower sternal border, mitral apex).`
+  ),
+  'artery.right_coronary_artery': `${MOORE}: origin from the right aortic sinus; SA node ~60%, AV node ~80%.`,
+  ...group(['artery.anterior_communicating_artery', 'artery.posterior_communicating_artery'], `${MOORE}: position in the arterial circle and aneurysm relations.`),
+  ...group(['organ.right_main_bronchus', 'organ.left_main_bronchus'], `${MOORE}: the right is wider, shorter and more vertical; relations of the left to the aortic arch and esophagus.`),
+  'organ.thymus': `${MOORE}: superior/anterior mediastinum; internal thoracic and inferior thyroid supply.`,
+  ...group(
+    ['organ.mesentery_of_small_intestine', 'organ.taeniae_coli', 'organ.appendix'],
+    `${MOORE}: root of the mesentery and what it crosses; taeniae converge on the appendix base; McBurney point; appendicular artery from the ileocolic.`
+  ),
+  ...group(['organ.cystic_duct', 'organ.common_hepatic_duct', 'organ.pancreatic_duct'], `${MOORE}: formation of the bile duct and hepatopancreatic ampulla at the major duodenal papilla.`),
+  ...group(
+    ['organ.cornea', 'organ.sclera', 'organ.corona_ciliaris', 'organ.iris', 'organ.lens', 'organ.vitreous_body', 'organ.lacrimal_gland', 'organ.nasolacrimal_duct'],
+    `${MOORE}: layers of the eyeball, autonomic supply of the iris and ciliary muscle, lacrimal secretomotor pathway, drainage into the inferior meatus.`
+  ),
+  ...group(['organ.epiglottis', 'organ.sublingual_gland', 'organ.external_ear', 'organ.pineal_body'], `${MOORE}.`),
+  ...group(
+    ['connective.flexor_retinaculum_of_wrist', 'connective.long_plantar_ligament', 'connective.thyrohyoid_membrane', 'connective.median_cricothyroid_ligament', 'connective.linea_alba', 'connective.interosseous_membrane_of_forearm', 'connective.iliotibial_tract', 'connective.calcaneal_tendon', 'connective.interosseous_membrane_of_leg', 'connective.thyroid_cartilage', 'connective.cricoid_cartilage', 'connective.arytenoid_cartilage', 'connective.intervertebral_disks', 'connective.costal_cartilages'],
+    `${MOORE}: attachments, vertebral levels and the structures passing through or attached.`
+  ),
+  ...group(['nerve.optic_nerve', 'nerve.trochlear_nerve'], `${MOORE}: optic canal; trochlear nerve emerges dorsally and passes outside the common tendinous ring.`),
+  ...group(
+    ['cns.precentral_gyrus', 'cns.superior_parietal_lobule', 'cns.supramarginal_gyrus', 'cns.angular_gyrus'],
+    `${MOORE}: cortical position and function; supply by anterior/middle cerebral arteries.`
+  ),
+  ...group(
+    ['cns.hypothalamus', 'cns.caudate_nucleus', 'cns.putamen', 'cns.globus_pallidus', 'cns.internal_capsule', 'cns.hippocampus', 'cns.amygdala', 'cns.corpus_callosum', 'cns.mammillary_body'],
+    `${MOORE}: position relative to the ventricles and internal capsule; striate (lenticulostriate) and choroidal supply.`
+  ),
+  ...group(
+    ['cns.lateral_ventricle', 'cns.interventricular_foramen', 'cns.third_ventricle', 'cns.cerebral_aqueduct', 'cns.fourth_ventricle', 'cns.choroid_plexus_of_cerebral_hemisphere', 'cns.central_canal_of_spinal_cord'],
+    `${MOORE}: CSF pathway from the lateral ventricles to the subarachnoid space.`
+  ),
+  ...group(['cns.midbrain', 'cns.medulla_oblongata', 'cns.superior_colliculus', 'cns.inferior_colliculus'], `${MOORE}: brainstem levels, cranial nerve nuclei and arterial supply.`)
+}
+
+export function structureReviewNote(id: string): string {
+  return STRUCTURE_REVIEW[id] ?? 'Key facts agree with an independent source (automated cross-check).'
+}

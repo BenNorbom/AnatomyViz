@@ -1,6 +1,7 @@
 // Curriculum: ordered like a typical first-year gross anatomy course (cf. Moore's Clinically
 // Oriented Anatomy). Every id must exist in the generated manifest (enforced by tests).
 // Pelvic/perineal genital structures are intentionally absent (user preference).
+// NEVER rename or reorder existing lesson ids (they key user progress); append new lessons.
 
 export type View = 'anterior' | 'posterior' | 'left' | 'right' | 'superior' | 'inferior'
 
@@ -21,6 +22,12 @@ export interface Unit {
 
 const b = (...ids: string[]) => ids.map((i) => `bone.${i}`)
 const m = (...ids: string[]) => ids.map((i) => `muscle.${i}`)
+const o = (...ids: string[]) => ids.map((i) => `organ.${i}`)
+const a = (...ids: string[]) => ids.map((i) => `artery.${i}`)
+const v = (...ids: string[]) => ids.map((i) => `vein.${i}`)
+const n = (...ids: string[]) => ids.map((i) => `nerve.${i}`)
+const c = (...ids: string[]) => ids.map((i) => `connective.${i}`)
+const cns = (...ids: string[]) => ids.map((i) => `cns.${i}`)
 const ord = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth']
 const fingers = ['thumb', 'index_finger', 'middle_finger', 'ring_finger', 'little_finger']
 const toes = ['big_toe', 'second_toe', 'third_toe', 'fourth_toe', 'little_toe']
@@ -37,7 +44,9 @@ export const CURRICULUM: Unit[] = [
       { id: 'back.intermediate', title: 'Serratus posterior & splenius', view: 'posterior', structures: m('serratus_posterior_superior', 'serratus_posterior_inferior', 'splenius_capitis', 'splenius_cervicis') },
       { id: 'back.erector', title: 'Erector spinae', view: 'posterior', structures: m('iliocostalis_lumborum', 'iliocostalis_thoracis', 'iliocostalis_cervicis', 'longissimus_thoracis', 'longissimus_cervicis', 'longissimus_capitis', 'spinalis_thoracis'), note: 'Lateral → medial: Iliocostalis, Longissimus, Spinalis ("I Love Spaghetti").' },
       { id: 'back.deep', title: 'Transversospinalis & deep back', view: 'posterior', structures: m('semispinalis_thoracis', 'semispinalis_cervicis', 'semispinalis_capitis', 'cervical_rotator', 'thoracic_rotator', 'lumbar_rotator', 'interspinalis_thoracis', 'lateral_lumbar_intertransversarius', 'medial_lumbar_intertransversarius') },
-      { id: 'back.suboccipital', title: 'Suboccipital muscles', view: 'posterior', structures: m('rectus_capitis_posterior_major', 'rectus_capitis_posterior_minor', 'obliquus_capitis_superior', 'obliquus_capitis_inferior'), note: 'Three of these bound the suboccipital triangle (not rectus capitis posterior minor).' }
+      { id: 'back.suboccipital', title: 'Suboccipital muscles', view: 'posterior', structures: m('rectus_capitis_posterior_major', 'rectus_capitis_posterior_minor', 'obliquus_capitis_superior', 'obliquus_capitis_inferior'), note: 'Three of these bound the suboccipital triangle (not rectus capitis posterior minor).' },
+      // v1.0 additions (appended: existing lesson ids/order never change)
+      { id: 'back.discs', title: 'Intervertebral discs & costal cartilages', view: 'left', structures: c('intervertebral_disks', 'costal_cartilages') }
     ]
   },
   {
@@ -54,7 +63,10 @@ export const CURRICULUM: Unit[] = [
       { id: 'ul.arm', title: 'Muscles of the arm', view: 'anterior', structures: m('biceps_brachii', 'brachialis', 'coracobrachialis', 'triceps_brachii', 'anconeus') },
       { id: 'ul.forearm_anterior', title: 'Anterior forearm', view: 'anterior', structures: m('pronator_teres', 'flexor_carpi_radialis', 'palmaris_longus', 'flexor_carpi_ulnaris', 'flexor_digitorum_superficialis', 'flexor_digitorum_profundus', 'flexor_pollicis_longus', 'pronator_quadratus') },
       { id: 'ul.forearm_posterior', title: 'Posterior forearm', view: 'posterior', structures: m('brachioradialis', 'extensor_carpi_radialis_longus', 'extensor_carpi_radialis_brevis', 'extensor_digitorum', 'extensor_digiti_minimi', 'extensor_carpi_ulnaris', 'supinator', 'abductor_pollicis_longus', 'extensor_pollicis_brevis', 'extensor_pollicis_longus', 'extensor_indicis') },
-      { id: 'ul.hand', title: 'Intrinsic muscles of the hand', view: 'anterior', structures: m('abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'adductor_pollicis', 'abductor_digiti_minimi_of_hand', 'flexor_digiti_minimi_brevis_of_hand', 'opponens_digiti_minimi_of_hand', 'lumbricals_of_hand', 'dorsal_interossei_of_hand', 'palmar_interossei_of_hand'), note: 'Interossei: PAD (palmar adduct) and DAB (dorsal abduct).' }
+      { id: 'ul.hand', title: 'Intrinsic muscles of the hand', view: 'anterior', structures: m('abductor_pollicis_brevis', 'flexor_pollicis_brevis', 'opponens_pollicis', 'adductor_pollicis', 'abductor_digiti_minimi_of_hand', 'flexor_digiti_minimi_brevis_of_hand', 'opponens_digiti_minimi_of_hand', 'lumbricals_of_hand', 'dorsal_interossei_of_hand', 'palmar_interossei_of_hand'), note: 'Interossei: PAD (palmar adduct) and DAB (dorsal abduct).' },
+      { id: 'ul.arteries', title: 'Arteries of the upper limb', view: 'anterior', structures: a('axillary_artery', 'brachial_artery', 'deep_brachial_artery', 'radial_artery', 'ulnar_artery', 'superficial_palmar_arterial_arch', 'deep_palmar_arch'), note: 'Subclavian → axillary at the lateral border of the 1st rib → brachial at the inferior border of teres major → radial + ulnar in the cubital fossa.' },
+      { id: 'ul.veins', title: 'Veins of the upper limb', view: 'anterior', structures: v('cephalic_vein', 'basilic_vein', 'median_cubital_vein', 'axillary_vein', 'subclavian_vein'), note: 'Cephalic = lateral (deltopectoral groove); basilic = medial; the median cubital vein links them across the elbow.' },
+      { id: 'ul.connective', title: 'Flexor retinaculum & interosseous membrane', view: 'anterior', structures: c('flexor_retinaculum_of_wrist', 'interosseous_membrane_of_forearm') }
     ]
   },
   {
@@ -63,7 +75,12 @@ export const CURRICULUM: Unit[] = [
     lessons: [
       { id: 'th.sternum', title: 'Sternum', view: 'anterior', structures: b('manubrium', 'body_of_sternum', 'xiphoid_process') },
       { id: 'th.ribs', title: 'Ribs', view: 'anterior', structures: b(...ord.map((o) => `${o}_rib`)), note: 'Ribs 1–7 are true (vertebrosternal); 8–10 are false (vertebrochondral); 11–12 are floating (free anterior ends — a subtype of false ribs).' },
-      { id: 'th.wall', title: 'Thoracic wall & diaphragm', view: 'anterior', structures: m('external_intercostal', 'internal_intercostal', 'innermost_intercostal', 'transversus_thoracis', 'diaphragm') }
+      { id: 'th.wall', title: 'Thoracic wall & diaphragm', view: 'anterior', structures: m('external_intercostal', 'internal_intercostal', 'innermost_intercostal', 'transversus_thoracis', 'diaphragm') },
+      { id: 'th.heart', title: 'Heart: chambers & valves', view: 'anterior', structures: o('right_atrium', 'left_atrium', 'ventricle', 'tricuspid_valve', 'pulmonary_valve', 'mitral_valve', 'aortic_valve', 'papillary_muscles_of_right_ventricle', 'papillary_muscles_of_left_ventricle'), note: 'Blood path: RA → tricuspid → RV → pulmonary valve → lungs → LA → mitral → LV → aortic valve. BodyParts3D models both ventricles as one wall mesh.' },
+      { id: 'th.coronary', title: 'Coronary arteries & cardiac veins', view: 'anterior', structures: [...a('right_coronary_artery', 'left_coronary_artery', 'left_anterior_interventricular_branch_of_coronary_artery', 'left_circumflex_branch_of_coronary_artery', 'right_marginal_branch_of_coronary_artery', 'right_posterior_interventricular_branch_of_coronary_artery'), ...v('coronary_sinus', 'great_cardiac_vein', 'middle_cardiac_vein', 'small_cardiac_vein')], note: 'The great cardiac vein runs with the anterior interventricular artery, the middle cardiac vein with the posterior one; both end in the coronary sinus.' },
+      { id: 'th.great_vessels', title: 'Great vessels', view: 'anterior', structures: [...a('ascending_aorta', 'arch_of_aorta', 'brachiocephalic_artery', 'common_carotid_artery', 'subclavian_artery', 'descending_thoracic_aorta', 'pulmonary_trunk', 'left_pulmonary_artery', 'right_pulmonary_artery'), ...v('superior_vena_cava', 'inferior_vena_cava', 'left_brachiocephalic_vein', 'right_brachiocephalic_vein', 'right_superior_pulmonary_vein', 'right_inferior_pulmonary_vein', 'left_superior_pulmonary_vein', 'left_inferior_pulmonary_vein')], note: 'Arch branches, right to left: brachiocephalic trunk, left common carotid, left subclavian.' },
+      { id: 'th.lungs', title: 'Airways & lungs', view: 'anterior', structures: o('trachea', 'right_main_bronchus', 'left_main_bronchus', 'upper_lobe_of_right_lung', 'middle_lobe_of_lung', 'lower_lobe_of_right_lung', 'upper_lobe_of_left_lung', 'lower_lobe_of_left_lung'), note: 'Right lung: 3 lobes (horizontal + oblique fissures); left lung: 2 lobes (oblique fissure) with the lingula. The lobes come from BodyParts3D 3.0, aligned into the 4.0 body (≈4–8 mm).' },
+      { id: 'th.mediastinum', title: 'Esophagus, azygos system & thymus', view: 'posterior', structures: [...o('esophagus', 'thymus'), ...v('azygos_vein', 'hemiazygos_vein', 'accessory_hemiazygos_vein'), ...a('internal_thoracic_artery')] }
     ]
   },
   {
@@ -71,7 +88,14 @@ export const CURRICULUM: Unit[] = [
     title: 'Abdomen',
     lessons: [
       { id: 'ab.anterolateral', title: 'Anterolateral abdominal wall', view: 'anterior', structures: m('external_oblique', 'internal_oblique', 'transversus_abdominis', 'rectus_abdominis') },
-      { id: 'ab.posterior', title: 'Posterior abdominal wall', view: 'anterior', structures: m('psoas_major', 'iliacus', 'quadratus_lumborum') }
+      { id: 'ab.posterior', title: 'Posterior abdominal wall', view: 'anterior', structures: m('psoas_major', 'iliacus', 'quadratus_lumborum') },
+      { id: 'ab.stomach_small_bowel', title: 'Stomach & small intestine', view: 'anterior', structures: o('stomach', 'duodenum', 'jejunum', 'ileum', 'mesentery_of_small_intestine') },
+      { id: 'ab.large_bowel', title: 'Large intestine', view: 'anterior', structures: o('ileocecal_junction', 'appendix', 'ascending_colon', 'transverse_colon', 'descending_colon', 'taeniae_coli'), note: 'BodyParts3D has no separate cecum or sigmoid colon mesh.' },
+      { id: 'ab.liver_pancreas_spleen', title: 'Liver, biliary tree, pancreas & spleen', view: 'anterior', structures: o('liver', 'gallbladder', 'cystic_duct', 'common_hepatic_duct', 'pancreas', 'pancreatic_duct', 'spleen'), note: 'Cystic duct + common hepatic duct = bile duct (not separately modelled).' },
+      { id: 'ab.kidneys', title: 'Kidneys, suprarenal glands & ureters', view: 'anterior', structures: [...o('kidney', 'adrenal_gland', 'ureter'), ...a('renal_artery'), ...v('left_renal_vein', 'right_renal_vein')], note: 'Renal hilum, anterior → posterior: vein, artery, pelvis.' },
+      { id: 'ab.aorta', title: 'Abdominal aorta & its branches', view: 'anterior', structures: a('abdominal_aorta', 'celiac_trunk', 'left_gastric_artery', 'splenic_artery', 'common_hepatic_artery', 'superior_mesenteric_artery', 'inferior_mesenteric_artery', 'common_iliac_artery'), note: 'Levels: celiac trunk T12, SMA L1, renal arteries L1–L2, IMA L3, bifurcation L4.' },
+      { id: 'ab.portal', title: 'Portal & hepatic veins', view: 'anterior', structures: v('hepatic_portal_vein', 'splenic_vein', 'superior_mesenteric_vein', 'inferior_mesenteric_vein', 'right_hepatic_vein', 'middle_hepatic_vein', 'left_hepatic_vein', 'inferior_vena_cava'), note: 'Portal vein = superior mesenteric + splenic veins, behind the neck of the pancreas. The hepatic veins drain into the IVC.' },
+      { id: 'ab.linea_alba', title: 'Linea alba', view: 'anterior', structures: c('linea_alba') }
     ]
   },
   {
@@ -79,7 +103,8 @@ export const CURRICULUM: Unit[] = [
     title: 'Pelvis (bones & walls)',
     lessons: [
       { id: 'pv.bones', title: 'Bony pelvis', view: 'anterior', structures: b('hip_bone', 'sacrum') },
-      { id: 'pv.floor', title: 'Pelvic walls & floor', view: 'superior', structures: m('obturator_internus', 'piriformis', 'coccygeus', 'iliococcygeus', 'pubococcygeus', 'puborectalis'), note: 'Levator ani = pubococcygeus + puborectalis + iliococcygeus.' }
+      { id: 'pv.floor', title: 'Pelvic walls & floor', view: 'superior', structures: m('obturator_internus', 'piriformis', 'coccygeus', 'iliococcygeus', 'pubococcygeus', 'puborectalis'), note: 'Levator ani = pubococcygeus + puborectalis + iliococcygeus.' },
+      { id: 'pv.viscera_vessels', title: 'Bladder, rectum & iliac vessels', view: 'anterior', structures: [...o('urinary_bladder', 'rectum'), ...a('common_iliac_artery', 'internal_iliac_artery', 'external_iliac_artery'), ...v('right_common_iliac_vein', 'left_common_iliac_vein')] }
     ]
   },
   {
@@ -95,7 +120,10 @@ export const CURRICULUM: Unit[] = [
       { id: 'll.thigh_posterior', title: 'Posterior thigh (hamstrings)', view: 'posterior', structures: m('biceps_femoris', 'semitendinosus', 'semimembranosus') },
       { id: 'll.leg_anterolateral', title: 'Anterior & lateral leg', view: 'anterior', structures: m('tibialis_anterior', 'extensor_hallucis_longus', 'extensor_digitorum_longus', 'fibularis_tertius', 'fibularis_longus', 'fibularis_brevis') },
       { id: 'll.leg_posterior', title: 'Posterior leg', view: 'posterior', structures: m('gastrocnemius', 'soleus', 'plantaris', 'popliteus', 'flexor_hallucis_longus', 'flexor_digitorum_longus', 'tibialis_posterior') },
-      { id: 'll.foot', title: 'Muscles of the foot', view: 'inferior', structures: m('extensor_hallucis_brevis', 'abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi_of_foot', 'flexor_accessorius', 'first_lumbrical_of_foot', 'second_lumbrical_of_foot', 'third_lumbrical_of_foot', 'fourth_lumbrical_of_foot', 'flexor_hallucis_brevis', 'adductor_hallucis', 'flexor_digiti_minimi_brevis_of_foot', 'first_plantar_interosseous_of_foot', 'second_plantar_interosseous_of_foot', 'third_plantar_interosseous_of_foot'), note: 'Sole layers: 1) abductor hallucis, FDB, abductor digiti minimi; 2) quadratus plantae + lumbricals; 3) FHB, adductor hallucis, FDMB; 4) interossei.' }
+      { id: 'll.foot', title: 'Muscles of the foot', view: 'inferior', structures: m('extensor_hallucis_brevis', 'abductor_hallucis', 'flexor_digitorum_brevis', 'abductor_digiti_minimi_of_foot', 'flexor_accessorius', 'first_lumbrical_of_foot', 'second_lumbrical_of_foot', 'third_lumbrical_of_foot', 'fourth_lumbrical_of_foot', 'flexor_hallucis_brevis', 'adductor_hallucis', 'flexor_digiti_minimi_brevis_of_foot', 'first_plantar_interosseous_of_foot', 'second_plantar_interosseous_of_foot', 'third_plantar_interosseous_of_foot'), note: 'Sole layers: 1) abductor hallucis, FDB, abductor digiti minimi; 2) quadratus plantae + lumbricals; 3) FHB, adductor hallucis, FDMB; 4) interossei.' },
+      { id: 'll.arteries', title: 'Arteries of the lower limb', view: 'anterior', structures: a('femoral_artery', 'lateral_circumflex_femoral_artery', 'popliteal_artery', 'anterior_tibial_artery', 'posterior_tibial_artery', 'dorsalis_pedis_artery'), note: 'Pulses: femoral (mid-inguinal point), popliteal (deep in the fossa), posterior tibial (behind the medial malleolus), dorsalis pedis (lateral to the EHL tendon).' },
+      { id: 'll.veins', title: 'Veins of the lower limb', view: 'anterior', structures: v('great_saphenous_vein', 'small_saphenous_vein', 'femoral_vein', 'popliteal_vein', 'deep_femoral_vein') },
+      { id: 'll.connective', title: 'Iliotibial tract, calcaneal tendon & ligaments', view: 'posterior', structures: c('iliotibial_tract', 'calcaneal_tendon', 'interosseous_membrane_of_leg', 'long_plantar_ligament') }
     ]
   },
   {
@@ -110,7 +138,23 @@ export const CURRICULUM: Unit[] = [
       { id: 'hn.hyoid', title: 'Suprahyoid & infrahyoid', view: 'anterior', structures: m('digastric', 'stylohyoid', 'mylohyoid', 'geniohyoid', 'sternohyoid', 'omohyoid', 'sternothyroid', 'thyrohyoid') },
       { id: 'hn.orbit', title: 'Extra-ocular muscles', view: 'anterior', structures: m('levator_palpebrae_superioris', 'superior_rectus', 'inferior_rectus', 'medial_rectus', 'lateral_rectus', 'superior_oblique', 'inferior_oblique'), note: 'LR6 SO4, all others CN III.' },
       { id: 'hn.pharynx', title: 'Pharynx, palate & tongue', view: 'posterior', structures: m('superior_pharyngeal_constrictor', 'middle_pharyngeal_constrictor', 'inferior_pharyngeal_constrictor', 'stylopharyngeus', 'salpingopharyngeus', 'palatopharyngeus', 'levator_veli_palatini', 'tensor_veli_palatini', 'uvular', 'genioglossus', 'hyoglossus') },
-      { id: 'hn.larynx', title: 'Intrinsic laryngeal muscles', view: 'posterior', structures: m('cricothyroid', 'posterior_crico_arytenoid', 'lateral_crico_arytenoid', 'transverse_arytenoid', 'oblique_arytenoid', 'thyro_arytenoid', 'vocalis', 'aryepiglotticus'), note: 'Posterior crico-arytenoid is the only abductor of the vocal folds.' }
+      { id: 'hn.larynx', title: 'Intrinsic laryngeal muscles', view: 'posterior', structures: m('cricothyroid', 'posterior_crico_arytenoid', 'lateral_crico_arytenoid', 'transverse_arytenoid', 'oblique_arytenoid', 'thyro_arytenoid', 'vocalis', 'aryepiglotticus'), note: 'Posterior crico-arytenoid is the only abductor of the vocal folds.' },
+      { id: 'hn.vessels', title: 'Carotid, vertebral & jugular vessels', view: 'anterior', structures: [...a('common_carotid_artery', 'internal_carotid_artery', 'vertebral_artery', 'inferior_thyroid_artery'), ...v('internal_jugular_vein', 'subclavian_vein')], note: 'The external carotid artery is not modelled in BodyParts3D.' },
+      { id: 'hn.eye', title: 'The eyeball & lacrimal apparatus', view: 'anterior', structures: o('cornea', 'sclera', 'choroid', 'corona_ciliaris', 'iris', 'lens', 'retina', 'vitreous_body', 'lacrimal_gland', 'nasolacrimal_duct') },
+      { id: 'hn.orbit_nerves', title: 'Nerves of the orbit', view: 'superior', structures: n('optic_nerve', 'ophthalmic_nerve', 'frontal_nerve', 'supra_orbital_nerve', 'supratrochlear_nerve', 'lacrimal_nerve', 'nasociliary_nerve', 'trochlear_nerve', 'superior_branch_of_oculomotor_nerve', 'inferior_branch_of_oculomotor_nerve', 'ciliary_ganglion'), note: 'Through the superior orbital fissure OUTSIDE the common tendinous ring: lacrimal, frontal, trochlear ("LFT"). These are the only nerves BodyParts3D models.' },
+      { id: 'hn.larynx_skeleton', title: 'Laryngeal cartilages & membranes', view: 'anterior', structures: [...c('thyroid_cartilage', 'cricoid_cartilage', 'arytenoid_cartilage', 'thyrohyoid_membrane', 'median_cricothyroid_ligament'), ...o('epiglottis')] },
+      { id: 'hn.mouth_ear', title: 'Tongue, salivary glands & external ear', view: 'left', structures: o('tongue', 'submandibular_gland', 'sublingual_gland', 'external_ear') }
+    ]
+  },
+  {
+    id: 'neuro',
+    title: 'Brain & CNS',
+    lessons: [
+      { id: 'neuro.cortex', title: 'Gyri & lobes of the cerebrum', view: 'left', structures: cns('precentral_gyrus', 'postcentral_gyrus', 'superior_frontal_gyrus', 'middle_frontal_gyrus', 'inferior_frontal_gyrus', 'superior_temporal_gyrus', 'middle_temporal_gyrus', 'inferior_temporal_gyrus', 'superior_parietal_lobule', 'supramarginal_gyrus', 'angular_gyrus', 'occipital_lobe', 'insula', 'cingulate_gyrus'), note: 'The central sulcus separates the precentral (motor) from the postcentral (sensory) gyrus.' },
+      { id: 'neuro.deep', title: 'Thalamus, basal nuclei & limbic structures', view: 'left', structures: cns('thalamus', 'hypothalamus', 'caudate_nucleus', 'putamen', 'globus_pallidus', 'internal_capsule', 'hippocampus', 'amygdala', 'corpus_callosum', 'fornix_of_forebrain'), note: 'Lentiform nucleus = putamen + globus pallidus; striatum = caudate + putamen.' },
+      { id: 'neuro.ventricles', title: 'Ventricular system', view: 'left', structures: cns('lateral_ventricle', 'interventricular_foramen', 'third_ventricle', 'cerebral_aqueduct', 'fourth_ventricle', 'choroid_plexus_of_cerebral_hemisphere', 'central_canal_of_spinal_cord'), note: 'CSF: lateral ventricles → interventricular foramina → third ventricle → aqueduct → fourth ventricle → subarachnoid space.' },
+      { id: 'neuro.brainstem', title: 'Brainstem, cerebellum & pituitary', view: 'left', structures: [...cns('midbrain', 'pons', 'medulla_oblongata', 'cerebellum', 'superior_colliculus', 'inferior_colliculus', 'mammillary_body'), ...o('pituitary_gland', 'pineal_body')], note: 'The spinal cord itself is not modelled in BodyParts3D (only its central canal).' },
+      { id: 'neuro.arteries', title: 'Arteries of the brain (circle of Willis)', view: 'inferior', structures: a('internal_carotid_artery', 'vertebral_artery', 'basilar_artery', 'anterior_cerebral_artery', 'middle_cerebral_artery', 'posterior_cerebral_artery', 'anterior_communicating_artery', 'posterior_communicating_artery') }
     ]
   }
 ]

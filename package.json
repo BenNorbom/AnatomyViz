@@ -1,7 +1,7 @@
 {
   "name": "anatomyviz",
   "productName": "AnatomyViz",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "3D anatomy labeling trainer",
   "main": "out/main/index.js",
   "author": "BenNorbom",
@@ -12,7 +12,6 @@
     "build": "electron-vite build",
     "preview": "electron-vite preview",
     "build:models": "tsx pipeline/build-models.ts",
-    "build:content": "tsx scripts/compile-content.ts",
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
     "test": "vitest run",
     "e2e": "npm run build && playwright test",

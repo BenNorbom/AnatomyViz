@@ -1,7 +1,8 @@
 // Turns raw BodyParts3D meshes into a learner-facing catalog of structures.
 // Every rule here is derived from FMA names/ancestry, so labels stay tied to the ontology.
 
-export type System = 'bone' | 'muscle'
+import type { System } from '../src/shared/systems'
+export type { System }
 export type Side = 'left' | 'right' | 'mid'
 
 export interface RawMesh {
@@ -25,10 +26,21 @@ export const EXCLUDED_ROOT_NAMES = [
   'genital organ',
   'external genitalia',
   'mammary gland',
-  'breast'
+  'breast',
+  // FMA's IS-A tree files these under organ types, not under 'male genital organ' -> list them explicitly
+  'testis',
+  'epididymis',
+  'deferent duct',
+  'seminal vesicle',
+  'prostate',
+  'urethra',
+  'hair',
+  'eyebrow'
 ]
+/** Roots that must resolve, or the build refuses to run (protects the exclusion list from silent drift). */
+export const REQUIRED_EXCLUSION_ROOTS = ['skin', 'perineal muscle', 'testis', 'prostate', 'hair', 'eyebrow']
 export const EXCLUDED_KEYWORDS =
-  /penis|penile|testi(s|cle|cular)|scrot|prostat|seminal|ductus deferens|vas deferens|epididym|spermatic|cremaster|uter(us|ine)|ovar|fallopian|vagin|vulv|clitor|labium (majus|minus)|mammary|breast|nipple|areola|bulbospongiosus|ischiocavernosus|perine|\bskin\b|integument|genital/i
+  /penis|penile|testi(s|cle|cular)|scrot|prostat|seminal|ductus deferens|vas deferens|epididym|spermatic|cremaster|uter(us|ine)|ovar|fallopian|vagin|vulv|clitor|labium (majus|minus)|mammary|breast|nipple|areola|bulbospongiosus|ischiocavernosus|perine|\bskin\b|integument|genital|deferent|urethr|\bhairs?\b|eyebrow|eyelash|glans|corpus (cavernosum|spongiosum)/i
 
 // ---------- Name parsing ----------
 const SIDE_RE = /\b(right|left)\b/i
@@ -77,5 +89,12 @@ export const DISPLAY_OVERRIDES: Record<string, string> = {
   ethmoid: 'Ethmoid bone',
   vomer: 'Vomer',
   atlas: 'Atlas (C1)',
-  axis: 'Axis (C2)'
+  axis: 'Axis (C2)',
+  // BP3D 3.0 names it without a side; the middle lobe exists only in the right lung
+  'middle lobe of lung': 'Middle lobe of right lung',
+  // one BP3D mesh 'Wall of ventricle' encloses the papillary muscles of BOTH ventricles (checked geometrically)
+  ventricle: 'Ventricles of the heart (wall)',
+  'intervertebral disks': 'Intervertebral discs',
+  'upper teeth': 'Teeth (upper)',
+  'lower teeth': 'Teeth (lower)'
 }

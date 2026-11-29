@@ -25,6 +25,7 @@ const V4_OBJ = path.join(CACHE, 'obj', 'isa_BP3D_4.0_obj_99')
 const K = 8
 const MAX_MEDIAN_ERR_MM = 6
 const MAX_LOCAL_P90_ERR_MM = 12
+const OUTLIER_MM = 15
 
 /** whole-structure name (no side) -> system. Curated core structures missing from 4.0. */
 export const V3_WHITELIST: Record<string, System> = {
@@ -55,7 +56,11 @@ export const V3_WHITELIST: Record<string, System> = {
   'levator labii superioris': 'muscle',
   'levator labii superioris alaeque nasi': 'muscle',
   occipitofrontalis: 'muscle',
-  coccyx: 'bone'
+  coccyx: 'bone',
+  // BP3D 4.0 models the airways but not the lungs themselves
+  'upper lobe of lung': 'organ',
+  'middle lobe of lung': 'organ',
+  'lower lobe of lung': 'organ'
 }
 
 type P = [number, number, number]
@@ -109,31 +114,52 @@ export function loadV3Fill(v4Wholes: Set<string>, _o: Ontology): { meshes: (RawM
   }
   const names = readV3Names()
 
-  // 1. Reference pairs: same FMA concept present as a mesh in both versions (bones + muscles)
+  // 1. Reference pairs: same FMA concept present as a mesh in both versions.
+  //    Musculoskeletal imports keep the original bone+muscle warp (unchanged since v0.1, so existing geometry
+  //    never moves). Organ imports use the same references after rejecting outliers: a pair whose offset
+  //    disagrees with its neighbours by > OUTLIER_MM is a mesh-definition mismatch between versions (e.g.
+  //    'Innermost intercostal muscle' is bilateral in one version, one-sided in the other), not body motion.
+  //    (Viscera were tried as references and rejected: 4.0's organs moved inconsistently, LOO max 115 mm.)
   const headers = fs.readFileSync(path.join(CACHE, 'headers.tsv'), 'utf8').trim().split(/\r?\n/).map((l) => l.split('\t'))
-  const refs: Ref[] = []
-  const seen = new Set<string>()
-  for (const [fj, concept, name] of headers) {
-    if (!concept || !name || seen.has(concept)) continue
-    if (!/vertebra|rib|bone|femur|humerus|tibia|fibula|scapula|clavicle|radius|ulna|sacrum|patella|mandible|maxilla|sphenoid|ethmoid|hyoid|talus|calcaneus|carp|metacarp|metatars|phalanx|scaphoid|lunate|capitate|hamate|cuneiform|cuboid|navicular|trapez|pisiform|triquetral|vomer|muscle|part of|head of|deltoid|biceps|pectoralis|trapezius|gluteus|sternocleidomastoid|teres|rhomboid|serratus|scalenus|oblique|splenius|levator|supraspinatus|infraspinatus|subscapularis|brachialis|coracobrachialis|sartorius|gracilis|adductor|vastus|rectus|semitendinosus|semimembranosus|soleus|platysma|hyoid|digastric|mylohyoid|iliacus|psoas|piriformis|obturator|gemellus|tensor|iliocostalis|longissimus|semispinalis/i.test(name)) continue
-    const f3 = path.join(V3_OBJ, `${concept}.obj`)
-    if (!fs.existsSync(f3)) continue
-    seen.add(concept)
-    const a = centroidOf(f3)
-    const b = centroidOf(path.join(V4_OBJ, `${fj}.obj`))
-    refs.push({ name, at: a, d: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] })
+  const MSK_REF = /vertebra|rib|bone|femur|humerus|tibia|fibula|scapula|clavicle|radius|ulna|sacrum|patella|mandible|maxilla|sphenoid|ethmoid|hyoid|talus|calcaneus|carp|metacarp|metatars|phalanx|scaphoid|lunate|capitate|hamate|cuneiform|cuboid|navicular|trapez|pisiform|triquetral|vomer|muscle|part of|head of|deltoid|biceps|pectoralis|trapezius|gluteus|sternocleidomastoid|teres|rhomboid|serratus|scalenus|oblique|splenius|levator|supraspinatus|infraspinatus|subscapularis|brachialis|coracobrachialis|sartorius|gracilis|adductor|vastus|rectus|semitendinosus|semimembranosus|soleus|platysma|hyoid|digastric|mylohyoid|iliacus|psoas|piriformis|obturator|gemellus|tensor|iliocostalis|longissimus|semispinalis/i
+  function warpFrom(label: string, include: (name: string) => boolean, rejectOutliers = false) {
+    const refs: Ref[] = []
+    const seen = new Set<string>()
+    for (const [fj, concept, name] of headers) {
+      if (!concept || !name || seen.has(concept)) continue
+      if (!include(name)) continue
+      const f3 = path.join(V3_OBJ, `${concept}.obj`)
+      if (!fs.existsSync(f3)) continue
+      seen.add(concept)
+      const a = centroidOf(f3)
+      const b = centroidOf(path.join(V4_OBJ, `${fj}.obj`))
+      refs.push({ name, at: a, d: [b[0] - a[0], b[1] - a[1], b[2] - a[2]] })
+    }
+    if (refs.length < 80) throw new Error(`Too few 3.0/4.0 reference pairs (${refs.length}) — refusing to warp.`)
+    // 2. Leave-one-out validation of the warp (optionally rejecting inconsistent references first)
+    const loo = () =>
+      refs.map((r) => {
+        const p = predict(refs, r.at, r)
+        return { r, e: Math.hypot(p[0] - r.d[0], p[1] - r.d[1], p[2] - r.d[2]) }
+      })
+    for (let it = 0; rejectOutliers && it < 5; it++) {
+      const bad = loo().filter((x) => x.e > OUTLIER_MM)
+      if (!bad.length) break
+      report.push(`  ${label}: rejected ${bad.length} inconsistent reference(s): ${bad.map((x) => `${x.r.name} (${x.e.toFixed(0)} mm)`).join(', ')}`)
+      for (const b of bad) refs.splice(refs.indexOf(b.r), 1)
+    }
+    const errs = refs.map((r) => {
+      const p = predict(refs, r.at, r)
+      return { r, e: Math.hypot(p[0] - r.d[0], p[1] - r.d[1], p[2] - r.d[2]) }
+    })
+    const sorted = errs.map((x) => x.e).sort((a, b) => a - b)
+    const q = (f: number) => sorted[Math.min(sorted.length - 1, Math.floor(f * sorted.length))]
+    report.push(`3.0→4.0 warp (${label}): ${refs.length} reference pairs; leave-one-out error median ${q(0.5).toFixed(1)} mm, p90 ${q(0.9).toFixed(1)} mm, max ${q(1).toFixed(1)} mm`)
+    if (q(0.5) > MAX_MEDIAN_ERR_MM) throw new Error(`Warp median error ${q(0.5).toFixed(1)} mm exceeds ${MAX_MEDIAN_ERR_MM} mm — refusing to import 3.0 meshes.`)
+    return { refs, errs }
   }
-  if (refs.length < 80) throw new Error(`Too few 3.0/4.0 reference pairs (${refs.length}) — refusing to warp.`)
-
-  // 2. Leave-one-out validation of the warp
-  const errs = refs.map((r) => {
-    const p = predict(refs, r.at, r)
-    return { r, e: Math.hypot(p[0] - r.d[0], p[1] - r.d[1], p[2] - r.d[2]) }
-  })
-  const sorted = errs.map((x) => x.e).sort((a, b) => a - b)
-  const q = (f: number) => sorted[Math.min(sorted.length - 1, Math.floor(f * sorted.length))]
-  report.push(`3.0→4.0 warp: ${refs.length} reference pairs; leave-one-out error median ${q(0.5).toFixed(1)} mm, p90 ${q(0.9).toFixed(1)} mm, max ${q(1).toFixed(1)} mm`)
-  if (q(0.5) > MAX_MEDIAN_ERR_MM) throw new Error(`Warp median error ${q(0.5).toFixed(1)} mm exceeds ${MAX_MEDIAN_ERR_MM} mm — refusing to import 3.0 meshes.`)
+  const mskWarp = warpFrom('musculoskeletal', (n) => MSK_REF.test(n))
+  const organWarp = warpFrom('organs', (n) => MSK_REF.test(n), true)
 
   // 3. Select whitelisted structures absent from 4.0
   const out: (RawMesh & { system: System })[] = []
@@ -149,6 +175,7 @@ export function loadV3Fill(v4Wholes: Set<string>, _o: Ontology): { meshes: (RawM
     if (!system) continue
     const file = path.join(V3_OBJ, f)
     const c = centroidOf(file)
+    const { refs, errs } = system === 'bone' || system === 'muscle' ? mskWarp : organWarp
     // Local accuracy estimate: LOO error of the references nearest to this structure
     const local = errs
       .map((x) => ({ ...x, dist: Math.hypot(x.r.at[0] - c[0], x.r.at[1] - c[1], x.r.at[2] - c[2]) }))

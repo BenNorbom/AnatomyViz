@@ -52,7 +52,7 @@ const FAMILIES: [string, RegExp][] = [
 ]
 const families = (s: string) => new Set(FAMILIES.filter(([, re]) => re.test(s.toLowerCase())).map(([f]) => f))
 
-function clean(wt: string): string {
+export function clean(wt: string): string {
   return wt
     .replace(/<ref[^>]*\/>/g, '')
     .replace(/<ref[\s\S]*?<\/ref>/g, '')
@@ -64,7 +64,7 @@ function clean(wt: string): string {
     .replace(/\s+/g, ' ')
     .trim()
 }
-function field(wt: string, name: string): string | null {
+export function field(wt: string, name: string): string | null {
   const m = wt.match(new RegExp(`\\n\\s*\\|\\s*${name}\\s*=([\\s\\S]*?)(?=\\n\\s*\\||\\n\\}\\})`, 'i'))
   return m ? clean(m[1]) : null
 }
@@ -142,7 +142,7 @@ const PLACES: [string, RegExp][] = [
 const places = (s: string) => new Set(PLACES.filter(([, re]) => re.test(s.toLowerCase())).map(([f]) => f))
 const overlap = (a: string, b: string | null) => (b ? [...places(a)].some((x) => places(b).has(x)) : null)
 
-async function fetchPages(titles: string[]): Promise<Map<string, string>> {
+export async function fetchPages(titles: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>()
   for (let i = 0; i < titles.length; i += 40) {
     const batch = titles.slice(i, i + 40)
@@ -225,7 +225,7 @@ async function main() {
   console.log(summary, 'attachments checked', attachStats.checked, 'flagged', attach.length - 2)
 }
 
-main().catch((e) => {
+if (require.main === module) main().catch((e) => {
   console.error(e)
   process.exit(1)
 })

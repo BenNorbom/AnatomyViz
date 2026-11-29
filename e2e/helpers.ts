@@ -25,6 +25,18 @@ export async function waitFor3D(page: Page) {
 
 /** Click a structure (by mesh files) on the 3D canvas at a point that is actually visible. */
 export async function clickFiles(page: Page, files: string[]) {
+  // wait for the camera to come to rest (a fixed sleep is not enough when the machine is busy)
+  await page.waitForFunction(
+    async () => {
+      const cam = (window as any).__av?.camera
+      if (!cam) return false
+      const a = cam.position.toArray().join()
+      await new Promise((r) => setTimeout(r, 200))
+      return cam.position.toArray().join() === a
+    },
+    null,
+    { timeout: 10000 }
+  ).catch(() => {})
   const pt = await page.evaluate(async (files: string[]) => {
     const w = window as any
     const big = files.slice().sort((a, b) => w.__av.registry.get(b).geometry.getAttribute('position').count - w.__av.registry.get(a).geometry.getAttribute('position').count)

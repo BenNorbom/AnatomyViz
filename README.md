@@ -1,19 +1,29 @@
 # AnatomyViz
 
-A Windows desktop app for learning gross anatomy (bones and muscles) by **seeing and labeling it in 3D**, not by flashcards.
+A Windows desktop app for learning gross anatomy by **seeing and labeling it in 3D**, not by flashcards.
 
-- **Explore:** rotate the whole body. Click any structure to identify it, then hide it, isolate it or use X-ray to peel layers. You can add your own notes, and a "Report an error" button opens a GitHub issue.
-- **Guided lessons** follow a typical gross anatomy course (back, upper limb, thorax, abdomen, pelvis, lower limb, head & neck):
+It covers bones, muscles, organs, arteries, veins, the brain and ventricles, cartilage and ligaments, and the nerves BodyParts3D models (see **Known gaps**).
+
+- **Explore:** rotate the whole body and switch body systems on and off (bones and muscles load at start; the other systems load the first time you show them). Click any structure to identify it, then hide it, isolate it or use X-ray to peel layers. You can add your own notes, and a "Report an error" button opens a GitHub issue.
+- **Guided lessons** follow a typical gross anatomy course (back, upper limb, thorax, abdomen, pelvis, lower limb, head & neck, then neuroanatomy). Organ, vessel and brain lessons show the skeleton see-through for context:
   - **Build-up:** the region is assembled on the skeleton one structure at a time, deepest muscle first (depth is measured from the 3D model). As each muscle fades in, its origin bones glow green and its insertion bones purple. Bones are described relative to their neighbours ("the scaphoid lies lateral to the lunate"), computed from the model in anatomical position.
   - **Quick checks** every couple of structures (find it, name it, which nerve, origin, insertion), sometimes reaching back to earlier structures for spaced retrieval.
   - **Look-alike contrasts** (teres major/minor, ECRL/ECRB, scaphoid/lunate…) side by side, then a discrimination check.
   - **Dissection finale:** name the outermost structure to peel it away, layer by layer. Also available on its own as **Dissect**.
   - Optional pin-labeling round; **Practice only** gives a fast mixed drill.
-- **Key facts** for every taught muscle: origin, insertion, action and innervation. Each innervation and attachment is cross-checked against an independent source; every disagreement is reviewed by hand and logged in `src/shared/factReview.ts`, and tests block any unreviewed fact. Drills include "which nerve supplies the highlighted muscle?" questions.
+- **Key facts** for every taught muscle (origin, insertion, action, innervation) and every taught organ, vessel, nerve and brain structure (location, key relations, origin or drainage, blood supply, function). Facts are cross-checked against an independent source; every disagreement or gap is reviewed by hand and logged in `src/shared/factReview.ts`, and tests block any unreviewed fact. Drills include "which nerve supplies the highlighted muscle?" and "what does this vessel arise from / drain into?" questions.
 - **Practice:** daily review uses spaced repetition (FSRS), graded automatically from whether you were right and how fast you answered. You can also drill any lesson or region.
 - **Home:** countdown to your med-school start date, items due, mastery by region.
 
-Skin and genital or sexual organs are intentionally not included.
+Skin, hair and genital or sexual organs are intentionally not included. The bladder, rectum and ureters are included.
+
+## Known gaps
+
+These are not in either BodyParts3D release, so they are not modelled (nothing is hand-drawn). The app says so where relevant:
+
+- Spinal cord, brachial plexus and the peripheral nerves of the limbs and trunk (median, ulnar, radial, sciatic, femoral…), and the vagus. Only the optic nerve and the nerves of the orbit are modelled. Their names still appear in muscle innervation facts.
+- Pleura, pericardium, peritoneum (other than the mesenteries), thyroid gland, lymph nodes and lymphatics.
+- Some vessels and bowel segments that BodyParts3D does not separate (for example the external carotid artery, deep femoral artery, cecum and sigmoid colon).
 
 ## Updates
 
@@ -33,10 +43,13 @@ The installer is unsigned, so Windows SmartScreen may warn on first run. Click *
 - **Orientation and sides are checked.** The build fails unless:
   - Every paired structure has patient-left on +X.
   - The heart and kidney landmarks confirm the global left/right convention.
+  - Organs and vessels are where they belong: liver right, spleen and stomach left, heart ventricles left of the midline, right atrium to the right of and in front of the left atrium, inferior vena cava right of the aorta, trachea in front of the esophagus, middle lobe in the right lung, bladder below the kidneys, cerebellum posterior to the frontal lobe and inferior to the corpus callosum.
   - Skull, sternum, patella and heel are in their expected positions.
 - **Source errors are fixed and logged.** Four left/right labels in the source data were corrected from geometry. Each is listed in `pipeline/out/report.txt`.
-- **Gap-fill structures are measured.** Muscles missing from BodyParts3D 4.0 are imported from 3.0 and warped into the 4.0 body. The warp's error is measured with leave-one-out validation, and any structure above 12 mm local error is refused. In the app, these structures are labelled with their source.
+- **Asymmetric structures keep their side.** Unpaired organs and vessels whose left and right versions are not mirror images (for example the lung lobes, renal veins and brachiocephalic veins) are taught as separately named structures, and typed answers must give the right side.
+- **Gap-fill structures are measured.** Muscles and the lung lobes missing from BodyParts3D 4.0 are imported from 3.0 and warped into the 4.0 body. The warp's error is measured with leave-one-out validation, and any structure above 12 mm local error is refused. In the app, these structures are labelled with their source.
 - **Exclusions are tested.** Tests confirm that nothing excluded ships and that every lesson structure exists.
+- **Progress is safe across updates.** Structure and lesson IDs never change; a test checks that every ID shipped in earlier versions still exists.
 
 ## Development
 

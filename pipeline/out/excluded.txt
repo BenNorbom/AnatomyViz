@@ -1,3 +1,32 @@
 FJ1450M	FMA21930	External anal sphincter	FMA-subtree
+FJ2056	FMA21354	Deep dorsal vein of penis	keyword
+FJ2208	FMA21384	Superficial dorsal vein of penis	keyword
 FJ2543	FMA21930	External anal sphincter	FMA-subtree
 FJ2548	FMA21930	External anal sphincter	FMA-subtree
+FJ2810	FMA7163	Skin	FMA-subtree
+FJ2812	FMA54237	Eyebrow	FMA-subtree
+FJ2813	FMA54241	Hair of head	FMA-subtree
+FJ2815	FMA54319	Pubic hair	FMA-subtree
+FJ3132	FMA19618	Corpus cavernosum of penis	keyword
+FJ3133	FMA19617	Corpus spongiosum of penis	keyword
+FJ3134	FMA18247	Glans penis	keyword
+FJ3135	FMA19236	Left deferent duct	FMA-subtree
+FJ3136	FMA18257	Left epididymis	FMA-subtree
+FJ3137	FMA19388	Left seminal vesicle	FMA-subtree
+FJ3138	FMA7212	Left testis	FMA-subtree
+FJ3139	FMA9600	Prostate	FMA-subtree
+FJ3140	FMA19235	Right deferent duct	FMA-subtree
+FJ3141	FMA18256	Right epididymis	FMA-subtree
+FJ3142	FMA7211	Right testis	FMA-subtree
+FJ3143	FMA19387	Right seminal vesicle	FMA-subtree
+FJ3148	FMA19667	Urethra	FMA-subtree
+FJ3426	FMA21386	Left superficial dorsal vein of penis	keyword
+FJ3496	FMA20819	Left dorsal artery of penis	keyword
+FJ3497	FMA20819	Left dorsal artery of penis	keyword
+FJ3532	FMA14760	Left testicular artery	keyword
+FJ3533	FMA14345	Left testicular vein	keyword
+FJ3592	FMA20818	Right dorsal artery of penis	keyword
+FJ3593	FMA20818	Right dorsal artery of penis	keyword
+FJ3617	FMA14759	Right testicular artery	keyword
+FJ3618	FMA14341	Right testicular vein	keyword
+FJ3637	FMA21385	Right superficial dorsal vein of penis	keyword

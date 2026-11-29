@@ -4,7 +4,8 @@
 //   finish with a dissection (peel outermost → deepest, naming each) and a summary.
 import { tokens } from './answerMatch'
 
-export type CheckType = 'find' | 'name' | 'nerve' | 'origin' | 'insertion'
+/** 'from': artery arises from / vein drains into / nerve arises from (non-muscle structures) */
+export type CheckType = 'find' | 'name' | 'nerve' | 'origin' | 'insertion' | 'from'
 export type Step =
   | { kind: 'overview' }
   | { kind: 'introduce'; id: string; n: number }
@@ -43,6 +44,8 @@ export function confusable(a: string, b: string): boolean {
 export interface PlanOptions {
   nameOf(id: string): string
   hasFacts(id: string): boolean
+  /** structure has a short 'from' fact (vessels, nerves) */
+  hasFrom?(id: string): boolean
   random?: () => number
   maxContrasts?: number
 }
@@ -58,7 +61,11 @@ export function planLesson(order: string[], o: PlanOptions): Step[] {
 
   const pickType = (id: string): CheckType => {
     const facts = o.hasFacts(id)
-    const cycle: CheckType[] = facts ? ['find', 'nerve', 'name', 'insertion', 'find', 'origin'] : ['find', 'name']
+    const cycle: CheckType[] = facts
+      ? ['find', 'nerve', 'name', 'insertion', 'find', 'origin']
+      : o.hasFrom?.(id)
+        ? ['find', 'from', 'name', 'find']
+        : ['find', 'name']
     for (let k = 0; k < cycle.length; k++) {
       const t = cycle[(typeCursor + k) % cycle.length]
       if (t !== lastType.get(id)) {

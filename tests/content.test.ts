@@ -4,6 +4,7 @@ import path from 'node:path'
 import { CURRICULUM, ALL_LESSONS } from '../src/shared/curriculum'
 import { AnswerMatcher } from '../src/shared/answerMatch'
 import { EXCLUDED_KEYWORDS } from '../pipeline/catalog'
+import { SYSTEMS, SYSTEM_IDS } from '../src/shared/systems'
 
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/renderer/src/data/manifest.json'), 'utf8'))
 
@@ -21,7 +22,7 @@ describe('curriculum ↔ manifest', () => {
   })
 
   it('has units in course order', () => {
-    expect(CURRICULUM.map((u) => u.id)).toEqual(['back', 'upper_limb', 'thorax', 'abdomen', 'pelvis', 'lower_limb', 'head_neck'])
+    expect(CURRICULUM.map((u) => u.id)).toEqual(['back', 'upper_limb', 'thorax', 'abdomen', 'pelvis', 'lower_limb', 'head_neck', 'neuro'])
   })
 })
 
@@ -34,7 +35,7 @@ describe('exclusions (no genital/sexual organs, no skin)', () => {
   })
 
   it('GLB node names are all manifest meshes (nothing extra shipped)', () => {
-    for (const bundle of ['bones', 'muscles']) {
+    for (const bundle of SYSTEMS.map((x) => x.bundle)) {
       const buf = fs.readFileSync(path.join(__dirname, `../src/renderer/public/models/${bundle}.glb`))
       const jsonLen = buf.readUInt32LE(12)
       const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'))
@@ -42,9 +43,30 @@ describe('exclusions (no genital/sexual organs, no skin)', () => {
     }
   })
 
-  it('only bones and muscles are shipped', () => {
+  it('ships exactly the registered body systems, each in its own bundle', () => {
     const systems = new Set(Object.values<any>(manifest.structures).map((s) => s.system))
-    expect([...systems].sort()).toEqual(['bone', 'muscle'])
+    expect([...systems].sort()).toEqual([...SYSTEM_IDS].sort())
+    for (const m of Object.values<any>(manifest.meshes)) expect(m.bundle, m.file).toBe(SYSTEMS.find((x) => x.id === m.system)!.bundle)
+  })
+
+  it('no genital organ, urethra, skin or hair mesh ships (organ import regression guard)', () => {
+    const re = /\btestis|testicul|epididym|deferent|seminal|prostat|urethr|penis|penile|glans|cavernos|spongios|\buter(us|ine)\b|ovar|vagin|clitor|scrot|\bskin\b|\bhairs?\b|eyebrow|eyelash|breast|mammary/i
+    const bad = Object.values<any>(manifest.meshes).filter((m) => re.test(m.fmaName)).map((m) => m.fmaName)
+    expect(bad).toEqual([])
+  })
+})
+
+describe('progress survives updates (ids are forever)', () => {
+  const v040 = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/v0.4.0-ids.json'), 'utf8'))
+  it('every structure id shipped in v0.4.0 still exists', () => {
+    expect(v040.structures.filter((id: string) => !manifest.structures[id])).toEqual([])
+  })
+  it('every v0.4.0 lesson still exists, in the same order', () => {
+    const now = ALL_LESSONS.map((l) => l.id)
+    expect(now.filter((id) => v040.lessons.includes(id))).toEqual(v040.lessons)
+  })
+  it('structure ids are prefixed by their system', () => {
+    for (const s of Object.values<any>(manifest.structures)) expect(s.id.startsWith(s.system + '.'), s.id).toBe(true)
   })
 })
 
@@ -70,7 +92,13 @@ describe('answer matching over the real catalog', () => {
       ['fibularis brevis', 'muscle.fibularis_longus'],
       ['fifth thoracic vertebra', 'bone.sixth_thoracic_vertebra'],
       ['axis', 'bone.atlas'],
-      ['trapezoid', 'bone.trapezium']
+      ['trapezoid', 'bone.trapezium'],
+      ['inferior mesenteric artery', 'artery.superior_mesenteric_artery'],
+      ['basilic vein', 'vein.cephalic_vein'],
+      ['mitral valve', 'organ.tricuspid_valve'],
+      ['upper lobe of left lung', 'organ.upper_lobe_of_right_lung'],
+      ['posterior cerebral artery', 'artery.anterior_cerebral_artery'],
+      ['small saphenous vein', 'vein.great_saphenous_vein']
     ]
     for (const [ans, target] of pairs) expect(m.check(ans, target).correct, `${ans} vs ${target}`).toBe(false)
   })
@@ -81,5 +109,10 @@ describe('answer matching over the real catalog', () => {
     expect(m.check('T6', 'bone.sixth_thoracic_vertebra').correct).toBe(true)
     expect(m.check('os coxae', 'bone.hip_bone').correct).toBe(true)
     expect(m.check('triquetrum', 'bone.triquetral').correct).toBe(true)
+    expect(m.check('portal vein', 'vein.hepatic_portal_vein').correct).toBe(true)
+    expect(m.check('Achilles tendon', 'connective.calcaneal_tendon').correct).toBe(true)
+    expect(m.check('aortic arch', 'artery.arch_of_aorta').correct).toBe(true)
+    expect(m.check('right middle lobe', 'organ.middle_lobe_of_lung').correct).toBe(true)
+    expect(m.check('coeliac trunk', 'artery.celiac_trunk').correct).toBe(true)
   })
 })

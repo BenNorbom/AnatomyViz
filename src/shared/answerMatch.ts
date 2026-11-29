@@ -7,10 +7,20 @@
 //     So "teres minor" can never be accepted for "teres major": "minor" is itself a valid
 //     vocabulary word, so it is not "corrected", and the word sets differ.
 //  3. Word order is ignored ("superior gemellus" == "gemellus superior").
+//  4. "right"/"left" are ignored for paired structures ("left biceps" is fine for biceps), but are
+//     part of the identity when the target's own name carries a side (upper lobe of right lung,
+//     left renal vein): then the typed side must match.
 
-const STOP = new Set(['muscle', 'muscles', 'm', 'mm', 'musculus', 'the', 'right', 'left', 'bone', 'os'])
+const SIDES = new Set(['right', 'left'])
+const STOP = new Set(['muscle', 'muscles', 'm', 'mm', 'musculus', 'the', 'bone', 'os'])
 
+/** Content words, side words removed (used for confusability). */
 export function tokens(s: string): string[] {
+  return sidedTokens(s).filter((t) => !SIDES.has(t))
+}
+
+/** Content words, side words kept. */
+export function sidedTokens(s: string): string[] {
   return s
     .toLowerCase()
     .normalize('NFD')
@@ -65,8 +75,9 @@ export class AnswerMatcher {
   constructor(private catalog: MatchTarget[]) {
     for (const t of catalog) {
       for (const n of [t.name, ...(t.synonyms ?? [])]) {
-        const tk = tokens(n)
+        const tk = sidedTokens(n)
         tk.forEach((w) => this.vocab.add(w))
+        // a side word is identity only when the name itself carries one
         const key = tk.slice().sort().join(' ')
         if (!this.keyToIds.has(key)) this.keyToIds.set(key, new Set())
         this.keyToIds.get(key)!.add(t.id)
@@ -95,8 +106,8 @@ export class AnswerMatcher {
   }
 
   check(answer: string, targetId: string): MatchResult {
-    const raw = tokens(answer)
-    if (raw.length === 0) return { correct: false, spellingCorrected: false }
+    const raw = sidedTokens(answer)
+    if (raw.every((w) => SIDES.has(w))) return { correct: false, spellingCorrected: false }
     let corrected = false
     const snapped = raw.map((w) => {
       const s = this.snap(w)
@@ -104,7 +115,9 @@ export class AnswerMatcher {
       return s.word
     })
     const key = snapped.slice().sort().join(' ')
-    const ids = this.keyToIds.get(key)
+    let ids = this.keyToIds.get(key)
+    // a side word the catalog doesn't need for this name (paired structure): ignore it
+    if (!ids && snapped.some((w) => SIDES.has(w))) ids = this.keyToIds.get(snapped.filter((w) => !SIDES.has(w)).sort().join(' '))
     if (ids?.has(targetId)) return { correct: true, spellingCorrected: corrected }
     const other = ids ? [...ids][0] : undefined
     return { correct: false, spellingCorrected: false, matchedOtherId: other }

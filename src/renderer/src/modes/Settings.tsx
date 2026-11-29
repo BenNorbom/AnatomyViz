@@ -81,13 +81,13 @@ export function Settings() {
 
       <div className="card col" style={{ marginTop: 14 }}>
         <h3>About</h3>
-        <div className="small">AnatomyViz {info?.version ?? ''} · {STRUCTURE_LIST.length} structures (bones & muscles)</div>
+        <div className="small">AnatomyViz {info?.version ?? ''} · {STRUCTURE_LIST.length} structures</div>
         <div className="small muted">
           3D models: {ATTRIBUTION}. Some muscles absent from BodyParts3D 4.0 (e.g. latissimus dorsi, rectus abdominis, muscles of mastication and
-          facial expression) come from BodyParts3D 3.0 (© DBCLS, CC BY-SA 2.1 Japan) and were aligned to the 4.0 body with a measured warp.
+          facial expression) and the lung lobes come from BodyParts3D 3.0 (© DBCLS, CC BY-SA 2.1 Japan) and were aligned to the 4.0 body with a measured warp.
         </div>
         <div className="small muted">
-          Structure names follow the Foundational Model of Anatomy (FMA). Pelvic and perineal genital structures and skin are intentionally not
+          Structure names follow the Foundational Model of Anatomy (FMA). Genital and sexual organs, skin and hair are intentionally not
           included.
         </div>
       </div>

@@ -101,3 +101,23 @@ describe('answerMatch', () => {
     expect(editDistance('major', 'minor')).toBe(2)
   })
 })
+
+describe('side words', () => {
+  const sm = new AnswerMatcher([
+    { id: 'biceps', name: 'Biceps brachii' },
+    { id: 'rul', name: 'Upper lobe of right lung' },
+    { id: 'lul', name: 'Upper lobe of left lung' },
+    { id: 'rml', name: 'Middle lobe of lung', synonyms: ['right middle lobe'] }
+  ])
+  it('are ignored for paired structures', () => {
+    expect(sm.check('left biceps brachii', 'biceps').correct).toBe(true)
+    expect(sm.check('biceps brachii', 'biceps').correct).toBe(true)
+  })
+  it('must match when the name itself carries a side', () => {
+    expect(sm.check('upper lobe of right lung', 'rul').correct).toBe(true)
+    expect(sm.check('upper lobe of left lung', 'rul').correct).toBe(false)
+    expect(sm.check('upper lobe of lung', 'rul').correct).toBe(false)
+    expect(sm.check('right middle lobe', 'rml').correct).toBe(true)
+    expect(sm.check('left', 'rul').correct).toBe(false)
+  })
+})

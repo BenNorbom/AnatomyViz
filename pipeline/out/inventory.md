@@ -1,0 +1,2055 @@
+# BodyParts3D 4.0 inventory
+
+Generated 2026-11-28T18:51:27.657Z
+
+| group | meshes | keyword-excluded |
+|---|---|---|
+| organ | 485 | 10 |
+| tooth | 28 | 0 |
+| nerve | 28 | 0 |
+| unmatched | 125 | 0 |
+| muscle | 392 | 0 |
+| connective | 50 | 0 |
+| excluded | 4 | 1 |
+| artery | 559 | 6 |
+| vein | 342 | 6 |
+| bone | 204 | 0 |
+
+## organ (485)
+
+- Abdominal aorta  ←  segment of aorta
+- Anterior chamber of left eyeball  ←  anterior chamber of eyeball
+- Anterior chamber of right eyeball  ←  anterior chamber of eyeball
+- Anterior cusp of aortic valve  ←  cusp of aortic valve
+- Anterior inferior tributary of right hepatic biliary tree  ←  segmental tributary of right hepatic biliary tree
+- Anterior leaflet of mitral valve  ←  leaflet of mitral valve
+- Anterior leaflet of tricuspid valve  ←  leaflet of tricuspid valve
+- Anterior papillary muscle of right ventricle  ←  region of papillary muscle
+- Anterior part of left superior temporal gyrus  ←  anterior part of superior temporal gyrus
+- Anterior part of right superior temporal gyrus  ←  anterior part of superior temporal gyrus
+- Anterior superior tributary of right hepatic biliary tree  ←  segmental tributary of right hepatic biliary tree
+- Anterolateral head of lateral papillary muscle of left ventricle  ←  region of lateral papillary muscle of left ventricle
+- Appendix  ←  organ with organ cavity
+- Arch of aorta  ←  segment of thoracic aorta
+- Ascending aorta  ←  segment of thoracic aorta
+- Ascending branch of left colic artery  ←  trunk of branch of left colic artery
+- Ascending colon  ←  segment of colon
+- Ascending part of left trapezius  ←  ascending part of trapezius
+- Ascending part of right trapezius  ←  ascending part of trapezius
+- Body of sternum  ←  body of organ
+- Bronchial branch of arch of aorta  ←  variant bronchial artery
+- Caudate lobe of liver  ←  segment of liver
+- Caudate lobe tributary of left hepatic biliary tree  ←  segmental tributary of left hepatic biliary tree
+- Celiac trunk  ←  systemic arterial trunk
+- Central canal of spinal cord  ←  region of ventricular system of neuraxis
+- Cerebellum  ←  segment of neuraxis ×2
+- Cerebral aqueduct  ←  region of ventricular system of brain
+- Check ligament of left lateral rectus  ←  check ligament of lateral rectus
+- Check ligament of left medial rectus  ←  check ligament of medial rectus
+- Check ligament of right lateral rectus  ←  check ligament of lateral rectus
+- Check ligament of right medial rectus  ←  check ligament of medial rectus
+- Choroid plexus of cerebral hemisphere  ←  region of wall of ventricular system of neuraxis ×2
+- Common hepatic duct  ←  extrahepatic bile duct
+- Common palmar digital vein  ←  tributary of superficial palmar venous arch ×2
+- Coronary sinus  ←  trunk of systemic vein
+- Corpus cavernosum of penis  ←  zone of cavernous organ  [KEYWORD-EXCLUDED]
+- Corpus spongiosum of penis  ←  cavernous organ  [KEYWORD-EXCLUDED]
+- Cystic duct  ←  extrahepatic bile duct
+- Descending aorta  ←  segment of aorta
+- Descending branch of left colic artery  ←  trunk of branch of left colic artery
+- Descending colon  ←  segment of colon
+- Descending part of left trapezius  ←  descending part of trapezius
+- Descending part of right trapezius  ←  descending part of trapezius
+- Descending thoracic aorta  ←  segment of thoracic aorta
+- Distal part of ileum  ←  zone of ileum ×11
+- Distal part of jejunum  ←  zone of jejunum ×10
+- Distal perforating artery  ←  branch of lateral plantar artery ×2
+- Dorsal metacarpal vein  ←  tributary of deep palmar venous arch ×2
+- Duodenum  ←  organ segment
+- Esophagus  ←  organ with organ cavity
+- Flexor retinaculum of left wrist  ←  flexor retinaculum of wrist
+- Flexor retinaculum of right wrist  ←  flexor retinaculum of wrist
+- Fourth ventricle  ←  region of ventricular system of brain
+- Gallbladder  ←  organ with organ cavity
+- Gingiva of lower jaw  ←  gingiva
+- Gingiva of upper jaw  ←  gingiva
+- Glans penis  ←  zone of corpus spongiosum of penis  [KEYWORD-EXCLUDED]
+- Hepatovenous segment II  ←  hepatovenous subsector
+- Hepatovenous segment III  ←  region of anterior sector of left liver (in-vivo)
+- Hepatovenous segment IV  ←  region of anterior sector of left liver (in-vivo)
+- Hepatovenous segment IX  ←  hepatovenous subsector
+- Hepatovenous segment V  ←  region of anterior sector of right liver (in-vivo)
+- Hepatovenous segment VI  ←  region of posterior sector of right liver (in-vivo)
+- Hepatovenous segment VII  ←  region of posterior sector of right liver (in-vivo)
+- Hepatovenous segment VIII  ←  region of anterior sector of right liver (in-vivo) ×2
+- Hypothalamus  ←  organ component of neuraxis ×2
+- Inferior lingular bronchial tree  ←  pulmonary segment of bronchial tree ×2
+- Inferior vena cava  ←  trunk of systemic vein ×2
+- Insular part of left middle cerebral artery  ←  insular part of middle cerebral artery ×2
+- Insular part of right middle cerebral artery  ←  insular part of middle cerebral artery ×2
+- Interosseous membrane of left forearm  ←  interosseous membrane of forearm
+- Interosseous membrane of left leg  ←  interosseous membrane of leg
+- Interosseous membrane of right forearm  ←  interosseous membrane of forearm
+- Interosseous membrane of right leg  ←  interosseous membrane of leg
+- Lateral inferior tributary of left hepatic biliary tree  ←  segmental tributary of left hepatic biliary tree
+- Lateral papillary muscle of left ventricle  ←  region of papillary muscle
+- Lateral segmental bronchial tree  ←  pulmonary segment of bronchial tree ×4
+- Lateral superior tributary of left hepatic biliary tree  ←  segmental tributary of left hepatic biliary tree ×2
+- Left adrenal gland  ←  adrenal gland
+- Left angular gyrus  ←  angular gyrus
+- Left anterior basal segmental bronchial tree  ←  anterior basal segmental bronchial tree ×3
+- Left anterior cusp of pulmonary valve  ←  cusp of pulmonary valve
+- Left anterior segmental bronchial tree  ←  anterior segmental bronchial tree ×8
+- Left apical segmental bronchial tree  ←  apical segmental bronchial tree ×6
+- Left axillary artery  ←  axillary artery
+- Left brachial artery  ←  brachial artery
+- Left choroid  ←  choroid ×2
+- Left ciliary ganglion  ←  ciliary ganglion
+- Left cingulate gyrus  ←  cingulate gyrus
+- Left conus elasticus  ←  conus elasticus
+- Left cornea  ←  cornea
+- Left corona ciliaris  ←  corona ciliaris
+- Left costocervical trunk  ←  costocervical trunk
+- Left deep plantar artery  ←  deep plantar artery
+- Left deferent duct  ←  deferent duct
+- Left dorsalis pedis artery  ←  dorsalis pedis artery
+- Left duct of caudate lobe of liver  ←  segment of biliary tree
+- Left epididymis  ←  epididymis  [KEYWORD-EXCLUDED]
+- Left fifth costal cartilage  ←  fifth costal cartilage
+- Left first costal cartilage  ←  first costal cartilage
+- Left fourth costal cartilage  ←  fourth costal cartilage
+- Left fusiform gyrus  ←  fusiform gyrus
+- Left hepatic duct  ←  extrahepatic bile duct
+- Left hippocampus  ←  hippocampus
+- Left iliotibial tract  ←  iliotibial tract
+- Left inferior colliculus  ←  inferior colliculus
+- Left inferior frontal gyrus  ←  inferior frontal gyrus
+- Left inferior pulmonary vein  ←  inferior pulmonary vein ×3
+- Left inferior temporal gyrus  ←  inferior temporal gyrus
+- Left insula  ←  insula
+- Left iris  ←  iris
+- Left kidney  ←  kidney
+- Left lacrimal canaliculus  ←  lacrimal canaliculus
+- Left lacrimal gland  ←  lacrimal gland
+- Left lacrimal sac  ←  lacrimal sac
+- Left lateral basal segmental bronchial tree  ←  lateral basal segmental bronchial tree ×4
+- Left lateral ventricle  ←  lateral ventricle
+- Left lens  ←  lens
+- Left lobe of thymus  ←  lobe of thymus
+- Left main bronchus  ←  main bronchus
+- Left medial basal segmental bronchial tree  ←  medial basal segmental bronchial tree ×2
+- Left middle frontal gyrus  ←  middle frontal gyrus
+- Left middle temporal gyrus  ←  middle temporal gyrus
+- Left nasolacrimal duct  ←  nasolacrimal duct
+- Left occipital lobe  ←  occipital lobe
+- Left optic nerve  ←  optic nerve ×2
+- Left optic tract  ←  optic tract
+- Left parahippocampal gyrus  ←  parahippocampal gyrus
+- Left plantar arch  ←  plantar arch
+- Left postcentral gyrus  ←  postcentral gyrus
+- Left posterior basal segmental bronchial tree  ←  posterior basal segmental bronchial tree ×6
+- Left posterior cusp of aortic valve  ←  cusp of aortic valve
+- Left posterior segmental bronchial tree  ←  posterior segmental bronchial tree ×3
+- Left precentral gyrus  ←  precentral gyrus
+- Left sclera  ←  sclera
+- Left second costal cartilage  ←  second costal cartilage
+- Left seminal vesicle  ←  seminal vesicle  [KEYWORD-EXCLUDED]
+- Left seventh costal cartilage  ←  seventh costal cartilage
+- Left sixth costal cartilage  ←  sixth costal cartilage
+- Left sublingual gland  ←  sublingual gland
+- Left submandibular gland  ←  submandibular gland
+- Left superficial medial plantar artery  ←  superficial medial plantar artery
+- Left superior colliculus  ←  superior colliculus
+- Left superior frontal gyrus  ←  superior frontal gyrus
+- Left superior parietal lobule  ←  superior parietal lobule
+- Left superior pulmonary vein  ←  superior pulmonary vein ×2
+- Left superior segmental bronchial tree  ←  superior segmental bronchial tree ×7
+- Left supramarginal gyrus  ←  supramarginal gyrus
+- Left testis  ←  testis  [KEYWORD-EXCLUDED]
+- Left thalamus  ←  thalamus
+- Left third costal cartilage  ←  third costal cartilage
+- Left thyrocervical trunk  ←  thyrocervical trunk
+- Left thyrohyoid membrane  ←  thyrohyoid membrane
+- Left ureter  ←  ureter
+- Left vocal ligament  ←  vocal ligament
+- Medial inferior tributary of left hepatic biliary tree  ←  segmental tributary of left hepatic biliary tree
+- Medial segmental bronchial tree  ←  pulmonary segment of bronchial tree ×4
+- Medial superior tributary of left hepatic biliary tree  ←  segmental tributary of left hepatic biliary tree ×2
+- Median cricothyroid ligament  ←  cricothyroid ligament
+- Medulla oblongata  ←  segment of hindbrain ×2
+- Mesentery of small intestine  ←  peritoneal mesentery
+- Mesoappendix  ←  mesentery of large intestine
+- Midbrain  ←  cardinal segment of brain ×2
+- Middle part of ileum  ←  zone of ileum ×10
+- Middle part of jejunum  ←  zone of jejunum ×5
+- Optic chiasm  ←  nerve trunk ×2
+- Optic part of left retina  ←  optic part of retina
+- Optic part of right retina  ←  optic part of retina
+- Orbital gyrus  ←  gyrus of neuraxis ×2
+- Pancreas  ←  lobular organ
+- Pancreatic duct  ←  duct
+- Pancreatic duct tree  ←  organ component
+- Parenchyma of pancreas  ←  parenchyma
+- Pineal body  ←  circumventricular organ of neuraxis
+- Pituitary gland  ←  lobular organ
+- Postcommunicating part of left posterior cerebral artery  ←  postcommunicating part of posterior cerebral artery
+- Postcommunicating part of right posterior cerebral artery  ←  postcommunicating part of posterior cerebral artery
+- Posterior cusp of pulmonary valve  ←  cusp of pulmonary valve
+- Posterior inferior tributary of right hepatic biliary tree  ←  segmental tributary of right hepatic biliary tree
+- Posterior leaflet of mitral valve  ←  leaflet of mitral valve
+- Posterior leaflet of tricuspid valve  ←  leaflet of tricuspid valve
+- Posterior papillary muscle of right ventricle  ←  region of papillary muscle
+- Posterior part of left superior temporal gyrus  ←  posterior part of superior temporal gyrus
+- Posterior part of right superior temporal gyrus  ←  posterior part of superior temporal gyrus
+- Posterior superior tributary of right hepatic biliary tree  ←  segmental tributary of right hepatic biliary tree ×2
+- Precommunicating part of left posterior cerebral artery  ←  precommunicating part of posterior cerebral artery
+- Precommunicating part of right posterior cerebral artery  ←  precommunicating part of posterior cerebral artery
+- Proper palmar digital vein of left index finger  ←  proper palmar digital vein of index finger ×2
+- Proper palmar digital vein of left little finger  ←  proper palmar digital vein of little finger ×3
+- Proper palmar digital vein of left middle finger  ←  proper palmar digital vein of middle finger ×2
+- Proper palmar digital vein of left ring finger  ←  proper palmar digital vein of ring finger ×2
+- Proper palmar digital vein of right index finger  ←  proper palmar digital vein of index finger ×2
+- Proper palmar digital vein of right little finger  ←  proper palmar digital vein of little finger ×3
+- Proper palmar digital vein of right middle finger  ←  proper palmar digital vein of middle finger ×2
+- Proper palmar digital vein of right ring finger  ←  proper palmar digital vein of ring finger ×2
+- Prostate  ←  lobular organ  [KEYWORD-EXCLUDED]
+- Proximal part of ileum  ←  zone of ileum ×10
+- Proximal part of jejunum  ←  zone of jejunum ×8
+- Pulmonary trunk  ←  pulmonary arterial trunk
+- Rectum  ←  segment of large intestine
+- Right adrenal gland  ←  adrenal gland
+- Right angular gyrus  ←  angular gyrus
+- Right anterior basal segmental bronchial tree  ←  anterior basal segmental bronchial tree ×3
+- Right anterior cusp of pulmonary valve  ←  cusp of pulmonary valve
+- Right anterior segmental bronchial tree  ←  anterior segmental bronchial tree ×7
+- Right apical segmental bronchial tree  ←  apical segmental bronchial tree ×8
+- Right axillary artery  ←  axillary artery
+- Right brachial artery  ←  brachial artery
+- Right choroid  ←  choroid ×2
+- Right ciliary ganglion  ←  ciliary ganglion
+- Right cingulate gyrus  ←  cingulate gyrus
+- Right conus elasticus  ←  conus elasticus
+- Right cornea  ←  cornea
+- Right corona ciliaris  ←  corona ciliaris
+- Right costocervical trunk  ←  costocervical trunk
+- Right deep plantar artery  ←  deep plantar artery
+- Right deferent duct  ←  deferent duct
+- Right dorsalis pedis artery  ←  dorsalis pedis artery
+- Right epididymis  ←  epididymis  [KEYWORD-EXCLUDED]
+- Right fifth costal cartilage  ←  fifth costal cartilage
+- Right first costal cartilage  ←  first costal cartilage
+- Right fourth costal cartilage  ←  fourth costal cartilage
+- Right fusiform gyrus  ←  fusiform gyrus
+- Right hepatic duct  ←  extrahepatic bile duct
+- Right hippocampus  ←  hippocampus
+- Right iliotibial tract  ←  iliotibial tract
+- Right inferior colliculus  ←  inferior colliculus
+- Right inferior frontal gyrus  ←  inferior frontal gyrus
+- Right inferior pulmonary vein  ←  inferior pulmonary vein
+- Right inferior temporal gyrus  ←  inferior temporal gyrus
+- Right insula  ←  insula
+- Right intermediate tendon  ←  intermediate tendon
+- Right iris  ←  iris
+- Right kidney  ←  kidney
+- Right lacrimal canaliculus  ←  lacrimal canaliculus
+- Right lacrimal gland  ←  lacrimal gland
+- Right lacrimal sac  ←  lacrimal sac
+- Right lateral basal segmental bronchial tree  ←  lateral basal segmental bronchial tree ×4
+- Right lateral ventricle  ←  lateral ventricle
+- Right lens  ←  lens
+- Right lobe of thymus  ←  lobe of thymus
+- Right main bronchus proper  ←  bronchus
+- Right medial basal segmental bronchial tree  ←  medial basal segmental bronchial tree ×2
+- Right middle frontal gyrus  ←  middle frontal gyrus
+- Right middle temporal gyrus  ←  middle temporal gyrus
+- Right nasolacrimal duct  ←  nasolacrimal duct
+- Right occipital lobe  ←  occipital lobe
+- Right optic nerve  ←  optic nerve ×2
+- Right optic tract  ←  optic tract
+- Right parahippocampal gyrus  ←  parahippocampal gyrus
+- Right plantar arch  ←  plantar arch
+- Right postcentral gyrus  ←  postcentral gyrus
+- Right posterior basal segmental bronchial tree  ←  posterior basal segmental bronchial tree ×6
+- Right posterior cusp of aortic valve  ←  cusp of aortic valve
+- Right posterior segmental bronchial tree  ←  posterior segmental bronchial tree ×6
+- Right precentral gyrus  ←  precentral gyrus
+- Right sclera  ←  sclera
+- Right second costal cartilage  ←  second costal cartilage
+- Right seminal vesicle  ←  seminal vesicle  [KEYWORD-EXCLUDED]
+- Right seventh costal cartilage  ←  seventh costal cartilage
+- Right sixth costal cartilage  ←  sixth costal cartilage
+- Right sublingual gland  ←  sublingual gland
+- Right submandibular gland  ←  submandibular gland
+- Right superficial medial plantar artery  ←  superficial medial plantar artery
+- Right superior colliculus  ←  superior colliculus
+- Right superior frontal gyrus  ←  superior frontal gyrus
+- Right superior parietal lobule  ←  superior parietal lobule
+- Right superior pulmonary vein  ←  superior pulmonary vein
+- Right superior segmental bronchial tree  ←  superior segmental bronchial tree ×9
+- Right supramarginal gyrus  ←  supramarginal gyrus
+- Right testis  ←  testis  [KEYWORD-EXCLUDED]
+- Right thalamus  ←  thalamus
+- Right third costal cartilage  ←  third costal cartilage
+- Right thyrocervical trunk  ←  thyrocervical trunk
+- Right thyrohyoid membrane  ←  thyrohyoid membrane
+- Right ureter  ←  ureter
+- Right vocal ligament  ←  vocal ligament
+- Septal leaflet of tricuspid valve  ←  leaflet of tricuspid valve
+- Septal papillary muscle of right ventricle  ←  region of papillary muscle
+- Sphenoid part of left middle cerebral artery  ←  sphenoid part of middle cerebral artery
+- Sphenoid part of right middle cerebral artery  ←  sphenoid part of middle cerebral artery
+- Spleen  ←  corticomedullary organ
+- Stomach  ←  organ with organ cavity
+- Superior lingular bronchial tree  ←  pulmonary segment of bronchial tree ×4
+- Superior vena cava  ←  trunk of systemic vein
+- Suspensory ligament of left lens  ←  suspensory ligament of lens
+- Suspensory ligament of right lens  ←  suspensory ligament of lens
+- Taenia libera  ←  taenia coli
+- Taenia mesocolica  ←  taenia coli
+- Taenia omentalis  ←  taenia coli
+- Tarsal plate of left lower eyelid  ←  tarsal plate of lower eyelid
+- Tarsal plate of left upper eyelid  ←  tarsal plate of upper eyelid
+- Tarsal plate of right lower eyelid  ←  tarsal plate of lower eyelid
+- Tarsal plate of right upper eyelid  ←  tarsal plate of upper eyelid
+- Tendinous arch of levator ani  ←  tendon ×3
+- Tendon of right levator palpebrae superioris  ←  tendon of levator palpebrae superioris
+- Tentorium cerebelli  ←  subdivision of cranial dura mater
+- Third ventricle  ←  region of ventricular system of brain
+- Trachea  ←  segment of tracheobronchial tree
+- Transverse colon  ←  segment of colon
+- Transverse mesocolon  ←  mesentery of large intestine
+- Trunk of anterior interventricular branch of left coronary artery  ←  trunk of branch of coronary artery
+- Trunk of gastroduodenal artery  ←  trunk of branch of common hepatic artery
+- Trunk of inferior terminal branch of left middle cerebral artery  ←  trunk of inferior terminal branch of middle cerebral artery
+- Trunk of inferior terminal branch of right middle cerebral artery  ←  trunk of inferior terminal branch of middle cerebral artery
+- Trunk of left coronary artery  ←  trunk of coronary artery
+- Trunk of left hepatic artery  ←  trunk of hepatic artery
+- Trunk of left portal vein  ←  trunk of branch of hepatic portal vein
+- Trunk of left renal artery  ←  trunk of renal artery
+- Trunk of left thoraco-acromial artery  ←  trunk of thoraco-acromial artery
+- Trunk of right apical segmental vein  ←  trunk of apical segmental vein
+- Trunk of right coronary artery  ←  trunk of coronary artery
+- Trunk of right hepatic artery  ←  trunk of hepatic artery
+- Trunk of right portal vein  ←  trunk of branch of hepatic portal vein
+- Trunk of right renal artery  ←  trunk of renal artery
+- Trunk of right thoraco-acromial artery  ←  trunk of thoraco-acromial artery
+- Trunk of superior mesenteric artery  ←  systemic arterial trunk
+- Urethra  ←  organ with organ cavity
+- Urinary bladder  ←  organ with organ cavity
+- Wall of left atrium  ←  wall of atrium
+- Wall of right atrium  ←  wall of atrium
+- Wall of ventricle  ←  wall of cardiac chamber
+- Xiphoid process  ←  process of organ
+
+## tooth (28)
+
+- Left lower central secondary incisor tooth  ←  lower central secondary incisor tooth
+- Left lower first secondary molar tooth  ←  lower first secondary molar tooth
+- Left lower first secondary premolar tooth  ←  lower first secondary premolar tooth
+- Left lower lateral secondary incisor tooth  ←  lower lateral secondary incisor tooth
+- Left lower second secondary molar tooth  ←  lower second secondary molar tooth
+- Left lower second secondary premolar tooth  ←  lower second secondary premolar tooth
+- Left lower secondary canine tooth  ←  lower secondary canine tooth
+- Left upper central secondary incisor tooth  ←  upper central secondary incisor tooth
+- Left upper first secondary molar tooth  ←  upper first secondary molar tooth
+- Left upper first secondary premolar tooth  ←  upper first secondary premolar tooth
+- Left upper lateral secondary incisor tooth  ←  upper lateral secondary incisor tooth
+- Left upper second secondary molar tooth  ←  upper second secondary molar tooth
+- Left upper second secondary premolar tooth  ←  upper second secondary premolar tooth
+- Left upper secondary canine tooth  ←  upper secondary canine tooth
+- Right lower central secondary incisor tooth  ←  lower central secondary incisor tooth
+- Right lower first secondary molar tooth  ←  lower first secondary molar tooth
+- Right lower first secondary premolar tooth  ←  lower first secondary premolar tooth
+- Right lower lateral secondary incisor tooth  ←  lower lateral secondary incisor tooth
+- Right lower second secondary molar tooth  ←  lower second secondary molar tooth
+- Right lower second secondary premolar tooth  ←  lower second secondary premolar tooth
+- Right lower secondary canine tooth  ←  lower secondary canine tooth
+- Right upper central secondary incisor tooth  ←  upper central secondary incisor tooth
+- Right upper first secondary molar tooth  ←  upper first secondary molar tooth
+- Right upper first secondary premolar tooth  ←  upper first secondary premolar tooth
+- Right upper lateral secondary incisor tooth  ←  upper lateral secondary incisor tooth
+- Right upper second secondary molar tooth  ←  upper second secondary molar tooth
+- Right upper second secondary premolar tooth  ←  upper second secondary premolar tooth
+- Right upper secondary canine tooth  ←  upper secondary canine tooth
+
+## nerve (28)
+
+- Communicating branch of left nasociliary nerve with left ciliary ganglion  ←  communicating branch of nasociliary nerve with ciliary ganglion
+- Communicating branch of right nasociliary nerve with right ciliary ganglion  ←  communicating branch of nasociliary nerve with ciliary ganglion
+- Inferior branch of left oculomotor nerve  ←  inferior branch of oculomotor nerve
+- Inferior branch of right oculomotor nerve  ←  inferior branch of oculomotor nerve
+- Left anterior ethmoidal nerve  ←  anterior ethmoidal nerve
+- Left frontal nerve  ←  frontal nerve
+- Left infratrochlear nerve  ←  infratrochlear nerve
+- Left lacrimal nerve  ←  lacrimal nerve
+- Left long ciliary nerve  ←  long ciliary nerve
+- Left nasociliary nerve  ←  nasociliary nerve
+- Left ophthalmic nerve  ←  ophthalmic nerve
+- Left posterior ethmoidal nerve  ←  posterior ethmoidal nerve
+- Left supra-orbital nerve  ←  supra-orbital nerve
+- Left supratrochlear nerve  ←  supratrochlear nerve
+- Left trochlear nerve  ←  trochlear nerve
+- Right anterior ethmoidal nerve  ←  anterior ethmoidal nerve
+- Right frontal nerve  ←  frontal nerve
+- Right infratrochlear nerve  ←  infratrochlear nerve
+- Right lacrimal nerve  ←  lacrimal nerve
+- Right long ciliary nerve  ←  long ciliary nerve
+- Right nasociliary nerve  ←  nasociliary nerve
+- Right ophthalmic nerve  ←  ophthalmic nerve
+- Right posterior ethmoidal nerve  ←  posterior ethmoidal nerve
+- Right supra-orbital nerve  ←  supra-orbital nerve
+- Right supratrochlear nerve  ←  supratrochlear nerve
+- Right trochlear nerve  ←  trochlear nerve
+- Superior branch of left oculomotor nerve  ←  superior branch of oculomotor nerve
+- Superior branch of right oculomotor nerve  ←  superior branch of oculomotor nerve
+
+## unmatched (125)
+
+- Anterior commissure  ←  white matter of telencephalon
+- Brachium of left inferior colliculus  ←  brachium of inferior colliculus
+- Brachium of left superior colliculus  ←  brachium of superior colliculus
+- Brachium of right inferior colliculus  ←  brachium of inferior colliculus
+- Brachium of right superior colliculus  ←  brachium of superior colliculus
+- Cavity of left atrium  ←  cavity of atrium
+- Cavity of left ventricle  ←  cavity of ventricle
+- Cavity of right atrium  ←  cavity of atrium
+- Cavity of right ventricle  ←  cavity of ventricle
+- Commissure of fornix of forebrain  ←  commissure of neuraxis
+- Corpus callosum  ←  white matter of telencephalon
+- Dorsal venous network of left hand  ←  dorsal venous network of hand
+- Dorsal venous network of right hand  ←  dorsal venous network of hand
+- Epiglottis  ←  subdivision of laryngopharynx
+- External ear  ←  subdivision of auriculotemporal part of head
+- Eyebrow  ←  set of facial hairs
+- Habenula  ←  zone of diencephalon
+- Hair of head  ←  hair
+- Ileocecal junction  ←  zone of continuity
+- Interpeduncular fossa  ←  subarachnoid incisure ×2
+- Interventricular foramen  ←  anatomical conduit space
+- Lamina terminalis  ←  lamina of cerebral hemisphere ×2
+- Left amygdala  ←  amygdala
+- Left caudate nucleus  ←  caudate nucleus
+- Left common tendinous ring  ←  common tendinous ring
+- Left deep palmar arch  ←  deep palmar arterial arch
+- Left deep palmar venous arch  ←  deep palmar venous arch
+- Left fornix of forebrain  ←  fornix of forebrain
+- Left globus pallidus  ←  globus pallidus
+- Left internal capsule  ←  internal capsule
+- Left lacrimal lake  ←  lacrimal lake
+- Left lateral geniculate body  ←  lateral geniculate body
+- Left medial geniculate body  ←  medial geniculate body
+- Left pterygomandibular raphe  ←  pterygomandibular raphe
+- Left putamen  ←  putamen
+- Left stria medullaris of thalamus  ←  stria medullaris of thalamus
+- Left stria terminalis  ←  stria terminalis
+- Left superficial palmar arterial arch  ←  superficial palmar arterial arch
+- Left superficial palmar venous arch  ←  superficial palmar venous arch
+- Left vitreous body  ←  vitreous body
+- Linea alba  ←  decussation
+- Lip  ←  subdivision of mouth
+- Mammillary body  ←  gray matter of hypothalamus ×2
+- Peduncle of midbrain  ←  peduncle of neuraxis ×2
+- Pharyngeal raphe  ←  anatomical line
+- Pons  ←  segment of metencephalon ×2
+- Posterior commissure  ←  commissure of diencephalon
+- Posterior intercostal arteries  ←  set of arteries ×2
+- Pubic hair  ←  hair of trunk
+- Right amygdala  ←  amygdala
+- Right caudate nucleus  ←  caudate nucleus
+- Right common tendinous ring  ←  common tendinous ring
+- Right deep palmar arch  ←  deep palmar arterial arch
+- Right deep palmar venous arch  ←  deep palmar venous arch
+- Right fornix of forebrain  ←  fornix of forebrain
+- Right globus pallidus  ←  globus pallidus
+- Right internal capsule  ←  internal capsule
+- Right lacrimal lake  ←  lacrimal lake
+- Right lateral geniculate body  ←  lateral geniculate body
+- Right medial geniculate body  ←  medial geniculate body
+- Right pterygomandibular raphe  ←  pterygomandibular raphe
+- Right putamen  ←  putamen
+- Right stria medullaris of thalamus  ←  stria medullaris of thalamus
+- Right superficial palmar arterial arch  ←  superficial palmar arterial arch
+- Right superficial palmar venous arch  ←  superficial palmar venous arch
+- Right vitreous body  ←  vitreous body
+- Septum of telencephalon  ←  septum of neuraxis
+- Set of anterior cervical intertransversarii  ←  musculature
+- Set of anterior intercostal veins  ←  set of veins ×2
+- Set of calcaneal branches of posterior tibial artery  ←  set of arteries ×2
+- Set of common plantar digital arteries  ←  set of arteries ×2
+- Set of dorsal digital arteries  ←  set of arteries ×4
+- Set of dorsal digital veins  ←  set of veins ×2
+- Set of dorsal interossei of left hand  ←  set of dorsal interossei of hand
+- Set of dorsal interossei of right hand  ←  set of dorsal interossei of hand
+- Set of dorsal metacarpal arteries  ←  set of arteries ×2
+- Set of interspinales cervicis  ←  musculature of subdivision of trunk
+- Set of interspinales lumborum  ←  musculature of subdivision of trunk
+- Set of left levatores costarum breves  ←  set of levatores costarum breves
+- Set of left levatores costarum longi  ←  set of levatores costarum longi
+- Set of lumbricals of left hand  ←  set of lumbricals of hand
+- Set of lumbricals of right hand  ←  set of lumbricals of hand
+- Set of oesophageal branches of thoracic aorta  ←  set of arteries
+- Set of palmar interossei of left hand  ←  set of palmar interossei of hand
+- Set of palmar interossei of right hand  ←  set of palmar interossei of hand
+- Set of perforating arteries  ←  set of arteries ×4
+- Set of perforating veins  ←  set of veins ×5
+- Set of plantar digital arteries proper  ←  set of arteries ×3
+- Set of plantar digital veins  ←  set of veins ×2
+- Set of posterior cervical intertransversarii  ←  musculature
+- Set of posterior temporal branches of lateral occipital artery  ←  set of arteries
+- Set of right levatores costarum breves  ←  set of levatores costarum breves
+- Set of right levatores costarum longi  ←  set of levatores costarum longi
+- Short ciliary nerve  ←  branch of ciliary ganglion ×2
+- Stria terminalis  ←  stria of telencephalon
+- Tongue  ←  heterogeneous cluster
+- Tuber cinereum  ←  zone of diencephalon ×2
+- White matter of left cerebral hemisphere  ←  cerebral white matter
+- White matter of right cerebral hemisphere  ←  cerebral white matter
+
+## connective (50)
+
+- Cricoid cartilage  ←  laryngeal cartilage ×2
+- Hyo-epiglottic ligament  ←  extrinsic ligament of larynx
+- Intervertebral disk  ←  articular disk of symphysis
+- Intervertebral disk of axis  ←  intervertebral disk of cervical vertebra
+- Intervertebral disk of eighth thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of eleventh thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of fifth cervical vertebra  ←  intervertebral disk of cervical vertebra
+- Intervertebral disk of fifth lumbar vertebra  ←  intervertebral disk of lumbar vertebra
+- Intervertebral disk of fifth thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of first lumbar vertebra  ←  intervertebral disk of lumbar vertebra
+- Intervertebral disk of first thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of fourth cervical vertebra  ←  intervertebral disk of cervical vertebra
+- Intervertebral disk of fourth lumbar vertebra  ←  intervertebral disk of lumbar vertebra
+- Intervertebral disk of fourth thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of ninth thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of second lumbar vertebra  ←  intervertebral disk of lumbar vertebra
+- Intervertebral disk of second thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of seventh cervical vertebra  ←  intervertebral disk of cervical vertebra
+- Intervertebral disk of seventh thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of sixth cervical vertebra  ←  intervertebral disk of cervical vertebra
+- Intervertebral disk of sixth thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of tenth thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Intervertebral disk of third cervical vertebra  ←  intervertebral disk of cervical vertebra
+- Intervertebral disk of third lumbar vertebra  ←  intervertebral disk of lumbar vertebra
+- Intervertebral disk of third thoracic vertebra  ←  intervertebral disk of thoracic vertebra
+- Left arytenoid cartilage  ←  arytenoid cartilage
+- Left calcaneal tendon  ←  calcaneal tendon
+- Left corniculate cartilage  ←  corniculate cartilage
+- Left cuneiform cartilage  ←  cuneiform cartilage
+- Left lateral nasal cartilage  ←  lateral nasal cartilage
+- Left lateral thyrohyoid ligament  ←  lateral thyrohyoid ligament
+- Left long plantar ligament  ←  long plantar ligament
+- Left major alar cartilage  ←  major alar cartilage
+- Left stylohyoid ligament  ←  stylohyoid ligament
+- Median thyrohyoid ligament  ←  thyrohyoid ligament
+- Right arytenoid cartilage  ←  arytenoid cartilage
+- Right calcaneal tendon  ←  calcaneal tendon
+- Right corniculate cartilage  ←  corniculate cartilage
+- Right cuneiform cartilage  ←  cuneiform cartilage
+- Right lateral nasal cartilage  ←  lateral nasal cartilage
+- Right lateral thyrohyoid ligament  ←  lateral thyrohyoid ligament
+- Right long plantar ligament  ←  long plantar ligament
+- Right major alar cartilage  ←  major alar cartilage
+- Right stylohyoid ligament  ←  stylohyoid ligament
+- Septal nasal cartilage  ←  nasal cartilage
+- Thyro-epiglottic ligament  ←  intrinsic ligament of larynx
+- Thyroid cartilage  ←  laryngeal cartilage
+- Trochlea of left superior oblique  ←  trochlea of superior oblique
+- Trochlea of right superior oblique  ←  trochlea of superior oblique
+
+## excluded (4)
+
+- External anal sphincter  ←  superficial perineal muscle ×3
+- Skin  ←  nonparenchymatous organ  [KEYWORD-EXCLUDED]
+
+## artery (559)
+
+- Accessory subsuperior branch of right posterior basal segmental artery  ←  accessory subsuperior branch of posterior basal segmental artery ×2
+- Acromial branch of left thoraco-acromial artery  ←  acromial branch of thoraco-acromial artery
+- Acromial branch of right thoraco-acromial artery  ←  acromial branch of thoraco-acromial artery
+- Anterior branch of lateral segmental artery  ←  subsegmental part of lateral segmental artery ×2
+- Anterior branch of right anterior segmental artery  ←  anterior branch of anterior segmental artery ×4
+- Anterior cecal artery  ←  branch of inferior branch of ileocolic artery
+- Anterior communicating artery  ←  branch of anterior cerebral artery
+- Anterior division of left renal artery  ←  anterior division of renal artery ×6
+- Anterior division of right renal artery  ←  anterior division of renal artery ×6
+- Anterior inferior cerebellar artery  ←  branch of basilar artery
+- Anterior inferior pancreaticoduodenal artery  ←  subdivision of inferior pancreaticoduodenal artery
+- Anterior inferior segmental hepatic artery  ←  subdivision of right lobe branch of right hepatic artery
+- Anterior part of right apical segmental artery  ←  anterior part of apical segmental artery ×4
+- Anterior superior pancreaticoduodenal artery  ←  superior pancreaticoduodenal artery
+- Anterior superior segmental hepatic artery  ←  subdivision of right lobe branch of right hepatic artery
+- Anterior temporal branch of left lateral occipital artery  ←  anterior temporal branch of lateral occipital artery
+- Anterior temporal branch of right lateral occipital artery  ←  anterior temporal branch of lateral occipital artery
+- Anterolateral central branch of left middle cerebral artery  ←  anterolateral central branch of middle cerebral artery ×2
+- Anterolateral central branch of right middle cerebral artery  ←  anterolateral central branch of middle cerebral artery ×2
+- Apical part of right apical segmental artery  ←  apical part of apical segmental artery ×4
+- Apical part of right posterior segmental artery  ←  apical part of posterior segmental artery ×3
+- Appendicular artery  ←  branch of inferior branch of ileocolic artery
+- Artery of central sulcus  ←  superior terminal branch of middle cerebral artery ×2
+- Artery of left postcentral sulcus  ←  artery of postcentral sulcus
+- Artery of left precentral sulcus  ←  artery of precentral sulcus ×3
+- Artery of right postcentral sulcus  ←  artery of postcentral sulcus
+- Artery of right precentral sulcus  ←  artery of precentral sulcus ×3
+- Ascending branch of inferior branch of ileocolic artery  ←  branch of inferior branch of ileocolic artery
+- Basal branch of right anterior basal segmental artery  ←  basal branch of anterior basal segmental artery ×2
+- Basilar artery  ←  subdivision of subclavian artery ×2
+- Brachiocephalic artery  ←  systemic artery
+- Branch of left anterior choroidal artery to posterior limb of left internal capsule  ←  branch of anterior choroidal artery to posterior limb of internal capsule
+- Branch of left middle cerebral artery to left angular gyrus  ←  branch of middle cerebral artery to angular gyrus
+- Branch of right anterior choroidal artery to posterior limb of right internal capsule  ←  branch of anterior choroidal artery to posterior limb of internal capsule
+- Branch of right middle cerebral artery to right angular gyrus  ←  branch of middle cerebral artery to angular gyrus
+- Bronchial artery  ←  systemic artery
+- Caudal pancreatic artery  ←  pancreatic artery
+- Caudate lobe branch of left hepatic artery  ←  subdivision of left hepatic artery
+- Caudate lobe branch of right hepatic artery  ←  subdivision of right hepatic artery ×2
+- Celiac artery  ←  systemic artery ×2
+- Circumflex branch of left coronary artery  ←  branch of left coronary artery ×6
+- Common hepatic artery  ←  subdivision of celiac artery
+- Conus branch of anterior interventricular branch of left coronary artery  ←  branch of anterior interventricular branch of left coronary artery ×2
+- Deltoid branch of left thoraco-acromial artery  ←  deltoid branch of thoraco-acromial artery
+- Deltoid branch of right thoraco-acromial artery  ←  deltoid branch of thoraco-acromial artery
+- Descending branch of left lateral circumflex femoral artery  ←  descending branch of lateral circumflex femoral artery
+- Descending branch of right lateral circumflex femoral artery  ←  descending branch of lateral circumflex femoral artery
+- Diagonal branch of anterior descending branch of left coronary artery  ←  branch of anterior interventricular branch of left coronary artery ×10
+- Dorsal carpal branch of left radial artery  ←  dorsal carpal branch of radial artery
+- Dorsal carpal branch of right radial artery  ←  dorsal carpal branch of radial artery
+- Dorsal digital artery of foot  ←  digital artery of foot ×2
+- Dorsal pancreatic artery  ←  pancreatic artery
+- Esophageal artery  ←  systemic artery
+- First anterior ventricular branch of right coronary artery  ←  anterior ventricular branch of right coronary artery ×3
+- First posterior ventricular branch of right coronary artery  ←  posterior ventricular branch of right coronary artery ×9
+- First right anterior branch of anterior interventricular branch of left coronary artery  ←  right anterior branch of anterior interventricular branch of left coronary artery ×2
+- First septal branch of right posterior interventricular artery  ←  septal branch of right posterior interventricular artery
+- Great pancreatic artery  ←  pancreatic artery
+- Hepatic artery proper  ←  subdivision of common hepatic artery
+- Hypothalamic branch of left posterior communicating artery  ←  hypothalamic branch of posterior communicating artery
+- Hypothalamic branch of right posterior communicating artery  ←  hypothalamic branch of posterior communicating artery
+- Ileal artery  ←  subdivision of superior mesenteric artery
+- Ileal branch of inferior branch of ileocolic artery  ←  branch of inferior branch of ileocolic artery
+- Ileocolic artery  ←  subdivision of superior mesenteric artery
+- Inferior branch of medial segmental artery  ←  subsegmental part of medial segmental artery ×2
+- Inferior lingular artery  ←  segmental pulmonary artery ×2
+- Inferior mesenteric artery  ←  systemic artery
+- Inferior pancreatic artery  ←  pancreatic artery
+- Inferior pancreaticoduodenal artery  ←  subdivision of superior mesenteric artery
+- Inferior segmental branch of left renal artery  ←  inferior segmental renal artery
+- Inferior segmental branch of right renal artery  ←  inferior segmental renal artery
+- Intermediomedial branch of left callosomarginal artery  ←  intermediomedial branch of callosomarginal artery
+- Intermediomedial branch of right callosomarginal artery  ←  intermediomedial branch of callosomarginal artery
+- Lateral branch of left pontine artery  ←  lateral branch of pontine artery
+- Lateral branch of left superior cerebellar artery  ←  lateral superior cerebellar artery
+- Lateral branch of right anterior basal segmental artery  ←  lateral branch of anterior basal segmental artery
+- Lateral branch of right lateral basal segmental artery  ←  subsegmental part of lateral basal segmental artery ×4
+- Lateral branch of right pontine artery  ←  lateral branch of pontine artery
+- Lateral branch of right superior cerebellar artery  ←  lateral superior cerebellar artery
+- Lateral branch of right superior segmental artery  ←  lateral branch of superior segmental artery ×3
+- Lateral inferior segmental hepatic artery  ←  subdivision of left lobe branch of left hepatic artery
+- Lateral proper palmar digital artery of left little finger  ←  lateral proper palmar digital artery of little finger
+- Lateral proper palmar digital artery of left middle finger  ←  lateral proper palmar digital artery of middle finger
+- Lateral proper palmar digital artery of left ring finger  ←  lateral proper palmar digital artery of ring finger
+- Lateral proper palmar digital artery of right little finger  ←  lateral proper palmar digital artery of little finger
+- Lateral proper palmar digital artery of right middle finger  ←  lateral proper palmar digital artery of middle finger
+- Lateral proper palmar digital artery of right ring finger  ←  lateral proper palmar digital artery of ring finger
+- Lateral superior segmental hepatic artery  ←  subdivision of left lobe branch of left hepatic artery ×2
+- Laterobasal branch of right posterior basal segmental artery  ←  laterobasal branch of posterior basal segmental artery ×2
+- Left anterior basal segmental artery  ←  anterior basal segmental artery ×3
+- Left anterior cerebral artery  ←  anterior cerebral artery
+- Left anterior choroidal artery  ←  anterior choroidal artery
+- Left anterior circumflex humeral artery  ←  anterior circumflex humeral artery
+- Left anterior interosseous artery  ←  anterior interosseous artery
+- Left anterior parietal artery  ←  anterior parietal artery
+- Left anterior segmental artery  ←  anterior segmental artery ×8
+- Left anterior spinal artery  ←  anterior spinal artery
+- Left anterior temporal artery  ←  anterior temporal artery
+- Left anterior tibial artery  ←  anterior tibial artery
+- Left anterior tibial recurrent artery  ←  anterior tibial recurrent artery
+- Left anterior ulnar recurrent artery  ←  anterior ulnar recurrent artery
+- Left apical segmental artery  ←  apical segmental artery ×4
+- Left arcuate artery  ←  arcuate artery
+- Left arteria princeps pollicis  ←  arteria princeps pollicis ×2
+- Left arteria radialis indicis  ←  arteria radialis indicis ×2
+- Left callosomarginal artery  ←  callosomarginal artery
+- Left circumflex scapular artery  ←  circumflex scapular artery
+- Left colic artery  ←  subdivision of inferior mesenteric artery
+- Left common carotid artery  ←  common carotid artery
+- Left common iliac artery  ←  common iliac artery
+- Left common interosseous artery  ←  common interosseous artery
+- Left deep brachial artery  ←  deep brachial artery
+- Left deep cervical artery  ←  deep cervical artery
+- Left descending genicular artery  ←  descending genicular artery
+- Left dorsal artery of penis  ←  dorsal artery of penis  [KEYWORD-EXCLUDED] ×2
+- Left dorsal carpal branch of ulnar artery  ←  dorsal carpal branch of ulnar artery
+- Left dorsal scapular artery  ←  dorsal scapular artery
+- Left external iliac artery  ←  external iliac artery
+- Left femoral artery  ←  femoral artery
+- Left first common palmar digital artery  ←  first common palmar digital artery
+- Left first posterior intercostal artery  ←  first posterior intercostal artery
+- Left fourth common palmar digital artery  ←  fourth common palmar digital artery
+- Left gastric artery  ←  subdivision of celiac artery
+- Left gastro-epiploic artery  ←  subdivision of splenic artery
+- Left inferior epigastric artery  ←  inferior epigastric artery
+- Left inferior lateral genicular artery  ←  inferior lateral genicular artery
+- Left inferior medial genicular artery  ←  inferior medial genicular artery
+- Left inferior phrenic artery  ←  inferior phrenic artery ×7
+- Left inferior suprarenal artery  ←  inferior suprarenal artery
+- Left inferior thyroid artery  ←  inferior thyroid artery
+- Left inferior ulnar collateral artery  ←  inferior ulnar collateral artery
+- Left internal carotid artery  ←  internal carotid artery
+- Left internal iliac artery  ←  internal iliac artery
+- Left internal thoracic artery  ←  internal thoracic artery
+- Left lateral basal segmental artery  ←  lateral basal segmental artery ×4
+- Left lateral circumflex femoral artery  ←  lateral circumflex femoral artery
+- Left lateral frontobasal artery  ←  lateral frontobasal artery ×2
+- Left lateral occipital artery  ←  lateral occipital artery
+- Left lateral plantar artery  ←  lateral plantar artery
+- Left lateral superior genicular artery  ←  superior lateral genicular artery
+- Left lateral tarsal artery  ←  lateral tarsal artery
+- Left lateral thoracic artery  ←  lateral thoracic artery
+- Left lobe branch of left hepatic artery  ←  subdivision of left hepatic artery
+- Left medial basal segmental artery  ←  medial basal segmental artery ×2
+- Left medial frontobasal artery  ←  medial frontobasal artery
+- Left medial occipital artery  ←  medial occipital artery
+- Left medial plantar artery  ←  medial plantar artery
+- Left medial superior genicular artery  ←  superior medial genicular artery
+- Left middle genicular artery  ←  middle genicular artery
+- Left middle suprarenal artery  ←  middle suprarenal artery
+- Left musculophrenic artery  ←  musculophrenic artery
+- Left ophthalmic artery  ←  ophthalmic artery
+- Left palmar metacarpal artery  ←  palmar metacarpal artery
+- Left pericallosal artery  ←  pericallosal artery
+- Left polar temporal artery  ←  polar temporal artery
+- Left popliteal artery  ←  popliteal artery
+- Left posterior basal segmental artery  ←  posterior basal segmental artery ×6
+- Left posterior circumflex humeral artery  ←  posterior circumflex humeral artery ×2
+- Left posterior communicating artery  ←  posterior communicating artery
+- Left posterior inferior cerebellar artery  ←  posterior inferior cerebellar artery ×13
+- Left posterior medial choroidal artery  ←  posterior medial choroidal artery
+- Left posterior parietal artery  ←  posterior parietal artery
+- Left posterior segmental artery  ←  posterior segmental artery ×3
+- Left posterior tibial artery  ←  posterior tibial artery
+- Left posterior ulnar recurrent artery  ←  posterior ulnar recurrent artery
+- Left prefrontal artery  ←  prefrontal artery
+- Left pulmonary artery  ←  pulmonary artery
+- Left radial artery  ←  radial artery
+- Left radial recurrent artery  ←  radial recurrent artery
+- Left recurrent interosseous artery  ←  recurrent interosseous artery
+- Left renal artery  ←  renal artery
+- Left second common palmar digital artery  ←  second common palmar digital artery
+- Left second posterior intercostal artery  ←  second posterior intercostal artery
+- Left splenial artery  ←  splenial artery ×2
+- Left subclavian artery  ←  subclavian artery
+- Left subcostal artery  ←  subcostal artery
+- Left subscapular artery  ←  subscapular artery
+- Left superficial cervical artery  ←  superficial cervical artery
+- Left superficial epigastric artery  ←  superficial epigastric artery
+- Left superior cerebellar artery  ←  superior cerebellar artery
+- Left superior epigastric artery  ←  superior epigastric artery
+- Left superior intercostal artery  ←  supreme intercostal artery
+- Left superior segmental artery  ←  superior segmental artery ×7
+- Left superior ulnar collateral artery  ←  superior ulnar collateral artery
+- Left suprascapular artery  ←  suprascapular artery
+- Left testicular artery  ←  testicular artery  [KEYWORD-EXCLUDED]
+- Left thalamogeniculate artery  ←  thalamogeniculate artery
+- Left thalamoperforating artery  ←  thalamoperforating artery
+- Left third common palmar digital artery  ←  third common palmar digital artery
+- Left thoracodorsal artery  ←  thoracodorsal artery
+- Left transverse cervical artery  ←  transverse cervical artery
+- Left ulnar artery  ←  ulnar artery
+- Left vertebral artery  ←  vertebral artery
+- Lumbar artery  ←  systemic artery ×2
+- Marginal artery of colon  ←  subdivision of inferior mesenteric artery
+- Marginal branch of right coronary artery  ←  anterior ventricular branch of right coronary artery ×5
+- Marginal colic artery  ←  branch of inferior branch of ileocolic artery
+- Medial branch of left pontine artery  ←  medial branch of pontine artery
+- Medial branch of left superior cerebellar artery  ←  medial branch of superior cerebellar artery
+- Medial branch of right pontine artery  ←  medial branch of pontine artery
+- Medial branch of right superior cerebellar artery  ←  medial branch of superior cerebellar artery
+- Medial branch of right superior segmental artery  ←  medial branch of superior segmental artery ×3
+- Medial inferior segmental hepatic artery  ←  subdivision of left lobe branch of left hepatic artery
+- Medial proper palmar digital artery of left index finger  ←  medial proper palmar digital artery of index finger
+- Medial proper palmar digital artery of right index finger  ←  medial proper palmar digital artery of index finger
+- Medial proper palmar digital artery of right middle finger  ←  medial proper palmar digital artery of middle finger
+- Medial proper palmar digital artery of right ring finger  ←  medial proper palmar digital artery of ring finger
+- Medial superior segmental hepatic artery  ←  subdivision of left lobe branch of left hepatic artery
+- Mediobasal branch of right posterior basal segmental artery  ←  mediobasal branch of posterior basal segmental artery ×2
+- Middle colic artery  ←  subdivision of superior mesenteric artery
+- Middle collateral branch of left deep brachial artery  ←  medial collateral artery
+- Middle collateral branch of right deep brachial artery  ←  medial collateral artery
+- Middle temporal branch of left lateral occipital artery  ←  middle temporal branch of lateral occipital artery
+- Middle temporal branch of left middle cerebral artery  ←  middle temporal branch of middle cerebral artery
+- Middle temporal branch of right lateral occipital artery  ←  middle temporal branch of lateral occipital artery
+- Middle temporal branch of right middle cerebral artery  ←  middle temporal branch of middle cerebral artery
+- Paracentral branch of left callosomarginal artery  ←  paracentral branch of callosomarginal artery ×3
+- Paracentral branch of right callosomarginal artery  ←  paracentral branch of callosomarginal artery ×3
+- Pectoral branch of left thoraco-acromial artery  ←  pectoral branch of thoraco-acromial artery
+- Pectoral branch of right thoraco-acromial artery  ←  pectoral branch of thoraco-acromial artery
+- Plantar metatarsal artery  ←  subdivision of posterior tibial artery ×2
+- Posterior branch of lateral segmental artery  ←  subsegmental part of lateral segmental artery ×2
+- Posterior branch of right anterior segmental artery  ←  posterior part of anterior segmental artery ×3
+- Posterior cecal artery  ←  branch of inferior branch of ileocolic artery
+- Posterior division of left renal artery  ←  posterior division of renal artery ×3
+- Posterior division of right renal artery  ←  posterior division of renal artery ×3
+- Posterior inferior pancreaticoduodenal artery  ←  subdivision of inferior pancreaticoduodenal artery
+- Posterior inferior segmental hepatic artery  ←  subdivision of right lobe branch of right hepatic artery
+- Posterior interventricular branch of right coronary artery  ←  branch of right coronary artery ×9
+- Posterior part of right posterior segmental artery  ←  posterior part of posterior segmental artery ×3
+- Posterior segmental branch of left renal artery  ←  posterior segmental renal artery ×2
+- Posterior segmental branch of right renal artery  ←  posterior segmental renal artery
+- Posterior superior pancreaticoduodenal artery  ←  superior pancreaticoduodenal artery
+- Posterior superior segmental hepatic artery  ←  subdivision of right lobe branch of right hepatic artery ×2
+- Posterior temporal branch of left middle cerebral artery  ←  posterior temporal branch of middle cerebral artery
+- Posterior temporal branch of right middle cerebral artery  ←  posterior temporal branch of middle cerebral artery
+- Posteromedial branch of left callosomarginal artery  ←  posteromedial branch of callosomarginal artery
+- Posteromedial branch of right callosomarginal artery  ←  posteromedial branch of callosomarginal artery
+- Posteromedial central branch of left posterior cerebral artery  ←  posteromedial central branch of posterior cerebral artery
+- Posteromedial central branch of right posterior cerebral artery  ←  posteromedial central branch of posterior cerebral artery
+- Precuneal branch of left pericallosal artery  ←  precuneal branch of pericallosal artery
+- Precuneal branch of right pericallosal artery  ←  precuneal branch of pericallosal artery
+- Radial collateral branch of left deep brachial artery  ←  radial collateral artery
+- Radial collateral branch of right deep brachial artery  ←  radial collateral artery
+- Right anterior cerebral artery  ←  anterior cerebral artery
+- Right anterior choroidal artery  ←  anterior choroidal artery
+- Right anterior circumflex humeral artery  ←  anterior circumflex humeral artery
+- Right anterior interosseous artery  ←  anterior interosseous artery
+- Right anterior parietal artery  ←  anterior parietal artery
+- Right anterior segmental artery  ←  anterior segmental artery ×2
+- Right anterior spinal artery  ←  anterior spinal artery
+- Right anterior temporal artery  ←  anterior temporal artery
+- Right anterior tibial artery  ←  anterior tibial artery
+- Right anterior tibial recurrent artery  ←  anterior tibial recurrent artery
+- Right anterior ulnar recurrent artery  ←  anterior ulnar recurrent artery
+- Right arcuate artery  ←  arcuate artery
+- Right arteria princeps pollicis  ←  arteria princeps pollicis ×2
+- Right arteria radialis indicis  ←  arteria radialis indicis ×2
+- Right callosomarginal artery  ←  callosomarginal artery
+- Right circumflex scapular artery  ←  circumflex scapular artery
+- Right colic artery  ←  subdivision of superior mesenteric artery
+- Right common carotid artery  ←  common carotid artery
+- Right common iliac artery  ←  common iliac artery
+- Right common interosseous artery  ←  common interosseous artery
+- Right conus artery  ←  branch of right coronary artery ×2
+- Right deep brachial artery  ←  deep brachial artery
+- Right deep cervical artery  ←  deep cervical artery
+- Right descending genicular artery  ←  descending genicular artery
+- Right dorsal artery of penis  ←  dorsal artery of penis  [KEYWORD-EXCLUDED] ×2
+- Right dorsal carpal branch of ulnar artery  ←  dorsal carpal branch of ulnar artery
+- Right dorsal scapular artery  ←  dorsal scapular artery
+- Right external iliac artery  ←  external iliac artery
+- Right femoral artery  ←  femoral artery
+- Right first common palmar digital artery  ←  first common palmar digital artery
+- Right first posterior intercostal artery  ←  first posterior intercostal artery
+- Right fourth common palmar digital artery  ←  fourth common palmar digital artery
+- Right gastric artery  ←  subdivision of hepatic artery proper
+- Right gastro-epiploic artery  ←  subdivision of gastroduodenal artery
+- Right inferior epigastric artery  ←  inferior epigastric artery
+- Right inferior lateral genicular artery  ←  inferior lateral genicular artery
+- Right inferior medial genicular artery  ←  inferior medial genicular artery
+- Right inferior phrenic artery  ←  inferior phrenic artery ×8
+- Right inferior suprarenal artery  ←  inferior suprarenal artery
+- Right inferior thyroid artery  ←  inferior thyroid artery
+- Right inferior ulnar collateral artery  ←  inferior ulnar collateral artery
+- Right internal carotid artery  ←  internal carotid artery
+- Right internal iliac artery  ←  internal iliac artery
+- Right internal thoracic artery  ←  internal thoracic artery
+- Right lateral circumflex femoral artery  ←  lateral circumflex femoral artery
+- Right lateral frontobasal artery  ←  lateral frontobasal artery ×2
+- Right lateral occipital artery  ←  lateral occipital artery
+- Right lateral plantar artery  ←  lateral plantar artery
+- Right lateral superior genicular artery  ←  superior lateral genicular artery
+- Right lateral tarsal artery  ←  lateral tarsal artery
+- Right lateral thoracic artery  ←  lateral thoracic artery
+- Right lobe branch of right hepatic artery  ←  subdivision of right hepatic artery ×2
+- Right medial frontobasal artery  ←  medial frontobasal artery
+- Right medial occipital artery  ←  medial occipital artery
+- Right medial plantar artery  ←  medial plantar artery
+- Right medial superior genicular artery  ←  superior medial genicular artery
+- Right middle genicular artery  ←  middle genicular artery
+- Right middle suprarenal artery  ←  middle suprarenal artery
+- Right musculophrenic artery  ←  musculophrenic artery
+- Right ophthalmic artery  ←  ophthalmic artery
+- Right palmar metacarpal artery  ←  palmar metacarpal artery
+- Right pericallosal artery  ←  pericallosal artery
+- Right polar temporal artery  ←  polar temporal artery
+- Right popliteal artery  ←  popliteal artery
+- Right posterior circumflex humeral artery  ←  posterior circumflex humeral artery ×2
+- Right posterior communicating artery  ←  posterior communicating artery
+- Right posterior inferior cerebellar artery  ←  posterior inferior cerebellar artery ×13
+- Right posterior medial choroidal artery  ←  posterior medial choroidal artery
+- Right posterior parietal artery  ←  posterior parietal artery
+- Right posterior tibial artery  ←  posterior tibial artery
+- Right posterior ulnar recurrent artery  ←  posterior ulnar recurrent artery
+- Right prefrontal artery  ←  prefrontal artery
+- Right pulmonary artery  ←  pulmonary artery
+- Right radial artery  ←  radial artery
+- Right radial recurrent artery  ←  radial recurrent artery
+- Right recurrent interosseous artery  ←  recurrent interosseous artery
+- Right renal artery  ←  renal artery
+- Right second common palmar digital artery  ←  second common palmar digital artery
+- Right second posterior intercostal artery  ←  second posterior intercostal artery
+- Right splenial artery  ←  splenial artery ×2
+- Right subclavian artery  ←  subclavian artery
+- Right subcostal artery  ←  subcostal artery
+- Right subscapular artery  ←  subscapular artery
+- Right superficial cervical artery  ←  superficial cervical artery
+- Right superficial epigastric artery  ←  superficial epigastric artery
+- Right superior cerebellar artery  ←  superior cerebellar artery
+- Right superior epigastric artery  ←  superior epigastric artery
+- Right superior intercostal artery  ←  supreme intercostal artery
+- Right superior ulnar collateral artery  ←  superior ulnar collateral artery
+- Right suprascapular artery  ←  suprascapular artery
+- Right testicular artery  ←  testicular artery  [KEYWORD-EXCLUDED]
+- Right thalamogeniculate artery  ←  thalamogeniculate artery
+- Right thalamoperforating artery  ←  thalamoperforating artery
+- Right third common palmar digital artery  ←  third common palmar digital artery
+- Right thoracodorsal artery  ←  thoracodorsal artery
+- Right transverse cervical artery  ←  transverse cervical artery
+- Right ulnar artery  ←  ulnar artery
+- Right upper lobar artery  ←  upper lobar artery
+- Right vertebral artery  ←  vertebral artery
+- Second right anterior branch of anterior interventricular branch of left coronary artery  ←  right anterior branch of anterior interventricular branch of left coronary artery
+- Second septal branch of right posterior interventricular artery  ←  septal branch of right posterior interventricular artery
+- Septal branch of anterior interventricular artery  ←  branch of anterior interventricular branch of left coronary artery ×3
+- Sigmoid artery  ←  subdivision of inferior mesenteric artery
+- Splenic artery  ←  subdivision of celiac artery ×4
+- Superior branch of medial segmental artery  ←  subsegmental part of medial segmental artery ×2
+- Superior branch of right superior segmental artery  ←  superior branch of superior segmental artery ×3
+- Superior lingular artery  ←  segmental pulmonary artery ×4
+- Superior mesenteric artery  ←  systemic artery ×2
+- Superior rectal artery  ←  subdivision of inferior mesenteric artery
+- Superior segmental branch of left renal artery  ←  superior segmental renal artery
+- Superior segmental branch of right renal artery  ←  superior segmental renal artery
+- Superior vermian branch of medial branch of left superior cerebellar artery  ←  superior vermian branch of medial branch of superior cerebellar artery
+- Superior vermian branch of medial branch of right superior cerebellar artery  ←  superior vermian branch of medial branch of superior cerebellar artery
+- Temporo-occipital branch of left middle cerebral artery  ←  temporo-occipital branch of middle cerebral artery
+- Temporo-occipital branch of right middle cerebral artery  ←  temporo-occipital branch of middle cerebral artery
+- Third right anterior branch of anterior interventricular branch of left coronary artery  ←  right anterior branch of anterior interventricular branch of left coronary artery ×2
+- Ureteric segment of left renal artery  ←  ureteric segment of renal artery
+- Ureteric segment of right renal artery  ←  ureteric segment of renal artery ×2
+
+## vein (342)
+
+- Accessory hemiazygos vein  ←  tributary of azygos vein
+- Anterior cardiac vein  ←  cardiac vein ×2
+- Anterior inferior segmental branch of right portal vein  ←  subdivision of right hepatic portal vein
+- Anterior inferior segmental tributary of middle hepatic vein  ←  tributary of middle hepatic vein ×2
+- Anterior interventricular vein  ←  cardiac vein ×9
+- Anterior part of lateral segmental vein  ←  subsegmental part of lateral segmental vein ×3
+- Anterior part of right apical segmental vein  ←  anterior part of apical segmental vein ×2
+- Anterior superior segmental branch of right portal vein  ←  subdivision of right hepatic portal vein
+- Anterior superior segmental tributary of right hepatic vein  ←  tributary of right hepatic vein
+- Apical part of right apical segmental vein  ←  apical part of apical segmental vein ×3
+- Ascending lumbar vein  ←  tributary of azygos vein
+- Azygos vein  ←  subdivision of superior vena caval tree
+- Caudate lobe branch of left portal vein  ←  subdivision of left hepatic portal vein
+- Caudate lobe branch of right portal vein  ←  subdivision of right hepatic portal vein
+- Deep dorsal vein of penis  ←  tributary of internal pudendal vein  [KEYWORD-EXCLUDED]
+- Dorsal venous arch of left foot  ←  dorsal venous arch of foot ×2
+- Dorsal venous arch of right foot  ←  dorsal venous arch of foot ×2
+- Great cardiac vein  ←  cardiac vein
+- Hemiazygos vein  ←  tributary of azygos vein
+- Hepatic portal vein  ←  portal vein
+- Ileal vein  ←  tributary of superior mesenteric vein
+- Ileocolic vein  ←  tributary of superior mesenteric vein ×2
+- Inferior lingular vein  ←  segmental pulmonary vein ×2
+- Inferior mesenteric vein  ←  tributary of splenic vein
+- Inferior part of medial segmental vein  ←  subsegmental part of medial segmental vein ×2
+- Inferior part of right anterior segmental vein  ←  inferior part of anterior segmental vein
+- Inferior phrenic vein  ←  subdivision of inferior vena caval tree ×6
+- Lateral inferior segmental branch of left portal vein  ←  subdivision of left hepatic portal vein
+- Lateral inferior segmental tributary of left hepatic vein  ←  tributary of left hepatic vein ×3
+- Lateral superior segmental branch of left portal vein  ←  subdivision of left hepatic portal vein
+- Lateral superior segmental tributary of left hepatic vein  ←  tributary of left hepatic vein
+- Left anterior basal segmental vein  ←  anterior basal segmental vein ×4
+- Left anterior circumflex humeral vein  ←  anterior circumflex humeral vein
+- Left anterior segmental vein  ←  anterior segmental vein ×3
+- Left anterior tibial vein  ←  anterior tibial vein ×2
+- Left apical segmental vein  ←  apical segmental vein ×7
+- Left ascending lumbar vein  ←  ascending lumbar vein
+- Left axillary vein  ←  axillary vein
+- Left basilic vein  ←  basilic vein
+- Left brachiocephalic vein  ←  brachiocephalic vein
+- Left cephalic vein  ←  cephalic vein
+- Left circumflex scapular vein  ←  circumflex scapular vein
+- Left colic vein  ←  tributary of inferior mesenteric vein ×3
+- Left common iliac vein  ←  common iliac vein
+- Left deep femoral vein  ←  deep femoral vein
+- Left external iliac vein  ←  external iliac vein ×4
+- Left femoral vein  ←  femoral vein
+- Left fibular vein  ←  fibular vein ×2
+- Left gastric vein  ←  tributary of superior mesenteric vein
+- Left gastroepiploic vein  ←  tributary of splenic vein
+- Left genicular vein  ←  genicular vein ×4
+- Left great saphenous vein  ←  great saphenous vein
+- Left hepatic vein  ←  hepatic vein
+- Left iliolumbar vein  ←  iliolumbar vein
+- Left inferior epigastric vein  ←  inferior epigastric vein
+- Left inferior gluteal vein  ←  inferior gluteal vein
+- Left internal iliac vein  ←  internal iliac vein ×3
+- Left internal jugular vein  ←  internal jugular vein
+- Left internal pudendal vein  ←  internal pudendal vein
+- Left lateral basal segmental vein  ←  lateral basal segmental vein ×4
+- Left lateral circumflex femoral vein  ←  lateral circumflex femoral vein
+- Left lateral sacral vein  ←  lateral sacral vein
+- Left lateral thoracic vein  ←  lateral thoracic vein
+- Left marginal vein  ←  cardiac vein ×3
+- Left medial brachial vein  ←  medial brachial vein
+- Left medial circumflex femoral vein  ←  medial circumflex femoral vein
+- Left median antebrachial vein  ←  median antebrachial vein
+- Left median cubital vein  ←  median cubital vein
+- Left musculophrenic vein  ←  musculophrenic vein
+- Left obturator vein  ←  obturator vein
+- Left palmar metacarpal vein  ←  palmar metacarpal vein ×3
+- Left popliteal vein  ←  popliteal vein
+- Left portal vein  ←  subdivision of hepatic portal vein ×2
+- Left posterior basal segmental vein  ←  posterior basal segmental vein ×4
+- Left posterior segmental vein  ←  posterior segmental vein ×10
+- Left posterior tibial vein  ←  posterior tibial vein
+- Left radial vein  ←  radial vein
+- Left renal vein  ←  renal vein ×2
+- Left small saphenous vein  ←  small saphenous vein
+- Left subclavian vein  ←  subclavian vein
+- Left subcostal vein  ←  subcostal vein
+- Left subscapular vein  ←  subscapular vein
+- Left superficial dorsal vein of penis  ←  superficial dorsal vein of penis  [KEYWORD-EXCLUDED]
+- Left superficial epigastric vein  ←  superficial epigastric vein
+- Left superior epigastric vein  ←  superior epigastric vein
+- Left superior gluteal vein  ←  superior gluteal vein
+- Left superior intercostal vein  ←  subdivision of brachiocephalic vein
+- Left suprarenal vein  ←  suprarenal vein
+- Left suprascapular vein  ←  suprascapular vein
+- Left testicular vein  ←  testicular vein  [KEYWORD-EXCLUDED]
+- Left thoracodorsal vein  ←  thoracodorsal vein
+- Left ulnar vein  ←  ulnar vein
+- Lumbar vein  ←  subdivision of inferior vena caval tree ×2
+- Medial inferior segmental branch of left portal vein  ←  subdivision of left hepatic portal vein
+- Medial inferior segmental tributary of middle hepatic vein  ←  tributary of middle hepatic vein ×2
+- Medial superior segmental branch of left portal vein  ←  subdivision of left hepatic portal vein
+- Medial superior segmental tributary of left hepatic vein  ←  tributary of left hepatic vein
+- Median sacral vein  ←  tributary of internal iliac vein
+- Middle cardiac vein  ←  cardiac vein ×14
+- Middle colic vein  ←  tributary of superior mesenteric vein
+- Middle hepatic vein  ←  hepatic vein
+- Pancreaticoduodenal vein  ←  tributary of superior mesenteric vein ×3
+- Plantar metatarsal vein  ←  tributary of plantar venous arch ×2
+- Plantar venous arch of left foot  ←  plantar venous arch of foot
+- Plantar venous arch of right foot  ←  plantar venous arch of foot
+- Posterior inferior segmental branch of right portal vein  ←  subdivision of right hepatic portal vein
+- Posterior inferior segmental tributary of right hepatic vein  ←  tributary of right hepatic vein ×2
+- Posterior part of lateral segmental vein  ←  subsegmental part of lateral segmental vein ×3
+- Posterior superior segmental branch of right portal vein  ←  subdivision of right hepatic portal vein ×2
+- Posterior superior segmental tributary of right hepatic vein  ←  tributary of right hepatic vein
+- Posterior vein of left ventricle  ←  cardiac vein ×10
+- Pre-hepatic portal vein  ←  portal vein
+- Right anterior basal segmental vein  ←  anterior basal segmental vein ×2
+- Right anterior circumflex humeral vein  ←  anterior circumflex humeral vein
+- Right anterior segmental vein  ←  anterior segmental vein ×2
+- Right anterior tibial vein  ←  anterior tibial vein ×2
+- Right ascending lumbar vein  ←  ascending lumbar vein
+- Right axillary vein  ←  axillary vein
+- Right basilic vein  ←  basilic vein
+- Right brachiocephalic vein  ←  brachiocephalic vein
+- Right cephalic vein  ←  cephalic vein
+- Right circumflex scapular vein  ←  circumflex scapular vein
+- Right colic vein  ←  tributary of superior mesenteric vein
+- Right common iliac vein  ←  common iliac vein
+- Right deep femoral vein  ←  deep femoral vein
+- Right external iliac vein  ←  external iliac vein
+- Right femoral vein  ←  femoral vein
+- Right fibular vein  ←  fibular vein ×3
+- Right gastric vein  ←  tributary of superior mesenteric vein
+- Right gastroepiploic vein  ←  tributary of superior mesenteric vein
+- Right genicular vein  ←  genicular vein ×4
+- Right great saphenous vein  ←  great saphenous vein
+- Right hepatic vein  ←  hepatic vein
+- Right iliolumbar vein  ←  iliolumbar vein
+- Right inferior epigastric vein  ←  inferior epigastric vein
+- Right inferior gluteal vein  ←  inferior gluteal vein
+- Right internal iliac vein  ←  internal iliac vein ×6
+- Right internal jugular vein  ←  internal jugular vein
+- Right internal pudendal vein  ←  internal pudendal vein
+- Right internal thoracic vein  ←  internal thoracic vein
+- Right lateral basal segmental vein  ←  lateral basal segmental vein ×4
+- Right lateral circumflex femoral vein  ←  lateral circumflex femoral vein
+- Right lateral sacral vein  ←  lateral sacral vein
+- Right lateral thoracic vein  ←  lateral thoracic vein
+- Right marginal vein  ←  cardiac vein ×3
+- Right medial basal segmental vein  ←  medial basal segmental vein ×2
+- Right medial brachial vein  ←  medial brachial vein
+- Right medial circumflex femoral vein  ←  medial circumflex femoral vein
+- Right median antebrachial vein  ←  median antebrachial vein
+- Right median cubital vein  ←  median cubital vein
+- Right musculophrenic vein  ←  musculophrenic vein
+- Right obturator vein  ←  obturator vein
+- Right palmar metacarpal vein  ←  palmar metacarpal vein ×3
+- Right popliteal vein  ←  popliteal vein
+- Right portal vein  ←  subdivision of hepatic portal vein ×2
+- Right posterior basal segmental vein  ←  posterior basal segmental vein ×9
+- Right posterior segmental vein  ←  posterior segmental vein ×7
+- Right posterior tibial vein  ←  posterior tibial vein
+- Right radial vein  ←  radial vein
+- Right renal vein  ←  renal vein ×2
+- Right small saphenous vein  ←  small saphenous vein
+- Right subclavian vein  ←  subclavian vein
+- Right subcostal vein  ←  subcostal vein
+- Right subscapular vein  ←  subscapular vein
+- Right superficial dorsal vein of penis  ←  superficial dorsal vein of penis  [KEYWORD-EXCLUDED]
+- Right superficial epigastric vein  ←  superficial epigastric vein
+- Right superior epigastric vein  ←  superior epigastric vein
+- Right superior gluteal vein  ←  superior gluteal vein
+- Right superior intercostal vein  ←  tributary of azygos vein
+- Right superior segmental vein  ←  superior segmental vein ×6
+- Right suprarenal vein  ←  suprarenal vein
+- Right suprascapular vein  ←  suprascapular vein
+- Right testicular vein  ←  testicular vein  [KEYWORD-EXCLUDED]
+- Right thoracodorsal vein  ←  thoracodorsal vein
+- Right ulnar vein  ←  ulnar vein
+- Sigmoid vein  ←  tributary of inferior mesenteric vein
+- Small cardiac vein  ←  cardiac vein ×2
+- Splenic vein  ←  subdivision of pre-hepatic portal vein
+- Superficial dorsal vein of penis  ←  tributary of superficial external pudendal vein  [KEYWORD-EXCLUDED]
+- Superior lingular vein  ←  segmental pulmonary vein ×2
+- Superior mesenteric vein  ←  subdivision of pre-hepatic portal vein
+- Superior part of medial segmental vein  ←  subsegmental part of medial segmental vein
+- Superior part of right anterior segmental vein  ←  superior part of anterior segmental vein
+- Superior phrenic vein  ←  subdivision of superior vena caval tree ×7
+- Superior rectal vein  ←  tributary of inferior mesenteric vein
+- Tributary of middle hepatic vein  ←  tributary of hepatic vein
+- Tributary of plantar venous arch  ←  subdivision of inferior vena caval tree ×4
+
+## BP3D 3.0 meshes (FMA-id files)
+
+- FMA52780 ear
+- FMA52735 occipital bone
+- FMA52734 frontal bone
+- FMA52736 sphenoid bone
+- FMA52740 ethmoid
+- FMA9710 vomer
+- FMA52748 mandible
+- FMA52749 hyoid bone
+- FMA12519 atlas
+- FMA12520 axis
+- FMA12525 seventh cervical vertebra
+- FMA16202 sacrum
+- FMA7486 manubrium
+- FMA7487 body of sternum
+- FMA7488 xiphoid process
+- FMA46768 aponeurosis of epicranius
+- FMA46841 orbicularis oris
+- FMA71442 set of anterior cervical intertransversarii
+- FMA71443 set of posterior cervical intertransversarii
+- FMA71444 set of lateral lumbar intertransversarius muscles
+- FMA23083 thoracic rotator
+- FMA71307 set of interspinales lumborum
+- FMA71308 set of interspinales thoracis
+- FMA71309 set of interspinales cervicis
+- FMA76775 set of medial lumbar intertransversarius muscles
+- FMA9756 external intercostal muscle
+- FMA9757 internal intercostal muscle
+- FMA9758 innermost intercostal muscle
+- FMA13295 diaphragm
+- FMA11336 linea alba
+- FMA46442 tendinous arch of levator ani
+- FMA21930 external anal sphincter
+- FMA7131 esophagus
+- FMA7148 stomach
+- FMA7206 duodenum
+- FMA7207 jejunum
+- FMA7208 ileum
+- FMA14542 appendix
+- FMA76891 mesocolic taenia
+- FMA76892 omental taenia
+- FMA76893 free taenia
+- FMA14544 rectum
+- FMA7197 liver
+- FMA7202 gallbladder
+- FMA10419 pancreatic duct
+- FMA71704 set of nasal cartilages
+- FMA55099 thyroid cartilage
+- FMA7394 trachea
+- FMA7383 middle lobe of lung
+- FMA7333 upper lobe of right lung
+- FMA7337 lower lobe of right lung
+- FMA7370 upper lobe of left lung
+- FMA7371 lower lobe of left lung
+- FMA15900 urinary bladder
+- FMA9600 prostate
+- FMA18247 glans penis
+- FMA19618 corpus cavernosum of penis
+- FMA13889 pituitary gland
+- FMA62033 pineal body
+- FMA7234 tricuspid valve
+- FMA7246 pulmonary valve
+- FMA7260 anterior papillary muscle of right ventricle
+- FMA7261 posterior papillary muscle of right ventricle
+- FMA7262 septal papillary muscle of right ventricle
+- FMA7235 mitral valve
+- FMA7266 posterior papillary muscle of left ventricle
+- FMA3736 ascending aorta
+- FMA3818 marginal branch of right coronary artery
+- FMA71669 set of interventricular septal branches of right coronary artery
+- FMA76994 right posterolateral branch of right coronary artery
+- FMA71670 set of interventricular septal branches of left coronary artery
+- FMA3895 circumflex branch of left coronary artery
+- FMA3768 arch of aorta
+- FMA3784 descending aorta
+- FMA14768 left gastric artery
+- FMA14771 common hepatic artery
+- FMA14773 splenic artery
+- FMA14749 superior mesenteric artery
+- FMA14750 inferior mesenteric artery
+- FMA4706 coronary sinus
+- FMA4707 great cardiac vein
+- FMA76751 set of posterior veins of left ventricle
+- FMA4713 middle cardiac vein
+- FMA71567 set of anterior cardiac veins
+- FMA4720 superior vena cava
+- FMA10951 inferior vena cava
+- FMA14332 superior mesenteric vein
+- FMA14331 splenic vein
+- FMA7196 spleen
+- FMA78497 central canal of spinal cord
+- FMA62004 medulla oblongata
+- FMA67943 pons
+- FMA78469 fourth ventricle
+- FMA83740 interpeduncular fossa
+- FMA62394 peduncle of midbrain
+- FMA78467 cerebral aqueduct
+- FMA67944 cerebellum
+- FMA62032 habenula
+- FMA74877 mammillary body
+- FMA62045 optic chiasm
+- FMA62327 tuber cinereum
+- FMA78454 third ventricle
+- FMA75351 interventricular foramen
+- FMA62072 posterior commissure
+- FMA61975 lamina terminalis
+- FMA61961 anterior commissure
+- FMA86464 corpus callosum
+- FMA61970 commissure of fornix of forebrain
+- FMA61844 septum pellucidum
+- FMA12513 eyeball
+- FMA7163 skin
+- FMA70751 set of head hairs
+- FMA71098 set of eyebrows
+- FMA70754 set of pubic hairs
+- BP24 left costal cartilage
+- BP28 right costal cartilage
+- BP44 humeral head of left extensor carpi ulnaris
+- BP45 humeral head of right extensor carpi ulnaris
+- BP46 ulnar head of left extensor carpi ulnaris
+- BP47 ulnar head of right extensor carpi ulnaris
+- BP49 left superior parietal lobule precuneus
+- BP50 right superior parietal lobule precuneus
+- BP51 orbital gyri straight gyrus
+- FMA10014 ninth thoracic vertebra
+- FMA10037 tenth thoracic vertebra
+- FMA10059 eleventh thoracic vertebra
+- FMA10081 twelfth thoracic vertebra
+- FMA10458 intervertebral disk of first thoracic vertebra
+- FMA12521 third cervical vertebra
+- FMA12522 fourth cervical vertebra
+- FMA12523 fifth cervical vertebra
+- FMA12524 sixth cervical vertebra
+- FMA13072 first lumbar vertebra
+- FMA13073 second lumbar vertebra
+- FMA13074 third lumbar vertebra
+- FMA13075 fourth lumbar vertebra
+- FMA13076 fifth lumbar vertebra
+- FMA13322 right clavicle
+- FMA13323 left clavicle
+- FMA13336 right external oblique
+- FMA13337 left external oblique
+- FMA13346 right sternohyoid
+- FMA13347 left sternohyoid
+- FMA13348 right omohyoid
+- FMA13349 left omohyoid
+- FMA13350 right sternothyroid
+- FMA13351 left sternothyroid
+- FMA13352 right thyrohyoid
+- FMA13353 left thyrohyoid
+- FMA13358 right latissimus dorsi
+- FMA13359 left latissimus dorsi
+- FMA13375 right pectoralis minor
+- FMA13376 left pectoralis minor
+- FMA13377 right rectus abdominis
+- FMA13378 left rectus abdominis
+- FMA13381 right rhomboid major
+- FMA13382 left rhomboid major
+- FMA13383 right rhomboid minor
+- FMA13384 left rhomboid minor
+- FMA13388 right scalenus posterior
+- FMA13389 left scalenus posterior
+- FMA13390 right scalenus medius
+- FMA13391 left scalenus medius
+- FMA13392 right scalenus anterior
+- FMA13393 left scalenus anterior
+- FMA13395 right scapula
+- FMA13396 left scapula
+- FMA13398 right serratus anterior
+- FMA13399 left serratus anterior
+- FMA13403 right serratus posterior superior
+- FMA13404 left serratus posterior superior
+- FMA13405 right serratus posterior inferior
+- FMA13406 left serratus posterior inferior
+- FMA13408 right sternocleidomastoid
+- FMA13409 left sternocleidomastoid
+- FMA13411 left subclavius
+- FMA13412 right subclavius
+- FMA13414 right subscapularis
+- FMA13415 left subscapularis
+- FMA13495 intervertebral disk of second thoracic vertebra
+- FMA13500 intervertebral disk of third thoracic vertebra
+- FMA13501 intervertebral disk of fourth thoracic vertebra
+- FMA13502 intervertebral disk of fifth thoracic vertebra
+- FMA13503 intervertebral disk of sixth thoracic vertebra
+- FMA13504 intervertebral disk of seventh thoracic vertebra
+- FMA13505 intervertebral disk of eighth thoracic vertebra
+- FMA13506 intervertebral disk of ninth thoracic vertebra
+- FMA13507 intervertebral disk of tenth thoracic vertebra
+- FMA13508 intervertebral disk of eleventh thoracic vertebra
+- FMA13509 intervertebral disk of twelfth thoracic vertebra
+- FMA13892 right internal oblique
+- FMA13893 left internal oblique
+- FMA13896 intervertebral disk of third cervical vertebra
+- FMA13897 intervertebral disk of fourth cervical vertebra
+- FMA13898 intervertebral disk of fifth cervical vertebra
+- FMA13899 intervertebral disk of sixth cervical vertebra
+- FMA13900 intervertebral disk of seventh cervical vertebra
+- FMA14335 right renal vein
+- FMA14336 left renal vein
+- FMA14543nsn colon, nsn
+- FMA14752 right renal artery
+- FMA14753 left renal artery
+- FMA14765 right common iliac artery
+- FMA14766 left common iliac artery
+- FMA15571 right ureter
+- FMA15572 left ureter
+- FMA15629 right adrenal gland
+- FMA15630 left adrenal gland
+- FMA16033 intervertebral disk of first lumbar vertebra
+- FMA16034 intervertebral disk of second lumbar vertebra
+- FMA16035 intervertebral disk of third lumbar vertebra
+- FMA16036 intervertebral disk of fourth lumbar vertebra
+- FMA16037 intervertebral disk of fifth lumbar vertebra
+- FMA16586 right hip bone
+- FMA16587 left hip bone
+- FMA18256 right epididymis
+- FMA18257 left epididymis
+- FMA18806 right external iliac artery
+- FMA18807 left external iliac artery
+- FMA18809 right internal iliac artery
+- FMA18810 left internal iliac artery
+- FMA18885 right external iliac vein
+- FMA18886 left external iliac vein
+- FMA18887 right internal iliac vein
+- FMA18888 left internal iliac vein
+- FMA19235 right deferent duct
+- FMA19236 left deferent duct
+- FMA19387 right seminal vesicle
+- FMA19388 left seminal vesicle
+- FMA19617nsn corpus spongiosum of penis, nsn
+- FMA19667 urethra
+- FMA21387 right common iliac vein
+- FMA21388 left common iliac vein
+- FMA21964 right inguinal ligament
+- FMA21965 left inguinal ligament
+- FMA22322 right iliacus
+- FMA22323 left iliacus
+- FMA22324 right obturator internus
+- FMA22325 left obturator internus
+- FMA22326 right obturator externus
+- FMA22327 left obturator externus
+- FMA22328 right gluteus maximus
+- FMA22329 left gluteus maximus
+- FMA22330 right gluteus medius
+- FMA22331 left gluteus medius
+- FMA22332 right gluteus minimus
+- FMA22333 left gluteus minimus
+- FMA22334 right gemellus superior
+- FMA22335 left gemellus superior
+- FMA22336 right gemellus inferior
+- FMA22337 left gemellus inferior
+- FMA22338 right quadratus femoris
+- FMA22339 left quadratus femoris
+- FMA22340 right piriformis
+- FMA22341 left piriformis
+- FMA22342 right psoas major
+- FMA22343 left psoas major
+- FMA22344 right transversus abdominis
+- FMA22345 left transversus abdominis
+- FMA22346 right pyramidalis
+- FMA22347 left pyramidalis
+- FMA22348 right quadratus lumborum
+- FMA22349 left quadratus lumborum
+- FMA22354 right sartorius
+- FMA22355 left sartorius
+- FMA22358 right semitendinosus
+- FMA22359 left semitendinosus
+- FMA22425 right tensor fasciae latae
+- FMA22426 left tensor fasciae latae
+- FMA22448 right semimembranosus
+- FMA22449 left semimembranosus
+- FMA22450 right pectineus
+- FMA22451 left pectineus
+- FMA22452 right adductor brevis
+- FMA22454 left adductor brevis
+- FMA22456 right adductor longus
+- FMA22457 left adductor longus
+- FMA22459 right adductor magnus
+- FMA22460 left adductor magnus
+- FMA22544 right tibialis anterior
+- FMA22545 left tibialis anterior
+- FMA22546 right extensor hallucis longus
+- FMA22547 left extensor hallucis longus
+- FMA22548 right extensor digitorum longus
+- FMA22549 left extensor digitorum longus
+- FMA22550 right fibularis tertius
+- FMA22551 left fibularis tertius
+- FMA22552 right fibularis longus
+- FMA22553 left fibularis longus
+- FMA22554 right fibularis brevis
+- FMA22555 left fibularis brevis
+- FMA22558 right soleus
+- FMA22559 left soleus
+- FMA22560 right plantaris
+- FMA22561 left plantaris
+- FMA22591 right popliteus
+- FMA22592 left popliteus
+- FMA22726 right splenius cervicis
+- FMA22727 left splenius cervicis
+- FMA22728 right splenius capitis
+- FMA22729 left splenius capitis
+- FMA22740 right iliocostalis lumborum
+- FMA22741 left iliocostalis lumborum
+- FMA22742 right iliocostalis thoracis
+- FMA22743 left iliocostalis thoracis
+- FMA22744 right iliocostalis cervicis
+- FMA22745 left iliocostalis cervicis
+- FMA22751 right longissimus thoracis
+- FMA22753 left longissimus thoracis
+- FMA22754 right longissimus capitis
+- FMA22756 left longissimus capitis
+- FMA22757 right longissimus cervicis
+- FMA22758 left longissimus cervicis
+- FMA22779 right spinalis thoracis
+- FMA22780 left spinalis thoracis
+- FMA22781 right spinalis cervicis
+- FMA22782 left spinalis cervicis
+- FMA22872 right semispinalis thoracis
+- FMA22873 left semispinalis thoracis
+- FMA22874 right semispinalis cervicis
+- FMA22875 left semispinalis cervicis
+- FMA22876 right semispinalis capitis
+- FMA22877 left semispinalis capitis
+- FMA22878 right multifidus
+- FMA22879 left multifidus
+- FMA23089 right lumbar rotator
+- FMA23090 left lumbar rotator
+- FMA230986 middle phalanx of right little toe
+- FMA230988 middle phalanx of left little toe
+- FMA23130 right humerus
+- FMA23131 left humerus
+- FMA23464 right radius
+- FMA23465 left radius
+- FMA23467 right ulna
+- FMA23468 left ulna
+- FMA23707 interosseous membrane of right forearm
+- FMA23708 interosseous membrane of left forearm
+- FMA23725 right trapezoid
+- FMA23938 middle phalanx of left index finger
+- FMA23940 middle phalanx of left middle finger
+- FMA23942 middle phalanx of left ring finger
+- FMA23944 middle phalanx of left little finger
+- FMA23951 distal phalanx of left thumb
+- FMA23953 distal phalanx of left index finger
+- FMA23955 distal phalanx of left middle finger
+- FMA23957 distal phalanx of left ring finger
+- FMA23959 distal phalanx of left little finger
+- FMA24435 right scaphoid
+- FMA24436 left scaphoid
+- FMA24437 right lunate
+- FMA24438 left lunate
+- FMA24439 right triquetral
+- FMA24440 left triquetral
+- FMA24441 right pisiform
+- FMA24442 left pisiform
+- FMA24443 right trapezium
+- FMA24444 left trapezium
+- FMA24445 left trapezoid
+- FMA24446 right capitate
+- FMA24447 left capitate
+- FMA24448 right hamate
+- FMA24449 left hamate
+- FMA24450 proximal phalanx of right thumb
+- FMA24451 proximal phalanx of right index finger
+- FMA24452 proximal phalanx of right middle finger
+- FMA24453 proximal phalanx of right ring finger
+- FMA24454 proximal phalanx of right little finger
+- FMA24455 middle phalanx of right index finger
+- FMA24456 middle phalanx of right middle finger
+- FMA24457 middle phalanx of right ring finger
+- FMA24458 middle phalanx of right little finger
+- FMA24459 distal phalanx of right thumb
+- FMA24460 distal phalanx of right index finger
+- FMA24461 distal phalanx of right middle finger
+- FMA24462 distal phalanx of right ring finger
+- FMA24463 distal phalanx of right little finger
+- FMA24464 right first metacarpal bone
+- FMA24465 left first metacarpal bone
+- FMA24466 right second metacarpal bone
+- FMA24467 left second metacarpal bone
+- FMA24468 right third metacarpal bone
+- FMA24469 left third metacarpal bone
+- FMA24470 right fourth metacarpal bone
+- FMA24471 left fourth metacarpal bone
+- FMA24472 right fifth metacarpal bone
+- FMA24473 left fifth metacarpal bone
+- FMA24474 right femur
+- FMA24475 left femur
+- FMA24477 right tibia
+- FMA24478 left tibia
+- FMA24480 right fibula
+- FMA24481 left fibula
+- FMA24482 right talus
+- FMA24483 left talus
+- FMA24486 right patella
+- FMA24487 left patella
+- FMA24497 right calcaneus
+- FMA24498 left calcaneus
+- FMA24500 navicular bone of right foot
+- FMA24501 navicular bone of left foot
+- FMA24507 right first metatarsal bone
+- FMA24508 left first metatarsal bone
+- FMA24509 right second metatarsal bone
+- FMA24510 left second metatarsal bone
+- FMA24511 right third metatarsal bone
+- FMA24512 left third metatarsal bone
+- FMA24513 right fourth metatarsal bone
+- FMA24514 left fourth metatarsal bone
+- FMA24515 right fifth metatarsal bone
+- FMA24516 left fifth metatarsal bone
+- FMA24521 right medial cuneiform bone
+- FMA24522 left medial cuneiform bone
+- FMA24523 right intermediate cuneiform bone
+- FMA24524 left intermediate cuneiform bone
+- FMA24525 right lateral cuneiform bone
+- FMA24526 left lateral cuneiform bone
+- FMA24528 right cuboid bone
+- FMA24529 left cuboid bone
+- FMA25058 intervertebral disk of axis
+- FMA258714 right thalamus
+- FMA258716 left thalamus
+- FMA258847 right calcaneal tendon
+- FMA258850 right intermediate tendon
+- FMA264840 left intermediate tendon
+- FMA264844 left calcaneal tendon
+- FMA274027 choroid plexus of right cerebral hemisphere
+- FMA274029 choroid plexus of left cerebral hemisphere
+- FMA32530 right rectus capitis posterior major
+- FMA32531 left rectus capitis posterior major
+- FMA32532 right rectus capitis posterior minor
+- FMA32533 left rectus capitis posterior minor
+- FMA32534 right obliquus capitis superior
+- FMA32535 left obliquus capitis superior
+- FMA32536 right obliquus capitis inferior
+- FMA32537 left obliquus capitis inferior
+- FMA32540 right levator scapulae
+- FMA32541 left levator scapulae
+- FMA32544 right supraspinatus
+- FMA32545 left supraspinatus
+- FMA32547 right infraspinatus muscle
+- FMA32548 left infraspinatus muscle
+- FMA32551 right teres major
+- FMA32552 left teres major
+- FMA32553 right teres minor
+- FMA32554 left teres minor
+- FMA32634 proximal phalanx of right second toe
+- FMA32635 proximal phalanx of left second toe
+- FMA32636 proximal phalanx of right third toe
+- FMA32637 proximal phalanx of left third toe
+- FMA32638 proximal phalanx of right fourth toe
+- FMA32639 proximal phalanx of left fourth toe
+- FMA32640 proximal phalanx of right little toe
+- FMA32641 proximal phalanx of left little toe
+- FMA32642 middle phalanx of right second toe
+- FMA32643 middle phalanx of left second toe
+- FMA32644 middle phalanx of right third toe
+- FMA32645 middle phalanx of left third toe
+- FMA32646 middle phalanx of right fourth toe
+- FMA32647 middle phalanx of left fourth toe
+- FMA32650 distal phalanx of right big toe
+- FMA32651 distal phalanx of left big toe
+- FMA32652 distal phalanx of right second toe
+- FMA32653 distal phalanx of left second toe
+- FMA32654 distal phalanx of right third toe
+- FMA32655 distal phalanx of left third toe
+- FMA32656 distal phalanx of right fourth toe
+- FMA32657 distal phalanx of left fourth toe
+- FMA32658 distal phalanx of right little toe
+- FMA32659 distal phalanx of left little toe
+- FMA33581 ascending part of right trapezius
+- FMA33583 ascending part of left trapezius
+- FMA33584 transverse part of right trapezius
+- FMA33585 transverse part of left trapezius
+- FMA33586 descending part of right trapezius
+- FMA33587 descending part of left trapezius
+- FMA34680 clavicular part of right deltoid
+- FMA34681 clavicular part of left deltoid
+- FMA34682 acromial part of right deltoid
+- FMA34683 acromial part of left deltoid
+- FMA34684 spinal part of right deltoid
+- FMA34685 spinal part of left deltoid
+- FMA34690 clavicular part of right pectoralis major
+- FMA34691 clavicular part of left pectoralis major
+- FMA35192 interosseous membrane of right leg
+- FMA35193 interosseous membrane of left leg
+- FMA37386 right abductor pollicis brevis
+- FMA37387 left abductor pollicis brevis
+- FMA37390 right opponens pollicis
+- FMA37391 left opponens pollicis
+- FMA37396 abductor digiti minimi of right hand
+- FMA37397 abductor digiti minimi of left hand
+- FMA37398 flexor digiti minimi brevis of right hand
+- FMA37399 flexor digiti minimi brevis of left hand
+- FMA37400 opponens digiti minimi of right hand
+- FMA37401 opponens digiti minimi of left hand
+- FMA37459 right abductor hallucis
+- FMA37460 left abductor hallucis
+- FMA37461 right flexor digitorum brevis
+- FMA37462 left flexor digitorum brevis
+- FMA37463 abductor digiti minimi of right foot
+- FMA37464 abductor digiti minimi of left foot
+- FMA37465 right flexor accessorius
+- FMA37466 left flexor accessorius
+- FMA37471 flexor digiti minimi brevis of right foot
+- FMA37472 flexor digiti minimi brevis of left foot
+- FMA37483 fourth lumbrical of right foot
+- FMA37484 fourth lumbrical of left foot
+- FMA37485 third lumbrical of right foot
+- FMA37486 third lumbrical of left foot
+- FMA37665 right coracobrachialis
+- FMA37666 left coracobrachialis
+- FMA37668 right brachialis
+- FMA37669 left brachialis
+- FMA37684 short head of right biceps brachii
+- FMA37685 short head of left biceps brachii
+- FMA37686 long head of right biceps brachii
+- FMA37687 long head of left biceps brachii
+- FMA37695 medial head of right triceps brachii
+- FMA37696 medial head of left triceps brachii
+- FMA37697 lateral head of right triceps brachii
+- FMA37698 lateral head of left triceps brachii
+- FMA37699 long head of right triceps brachii
+- FMA37700 long head of left triceps brachii
+- FMA37705 right anconeus
+- FMA37706 left anconeus
+- FMA37717 first lumbrical of right foot
+- FMA37718 first lumbrical of left foot
+- FMA37719 second lumbrical of right foot
+- FMA37720 second lumbrical of left foot
+- FMA37741 third plantar interosseous of right foot
+- FMA37742 third plantar interosseous of left foot
+- FMA37743 second plantar interosseous of right foot
+- FMA37744 second plantar interosseous of left foot
+- FMA37745 first plantar interosseous of right foot
+- FMA37746 first plantar interosseous of left foot
+- FMA3802 trunk of right coronary artery
+- FMA3840nsn posterior interventricular branch of right coronary artery, nsn
+- FMA38454 right pronator quadratus
+- FMA38455 left pronator quadratus
+- FMA38460 right flexor carpi radialis
+- FMA38461 left flexor carpi radialis
+- FMA38463 right palmaris longus
+- FMA38464 left palmaris longus
+- FMA38479 right flexor digitorum profundus
+- FMA38480 left flexor digitorum profundus
+- FMA38482 right flexor pollicis longus
+- FMA38484 left flexor pollicis longus
+- FMA38486 right brachioradialis
+- FMA38487 left brachioradialis
+- FMA38495 right extensor carpi radialis longus
+- FMA38496 left extensor carpi radialis longus
+- FMA38498 right extensor carpi radialis brevis
+- FMA38499 left extensor carpi radialis brevis
+- FMA38501 right extensor digitorum
+- FMA38502 left extensor digitorum
+- FMA38504 right extensor digiti minimi
+- FMA38505 left extensor digiti minimi
+- FMA38513 right supinator
+- FMA38514 left supinator
+- FMA38516 right abductor pollicis longus
+- FMA38517 left abductor pollicis longus
+- FMA38519 right extensor pollicis brevis
+- FMA38520 left extensor pollicis brevis
+- FMA38522 right extensor pollicis longus
+- FMA38523 left extensor pollicis longus
+- FMA38525 right extensor indicis
+- FMA38526 left extensor indicis
+- FMA38560 humeral head of right pronator teres
+- FMA38561 humeral head of left pronator teres
+- FMA38562 ulnar head of right pronator teres
+- FMA38563 ulnar head of left pronator teres
+- FMA38617 humeral head of right flexor carpi ulnaris
+- FMA38618 humeral head of left flexor carpi ulnaris
+- FMA38619 ulnar head of right flexor carpi ulnaris
+- FMA38620 ulnar head of left flexor carpi ulnaris
+- FMA3862nsn anterior interventricular branch of left coronary artery, nsn
+- FMA38638 humeroulnar head of right flexor digitorum superficialis
+- FMA38639 humeroulnar head of left flexor digitorum superficialis
+- FMA38640 radial head of right flexor digitorum superficialis
+- FMA38641 radial head of left flexor digitorum superficialis
+- FMA38928 right rectus femoris
+- FMA38929 left rectus femoris
+- FMA38930 right vastus lateralis
+- FMA38931 left vastus lateralis
+- FMA38932 right vastus medialis
+- FMA38933 left vastus medialis
+- FMA38934 right vastus intermedius
+- FMA38935 left vastus intermedius
+- FMA3932nsn brachiocephalic artery, nsn
+- FMA3941 right common carotid artery
+- FMA3953 right subclavian artery
+- FMA40120 flexor retinaculum of right wrist
+- FMA40121 flexor retinaculum of left wrist
+- FMA4058 left common carotid artery
+- FMA42398 set of lumbricals of right hand
+- FMA42399 set of lumbricals of left hand
+- FMA42402 set of palmar interossei of right hand
+- FMA42403 set of palmar interossei of left hand
+- FMA42404 set of dorsal interossei of right hand
+- FMA42405 set of dorsal interossei of left hand
+- FMA43253 proximal phalanx of right big toe
+- FMA43254 proximal phalanx of left big toe
+- FMA43883 right gracilis
+- FMA43884 left gracilis
+- FMA43886 right adductor minimus
+- FMA43887 left adductor minimus
+- FMA44249 right long plantar ligament
+- FMA44250 left long plantar ligament
+- FMA45097 sesamoid bone of right foot
+- FMA45098 sesamoid bone of left foot
+- FMA45739 right platysma
+- FMA45740 left platysma
+- FMA45826 right stylohyoid
+- FMA45827 left stylohyoid
+- FMA45854 right pubococcygeus
+- FMA45855 left pubococcygeus
+- FMA45856 right puborectalis
+- FMA45857 left puborectalis
+- FMA45858 right iliococcygeus
+- FMA45859 left iliococcygeus
+- FMA45874 abdominal part of right pectoralis major
+- FMA45875 abdominal part of left pectoralis major
+- FMA45888 long head of right biceps femoris
+- FMA45889 long head of left biceps femoris
+- FMA45891 short head of right biceps femoris
+- FMA45892 short head of left biceps femoris
+- FMA45957 medial head of right gastrocnemius
+- FMA45958 medial head of left gastrocnemius
+- FMA45960 lateral head of right gastrocnemius
+- FMA45961 lateral head of left gastrocnemius
+- FMA45971 medial head of right flexor hallucis brevis
+- FMA45972 medial head of left flexor hallucis brevis
+- FMA45973 lateral head of right flexor hallucis brevis
+- FMA45974 lateral head of left flexor hallucis brevis
+- FMA46018 oblique head of right adductor hallucis
+- FMA46019 oblique head of left adductor hallucis
+- FMA46020 transverse head of right adductor hallucis
+- FMA46021 transverse head of left adductor hallucis
+- FMA46110 deep head of right flexor pollicis brevis
+- FMA46111 deep head of left flexor pollicis brevis
+- FMA46121 oblique head of right adductor pollicis
+- FMA46122 oblique head of left adductor pollicis
+- FMA46123 transverse head of right adductor pollicis
+- FMA46124 transverse head of left adductor pollicis
+- FMA46283 superior oblique part of right longus colli
+- FMA46284 superior oblique part of left longus colli
+- FMA46285 vertical intermediate part of right longus colli
+- FMA46286 vertical intermediate part of left longus colli
+- FMA46287 inferior oblique part of right longus colli
+- FMA46288 inferior oblique part of left longus colli
+- FMA46304 anterior belly of right digastric
+- FMA46305 anterior belly of left digastric
+- FMA46306 posterior belly of right digastric
+- FMA46307 posterior belly of left digastric
+- FMA46309 right longus capitis
+- FMA46310 left longus capitis
+- FMA46313 right rectus capitis anterior
+- FMA46314 left rectus capitis anterior
+- FMA46317 right rectus capitis lateralis
+- FMA46318 left rectus capitis lateralis
+- FMA46321 right mylohyoid
+- FMA46322 left mylohyoid
+- FMA46326 right geniohyoid
+- FMA46327 left geniohyoid
+- FMA46443 right coccygeus
+- FMA46444 left coccygeus
+- FMA46759 right frontalis
+- FMA46760 left frontalis
+- FMA46761 right occipitalis
+- FMA46762 left occipitalis
+- FMA46763 right temporoparietalis
+- FMA46764 left temporoparietalis
+- FMA46782 orbital part of right orbicularis oculi
+- FMA46783 orbital part of left orbicularis oculi
+- FMA46785 palpebral part of right orbicularis oculi
+- FMA46786 palpebral part of left orbicularis oculi
+- FMA46796 right corrugator supercilii
+- FMA46797 left corrugator supercilii
+- FMA46803 right levator labii superioris alaeque nasi
+- FMA46804 left levator labii superioris alaeque nasi
+- FMA46806 right levator labii superioris
+- FMA46807 left levator labii superioris
+- FMA46812 right zygomaticus major
+- FMA46813 left zygomaticus major
+- FMA46814 right zygomaticus minor
+- FMA46815 left zygomaticus minor
+- FMA46817 right depressor labii inferioris
+- FMA46818 left depressor labii inferioris
+- FMA46823 right levator anguli oris
+- FMA46824 left levator anguli oris
+- FMA46826 right mentalis
+- FMA46827 left mentalis
+- FMA46829 right depressor anguli oris
+- FMA46830 left depressor anguli oris
+- FMA46835 right buccinator
+- FMA46836 left buccinator
+- FMA46839 right risorius
+- FMA46840 left risorius
+- FMA4685 stem of left coronary artery
+- FMA4694 left subclavian artery
+- FMA4751 right brachiocephalic vein
+- FMA4754 right internal jugular vein
+- FMA4755 right subclavian vein
+- FMA4761 left brachiocephalic vein
+- FMA4762 left internal jugular vein
+- FMA4763 left subclavian vein
+- FMA49001 superficial part of right masseter
+- FMA49002 superficial part of left masseter
+- FMA49004 deep part of right masseter
+- FMA49005 deep part of left masseter
+- FMA49007 right temporalis
+- FMA49008 left temporalis
+- FMA49012 right medial pterygoid
+- FMA49013 left medial pterygoid
+- FMA49022 lower head of right lateral pterygoid
+- FMA49023 lower head of left lateral pterygoid
+- FMA49024 upper head of right lateral pterygoid
+- FMA49025 upper head of left lateral pterygoid
+- FMA50737 celiac artery
+- FMA50875 right optic nerve
+- FMA50878 left optic nerve
+- FMA51142 right extensor digitorum brevis
+- FMA51143 left extensor digitorum brevis
+- FMA51144 right extensor hallucis brevis
+- FMA51145 left extensor hallucis brevis
+- FMA52738 right temporal bone
+- FMA52739 left temporal bone
+- FMA52788 right parietal bone
+- FMA52789 left parietal bone
+- FMA52892 right zygomatic bone
+- FMA52893 left zygomatic bone
+- FMA53645 right lacrimal bone
+- FMA53646 left lacrimal bone
+- FMA53647 right nasal bone
+- FMA53648 left nasal bone
+- FMA53649 right maxilla
+- FMA53650 left maxilla
+- FMA53655 right palatine bone
+- FMA53656 left palatine bone
+- FMA54737 right inferior nasal concha
+- FMA54738 left inferior nasal concha
+- FMA55606 right nasalis
+- FMA55607 left nasalis
+- FMA55608 right depressor septi nasi
+- FMA55609 left depressor septi nasi
+- FMA55610 right procerus
+- FMA55611 left procerus
+- FMA55680 right upper lateral secondary incisor tooth
+- FMA55681 right upper central secondary incisor tooth
+- FMA55682 left upper central secondary incisor tooth
+- FMA55683 left upper lateral secondary incisor tooth
+- FMA55686 right lower secondary canine tooth
+- FMA55687 left lower secondary canine tooth
+- FMA55688 right upper second secondary premolar tooth
+- FMA55689 right upper first secondary premolar tooth
+- FMA55690 left upper first secondary premolar tooth
+- FMA55691 left upper second secondary premolar tooth
+- FMA55692 left lower second secondary premolar tooth
+- FMA55693 left lower first secondary premolar tooth
+- FMA55694 right lower first secondary premolar tooth
+- FMA55695 right lower second secondary premolar tooth
+- FMA55697 right upper second secondary molar tooth
+- FMA55698 right upper first secondary molar tooth
+- FMA55699 left upper first secondary molar tooth
+- FMA55700 left upper second secondary molar tooth
+- FMA55703 left lower second secondary molar tooth
+- FMA55704 left lower first secondary molar tooth
+- FMA55705 right lower first secondary molar tooth
+- FMA55706 right lower second secondary molar tooth
+- FMA55798 right upper secondary canine tooth
+- FMA55799 left upper secondary canine tooth
+- FMA57140 right lower lateral secondary incisor tooth
+- FMA57141 left lower lateral secondary incisor tooth
+- FMA57142 right lower central secondary incisor tooth
+- FMA57143 left lower central secondary incisor tooth
+- FMA58776 right iliotibial tract
+- FMA58777 left iliotibial tract
+- FMA59763 gingiva of upper jaw
+- FMA59764 gingiva of lower jaw
+- FMA59815nsn labial part of mouth, nsn
+- FMA61822 white matter structure of cerebral hemisphere
+- FMA61993nsn midbrain, nsn
+- FMA62008nsn hypothalamus, nsn
+- FMA62382 right optic tract
+- FMA65014 right flexor hallucis longus
+- FMA65015 left flexor hallucis longus
+- FMA65016 right flexor digitorum longus
+- FMA65017 left flexor digitorum longus
+- FMA65018 right tibialis posterior
+- FMA65019 left tibialis posterior
+- FMA65198 superficial head of right flexor pollicis brevis
+- FMA65199 superficial head of left flexor pollicis brevis
+- FMA65470 proximal phalanx of left thumb
+- FMA66326 pulmonary artery
+- FMA66643 pulmonary vein
+- FMA66791 proximal phalanx of left little finger
+- FMA67936 left optic tract
+- FMA71194 right lobe of thymus
+- FMA71195 left lobe of thymus
+- FMA71908 proximal phalanx of left middle finger
+- FMA71915 proximal phalanx of left index finger
+- FMA71916 proximal phalanx of left ring finger
+- FMA7198nsn pancreas, nsn
+- FMA7204 right kidney
+- FMA7205 left kidney
+- FMA7211 right testis
+- FMA7212 left testis
+- FMA72653 right superior frontal gyrus
+- FMA72654 left superior frontal gyrus
+- FMA72655 right middle frontal gyrus
+- FMA72656 left middle frontal gyrus
+- FMA72661 right precentral gyrus
+- FMA72662 left precentral gyrus
+- FMA72665 right postcentral gyrus
+- FMA72666 left postcentral gyrus
+- FMA72667 right supramarginal gyrus
+- FMA72668 left supramarginal gyrus
+- FMA72669 right angular gyrus
+- FMA72670 left angular gyrus
+- FMA72685 right middle temporal gyrus
+- FMA72686 left middle temporal gyrus
+- FMA72687 right inferior temporal gyrus
+- FMA72688 left inferior temporal gyrus
+- FMA72689 right fusiform gyrus
+- FMA72690 left fusiform gyrus
+- FMA72701 right accessory short gyrus
+- FMA72702 left accessory short gyrus
+- FMA72705 right parahippocampal gyrus
+- FMA72706 left parahippocampal gyrus
+- FMA72713 right hippocampus
+- FMA72714 left hippocampus
+- FMA72717 right cingulate gyrus
+- FMA72718 left cingulate gyrus
+- FMA7274 wall of heart
+- FMA72800 anterior part of right superior temporal gyrus
+- FMA72801 anterior part of left superior temporal gyrus
+- FMA72804 posterior part of right superior temporal gyrus
+- FMA72805 posterior part of left superior temporal gyrus
+- FMA72826 right caudate nucleus
+- FMA72827 left caudate nucleus
+- FMA72828 right putamen
+- FMA72829 left putamen
+- FMA72830 right globus pallidus
+- FMA72831 left globus pallidus
+- FMA72832 right amygdala
+- FMA72833 left amygdala
+- FMA72908 anterior limb of right internal capsule
+- FMA72909 anterior limb of left internal capsule
+- FMA72924 right fornix of forebrain
+- FMA72925 left fornix of forebrain
+- FMA72939 right stria terminalis
+- FMA72940 left stria terminalis
+- FMA72975 right occipital lobe
+- FMA72976 left occipital lobe
+- FMA72977 right insula
+- FMA72978 left insula
+- FMA73303 right lateral geniculate body
+- FMA73304 left lateral geniculate body
+- FMA73309 right medial geniculate body
+- FMA73310 left medial geniculate body
+- FMA73413 right stria medullaris of thalamus
+- FMA73414 left stria medullaris of thalamus
+- FMA73422 right superior colliculus
+- FMA73423 left superior colliculus
+- FMA73434 right inferior colliculus
+- FMA73435 left inferior colliculus
+- FMA73461 brachium of right superior colliculus
+- FMA73462 brachium of left superior colliculus
+- FMA73463 brachium of right inferior colliculus
+- FMA73464 brachium of left inferior colliculus
+- FMA74075 set of right levatores costarum longi
+- FMA74076 set of left levatores costarum longi
+- FMA74077 set of right levatores costarum breves
+- FMA74078 set of left levatores costarum breves
+- FMA7409 bronchus
+- FMA74140 set of dorsal interossei of right foot
+- FMA74141 set of dorsal interossei of left foot
+- FMA78449 right lateral ventricle
+- FMA78450 left lateral ventricle
+- FMA7857 right first rib
+- FMA7875 right first costal cartilage
+- FMA7882 right second rib
+- FMA7886 right second costal cartilage
+- FMA7909 right third rib
+- FMA7913 right third costal cartilage
+- FMA7957 right fourth rib
+- FMA7976 right fourth costal cartilage
+- FMA7987 left first rib
+- FMA79979 sternocostal part of right pectoralis major
+- FMA79980 sternocostal part of left pectoralis major
+- FMA8005 left first costal cartilage
+- FMA8012 left second rib
+- FMA8031 left second costal cartilage
+- FMA8039 left third rib
+- FMA8058 left third costal cartilage
+- FMA8066 right fifth rib
+- FMA8070 right fifth costal cartilage
+- FMA8093 left fifth rib
+- FMA8112 left fifth costal cartilage
+- FMA8148 left fourth rib
+- FMA8167 left fourth costal cartilage
+- FMA8175 right sixth rib
+- FMA81752 right cervical rotator
+- FMA81753 left cervical rotator
+- FMA8194 right sixth costal cartilage
+- FMA8202 left sixth rib
+- FMA8221 left sixth costal cartilage
+- FMA8229 right seventh rib
+- FMA8248 right seventh costal cartilage
+- FMA8256 left seventh rib
+- FMA8275 left seventh costal cartilage
+- FMA8283 right eighth rib
+- FMA8310 left eighth rib
+- FMA8364 right ninth rib
+- FMA8391 left ninth rib
+- FMA8445 right tenth rib
+- FMA8472 left tenth rib
+- FMA8531 right eleventh rib
+- FMA8532 left eleventh rib
+- FMA8533 right twelfth rib
+- FMA8534 left twelfth rib
+- FMA86034 opponens digiti minimi of right foot
+- FMA86035 opponens digiti minimi of left foot
+- FMA9165 first thoracic vertebra
+- FMA9187 second thoracic vertebra
+- FMA9209 third thoracic vertebra
+- FMA9248 fourth thoracic vertebra
+- FMA9352nsn papillary muscle of left ventricle, nsn
+- FMA9761 right transversus thoracis
+- FMA9762 left transversus thoracis
+- FMA9922 fifth thoracic vertebra
+- FMA9945 sixth thoracic vertebra
+- FMA9968 seventh thoracic vertebra
+- FMA9991 eighth thoracic vertebra

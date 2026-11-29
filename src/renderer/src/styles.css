@@ -115,3 +115,4 @@ table.contrast th { text-align: left; color: var(--muted); font-weight: 600; pad
 table.contrast td { padding: 6px; vertical-align: top; border-top: 1px solid var(--line); }
 table.contrast td.ca { border-left: 3px solid #ffc93c; } table.contrast td.cb { border-left: 3px solid var(--accent); }
 .lesson-card .feedback { font-size: 14px; }
+.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 2px; vertical-align: baseline; border: 1px solid #0005; }

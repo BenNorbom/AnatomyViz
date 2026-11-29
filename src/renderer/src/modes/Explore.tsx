@@ -3,16 +3,23 @@ import { CURRICULUM } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
 import { MESHES, STRUCTURES, STRUCTURE_LIST, meshesOf, sourceNote } from '../data/catalog'
 import { useApp } from '../state/store'
+import { NOT_MODELLED, SYSTEMS, SYSTEM_BY_ID, type System } from '@shared/systems'
 import { FactsCard } from '../ui/FactsCard'
 
 export function Explore() {
   const viewer = useRef<ViewerHandle>(null)
-  const [showBones, setShowBones] = useState(true)
-  const [showMuscles, setShowMuscles] = useState(true)
+  const [shown, setShown] = useState<Set<System>>(() => new Set(SYSTEMS.filter((x) => x.defaultVisible).map((x) => x.id)))
+  const toggle = (sys: System, on = !shown.has(sys)) => {
+    const n = new Set(shown)
+    if (on) n.add(sys)
+    else n.delete(sys)
+    setShown(n)
+  }
   const [xray, setXray] = useState(false)
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [isolated, setIsolated] = useState<Set<string> | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
+  const [seeThrough, setSeeThrough] = useState(false) // selected structure hidden from every view
   const [query, setQuery] = useState('')
   const [unit, setUnit] = useState<string>('all')
   const notes = useApp((s) => s.progress.notes)
@@ -29,16 +36,20 @@ export function Explore() {
       const sid = info.structureId
       if (hidden.has(sid)) return 'hidden'
       if (isolated && !isolated.has(sid)) return 'hidden'
-      if (info.system === 'bone' && !showBones) return 'hidden'
-      if (info.system === 'muscle' && !showMuscles) return 'hidden'
+      if (!shown.has(info.system) && sid !== selected) return 'hidden'
       if (sid === selected) return 'select'
+      if (seeThrough) return 'ghost'
       if (unitIds && !unitIds.has(sid)) return info.system === 'bone' ? 'dim' : 'ghost'
-      if (xray && info.system === 'muscle') return 'ghost'
+      if (xray && SYSTEM_BY_ID[info.system].xrayGhost) return 'ghost'
       return 'normal'
     },
-    [hidden, isolated, showBones, showMuscles, selected, unitIds, xray]
+    [hidden, isolated, shown, selected, unitIds, xray, seeThrough]
   )
-  const styleKey = [hidden.size, isolated?.size ?? -1, showBones, showMuscles, selected, unit, xray].join('|')
+  const shownKey = [...shown].sort().join(',')
+  const styleKey = [hidden.size, isolated?.size ?? -1, shownKey, selected, unit, xray, seeThrough].join('|')
+  // load every system that has been shown (or holds the selected structure)
+  const systems = useMemo(() => [...new Set([...shown, ...(selected ? [STRUCTURES[selected].system] : [])])], [shownKey, selected]) // eslint-disable-line react-hooks/exhaustive-deps
+  const deepShown = [...shown].some((x) => x !== 'bone' && x !== 'muscle')
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -46,9 +57,28 @@ export function Explore() {
     return q ? list.filter((s) => s.name.toLowerCase().includes(q) || s.synonyms.some((x) => x.toLowerCase().includes(q))) : list
   }, [query, unitIds])
 
+  const flight = useRef(0)
   const select = (id: string | null, fly = false) => {
     setSelected(id)
-    if (id && fly) viewer.current?.focus(meshesOf(id, 'right').length ? meshesOf(id, 'right') : meshesOf(id), 'anterior', true, 2.4)
+    setSeeThrough(false)
+    if (!id || !fly) return
+    if (!shown.has(STRUCTURES[id].system)) toggle(STRUCTURES[id].system, true)
+    const files = meshesOf(id, 'right').length ? meshesOf(id, 'right') : meshesOf(id)
+    const token = ++flight.current
+    const run = async () => {
+      const v = viewer.current
+      if (!v) return
+      // wait for its bundle and the new styling, then fly to a view where it is actually visible;
+      // a structure no standard view can see (e.g. cerebellum inside the skull) gets everything else see-through
+      await v.whenReady()
+      await new Promise((r) => setTimeout(r, 60))
+      if (token !== flight.current) return
+      const best = v.mostExposedView(files, 2.4)
+      const enclosed = best.exposed < 0.15
+      if (enclosed) setSeeThrough(true)
+      await v.focus(files, enclosed ? 'anterior' : best.view, true, 2.4)
+    }
+    run()
   }
   const s = selected ? STRUCTURES[selected] : null
 
@@ -56,17 +86,23 @@ export function Explore() {
     <div className="workspace">
       <div className="side">
         <h2>Explore</h2>
-        <div className="row">
-          <button className={showBones ? 'active' : ''} onClick={() => setShowBones(!showBones)}>
-            Bones
-          </button>
-          <button className={showMuscles ? 'active' : ''} onClick={() => setShowMuscles(!showMuscles)}>
-            Muscles
-          </button>
-          <button className={xray ? 'active' : ''} onClick={() => setXray(!xray)} title="See-through muscles">
+        <div className="row" style={{ flexWrap: 'wrap', gap: 4 }}>
+          {SYSTEMS.map((x) => (
+            <button key={x.id} className={'small ' + (shown.has(x.id) ? 'active' : '')} onClick={() => toggle(x.id)} title={'Show/hide ' + x.label.toLowerCase()}>
+              <span className="swatch" style={{ background: x.color }} /> {x.label}
+            </button>
+          ))}
+          <button className={'small ' + (xray ? 'active' : '')} onClick={() => setXray(!xray)} title="See-through muscles">
             X-ray
           </button>
         </div>
+        {deepShown && shown.has('muscle') && !xray && <div className="small muted">Tip: turn on X-ray (or hide muscles) to see the deeper systems.</div>}
+        {seeThrough && s && <div className="small muted">{s.name} is enclosed by other structures, so everything else is shown see-through.</div>}
+        {NOT_MODELLED.filter((n) => shown.has(n.system)).map((n) => (
+          <div key={n.system} className="small muted" title={n.names.join(', ')}>
+            Not yet modelled: {n.names.slice(0, 6).join(', ')}{n.names.length > 6 ? '…' : ''}. {n.note}
+          </div>
+        ))}
         <select value={unit} onChange={(e) => setUnit(e.target.value)}>
           <option value="all">All regions</option>
           {CURRICULUM.map((u) => (
@@ -81,7 +117,7 @@ export function Explore() {
           <div className="card col">
             <h3 style={{ margin: 0 }}>{s.name}</h3>
             <div className="muted small">
-              {s.system === 'bone' ? 'Bone' : 'Muscle'} · FMA {s.concepts.join(', ')}
+              {SYSTEM_BY_ID[s.system].singular} · FMA {s.concepts.join(', ')}
             </div>
             {s.parts.length > 0 && <div className="small">Parts in this model: {s.parts.join(', ')}</div>}
             {s.synonyms.length > 0 && <div className="small muted">Also called: {s.synonyms.join(', ')}</div>}
@@ -108,7 +144,7 @@ export function Explore() {
         )}
       </div>
       <div className="stage">
-        <Viewer ref={viewer} styleFn={styleFn} styleKey={styleKey} onPick={(f) => select(f ? MESHES[f].structureId : null)} onHover={emitHover} />
+        <Viewer ref={viewer} systems={systems} styleFn={styleFn} styleKey={styleKey} onPick={(f) => select(f ? MESHES[f].structureId : null)} onHover={emitHover} />
         <div className="toolbar">
           <button onClick={() => viewer.current?.reset()}>Reset view</button>
           <button
@@ -156,7 +192,7 @@ const StructureList = memo(function StructureList({
     <div className="list" style={{ flex: 1, overflowY: 'auto', minHeight: 120 }}>
       {results.map((r) => (
         <button key={r.id} className={selected === r.id ? 'sel' : ''} onClick={() => onSelect(r.id)}>
-          {r.name} <span className="muted small">{r.system}</span>
+          {r.name} <span className="muted small">{SYSTEM_BY_ID[r.system as System]?.singular.toLowerCase() ?? r.system}</span>
         </button>
       ))}
     </div>

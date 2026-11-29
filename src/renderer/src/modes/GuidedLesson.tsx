@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Lesson } from '@shared/curriculum'
 import { FACTS } from '@shared/facts'
+import { STRUCTURE_FACTS, factLabels, fromQuestion } from '@shared/structureFacts'
+import { SYSTEM_BY_ID, type System } from '@shared/systems'
 import { bonesInText } from '@shared/attachmentBones'
 import { planLesson, type Step } from '@shared/lessonPlan'
 import { Viewer, type StyleFn, type StyleMode, type ViewerHandle } from '../viewer/Viewer'
@@ -44,6 +46,10 @@ export function GuidedLesson({
   const nameMode = useApp((s) => s.progress.settings.nameItMode)
   const ids = useMemo(() => lesson.structures.filter((id) => STRUCTURES[id]), [lesson])
   const isBones = ids.every((id) => STRUCTURES[id].system === 'bone')
+  // organs, vessels, nerves, brain, cartilage: shown on a see-through skeleton, muscles hidden
+  const isSoft = ids.every((id) => STRUCTURES[id].system !== 'bone' && STRUCTURES[id].system !== 'muscle')
+  const systems = useMemo(() => [...new Set<System>(['bone', ...ids.map((id) => STRUCTURES[id].system)])], [ids])
+  const kindWord = isSoft ? (new Set(ids.map((id) => STRUCTURES[id].system)).size === 1 ? SYSTEM_BY_ID[STRUCTURES[ids[0]].system].label.toLowerCase() : 'structures') : ''
   const side: Side = lesson.view === 'left' ? 'left' : 'right'
   const filesOf = useCallback((id: string) => (sidesOf(id).includes(side) ? meshesOf(id, side) : meshesOf(id, sidesOf(id)[0])), [side])
   const allFiles = useMemo(() => ids.flatMap((id) => meshesOf(id)), [ids])
@@ -91,11 +97,11 @@ export function GuidedLesson({
       await v.focus(allFiles, lesson.view, false)
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
       const ex = isBones ? {} : v.exposure(Object.fromEntries(ids.map((id) => [id, filesOf(id)])))
-      // muscles: build deepest → most superficial; bones: keep curriculum order
-      const order = isBones ? ids : ids.slice().sort((a, b) => ex[a].exposed - ex[b].exposed || ids.indexOf(b) - ids.indexOf(a))
+      // muscles: build deepest → most superficial; bones and soft structures (vessels run proximal → distal): curriculum order
+      const order = isBones || isSoft ? ids : ids.slice().sort((a, b) => ex[a].exposed - ex[b].exposed || ids.indexOf(b) - ids.indexOf(a))
       if (!alive) return
       setExposure(ex)
-      setSteps(dissectOnly ? [{ kind: 'dissect' }, { kind: 'summary' }] : planLesson(order, { nameOf: nm, hasFacts: (id) => !!FACTS[id] }))
+      setSteps(dissectOnly ? [{ kind: 'dissect' }, { kind: 'summary' }] : planLesson(order, { nameOf: nm, hasFacts: (id) => !!FACTS[id], hasFrom: (id) => !!STRUCTURE_FACTS[id]?.from }))
     })()
     return () => {
       alive = false
@@ -109,9 +115,11 @@ export function GuidedLesson({
       const inLesson = ids.includes(sid)
       if (feedback?.good?.includes(file)) return 'good'
       if (feedback?.bad?.includes(file)) return 'bad'
-      if (!step) return inLesson || info.system === 'bone' ? 'normal' : 'hidden'
+      if (!step) return inLesson ? 'normal' : info.system === 'bone' ? (isSoft ? 'ghost' : 'normal') : 'hidden'
       // bone lessons show bones only — muscles would bury small bones like the carpals
       if (isBones && info.system === 'muscle') return 'hidden'
+      // soft-structure lessons: a see-through skeleton for orientation, everything else hidden
+      if (isSoft && !inLesson) return info.system === 'bone' ? 'ghost' : 'hidden'
 
       const shown = (s: string): boolean => {
         if (step.kind === 'dissect') return inLesson && !removed.has(s)
@@ -221,7 +229,20 @@ export function GuidedLesson({
   }
 
   const mcOptions = useMemo(() => {
-    if (!step || step.kind !== 'check' || !['nerve', 'origin', 'insertion'].includes(step.type)) return []
+    if (!step || step.kind !== 'check' || !['nerve', 'origin', 'insertion', 'from'].includes(step.type)) return []
+    if (step.type === 'from') {
+      // distractors: 'from' answers of the same system (lesson first), e.g. other arteries' parents
+      const sys = STRUCTURES[step.id].system
+      const correct = STRUCTURE_FACTS[step.id].from!
+      const same = (id: string) => STRUCTURES[id]?.system === sys && STRUCTURE_FACTS[id]?.from
+      const pool = [...shuffle(ids.filter((id) => id !== step.id && same(id))), ...shuffle(Object.keys(STRUCTURE_FACTS).filter((id) => same(id)))]
+      const opts: string[] = []
+      for (const id of pool) {
+        const l = STRUCTURE_FACTS[id].from!
+        if (l !== correct && !opts.includes(l) && opts.length < 3) opts.push(l)
+      }
+      return shuffle([correct, ...opts])
+    }
     const get = (id: string) => (step.type === 'nerve' ? nerveLabel(id) : step.type === 'origin' ? FACTS[id].o : FACTS[id].i)
     const correct = get(step.id)
     const pool = [...shuffle(ids.filter((id) => FACTS[id] && id !== step.id)), ...shuffle(Object.keys(FACTS))]
@@ -246,6 +267,14 @@ export function GuidedLesson({
   const submitMC = (label: string) => {
     if (!step || step.kind !== 'check' || feedback) return
     const id = step.id
+    if (step.type === 'from') {
+      const f = STRUCTURE_FACTS[id]
+      const ok = label === f.from
+      record(id, 'facts', ok)
+      const what = factLabels(STRUCTURES[id].system).from ?? 'From'
+      setFeedback({ ok, text: `${ok ? 'Correct.' : 'Not quite.'} ${nm(id)} — ${what}: ${f.from}.${f.to ? ` ${factLabels(STRUCTURES[id].system).to}: ${f.to}.` : ''}`, good: filesOf(id) })
+      return
+    }
     const correct = step.type === 'nerve' ? nerveLabel(id) : step.type === 'origin' ? FACTS[id].o : FACTS[id].i
     const ok = label === correct
     record(id, 'facts', ok)
@@ -288,7 +317,15 @@ export function GuidedLesson({
     w.__lessonStep = () => (step ? { ...step, target } : null)
     w.__nerveAnswer = () => (step?.kind === 'check' && step.type === 'nerve' ? nerveLabel(step.id) : '')
     w.__mcAnswer = () =>
-      step?.kind === 'check' ? (step.type === 'nerve' ? nerveLabel(step.id) : step.type === 'origin' ? FACTS[step.id]?.o : FACTS[step.id]?.i) : ''
+      step?.kind === 'check'
+        ? step.type === 'nerve'
+          ? nerveLabel(step.id)
+          : step.type === 'from'
+            ? STRUCTURE_FACTS[step.id]?.from
+            : step.type === 'origin'
+              ? FACTS[step.id]?.o
+              : FACTS[step.id]?.i
+        : ''
   }, [step, target])
 
   // ---------- rendering ----------
@@ -302,7 +339,7 @@ export function GuidedLesson({
   return (
     <div className="workspace lesson-layout">
       <div className="stage">
-        <Viewer ref={viewer} styleFn={styleFn} styleKey={styleKey} onPick={step?.kind === 'check' && step.type === 'find' ? onPick : undefined} />
+        <Viewer ref={viewer} systems={systems} styleFn={styleFn} styleKey={styleKey} onPick={step?.kind === 'check' && step.type === 'find' ? onPick : undefined} />
         <div className="toolbar">
           <button onClick={onExit}>← Lessons</button>
           <span className="tag">{lesson.title}</span>
@@ -327,7 +364,9 @@ export function GuidedLesson({
             <p>
               {isBones
                 ? `We'll place ${ids.length} bones one at a time, relating each to the ones you already know.`
-                : `We'll build this region up on the skeleton, deepest muscle first. As each muscle appears, its origin bones glow green and its insertion bones glow purple.`}
+                : isSoft
+                  ? `We'll place ${ids.length} ${kindWord} one at a time, on a see-through skeleton so you can always tell where you are.`
+                  : `We'll build this region up on the skeleton, deepest muscle first. As each muscle appears, its origin bones glow green and its insertion bones glow purple.`}
             </p>
             <p className="muted small">Quick checks come every couple of structures, and the lesson ends with a dissection: you name each outermost structure to peel it away.</p>
             {lesson.note && <div className="card small">{lesson.note}</div>}
@@ -350,6 +389,7 @@ export function GuidedLesson({
             {step.type === 'nerve' && <h3>Which nerve supplies the glowing muscle?</h3>}
             {step.type === 'origin' && <h3>Where does the glowing muscle originate?</h3>}
             {step.type === 'insertion' && <h3>Where does the glowing muscle insert?</h3>}
+            {step.type === 'from' && <h3>{fromQuestion(STRUCTURES[step.id].system)}</h3>}
             {step.type === 'name' && (nameMode === 'typed' ? (
               <form
                 className="row"
@@ -372,7 +412,7 @@ export function GuidedLesson({
                 ))}
               </div>
             ))}
-            {['nerve', 'origin', 'insertion'].includes(step.type) && (
+            {['nerve', 'origin', 'insertion', 'from'].includes(step.type) && (
               <div className="col">
                 {mcOptions.map((l) => (
                   <button key={l} className="mc" disabled={answered} onClick={() => submitMC(l)}>
@@ -505,15 +545,37 @@ function IntroduceCard({ id, n, of, known, isBones, exposure, view }: { id: stri
           )}
         </div>
       )}
+      {!f && <StructureFactsList id={id} />}
       {sourceNote(s) && <div className="muted small">{sourceNote(s)}</div>}
     </>
+  )
+}
+
+/** Reviewed facts for organs, vessels, nerves, brain and cartilage (labels depend on the system). */
+export function StructureFactsList({ id }: { id: string }) {
+  const f = STRUCTURE_FACTS[id]
+  if (!f) return null
+  const labels = factLabels(STRUCTURES[id].system)
+  return (
+    <div className="facts">
+      {(Object.keys(labels) as (keyof typeof f)[]).map((k) =>
+        f[k] ? (
+          <div key={k}>
+            <b>{labels[k]}</b> {f[k]}
+          </div>
+        ) : null
+      )}
+    </div>
   )
 }
 
 function ContrastCard({ a, b }: { a: string; b: string }) {
   const A = FACTS[a]
   const B = FACTS[b]
-  const rel = !A && !B ? relationSentence(a, [b]) : null
+  const SA = STRUCTURE_FACTS[a]
+  const SB = STRUCTURE_FACTS[b]
+  const softLabels = SA && SB && STRUCTURES[a].system === STRUCTURES[b].system ? factLabels(STRUCTURES[a].system) : null
+  const rel = !A && !B && !SA && !SB ? relationSentence(a, [b]) : null
   return (
     <>
       <div className="eyebrow">Don't mix these up</div>
@@ -531,6 +593,21 @@ function ContrastCard({ a, b }: { a: string; b: string }) {
                 <td className="cb">{B[k]}</td>
               </tr>
             ))}
+          </tbody>
+        </table>
+      )}
+      {softLabels && (
+        <table className="contrast">
+          <tbody>
+            {(Object.keys(softLabels) as (keyof typeof SA)[])
+              .filter((k) => SA[k] || SB[k])
+              .map((k) => (
+                <tr key={k}>
+                  <th>{softLabels[k]}</th>
+                  <td className="ca">{SA[k] ?? '—'}</td>
+                  <td className="cb">{SB[k] ?? '—'}</td>
+                </tr>
+              ))}
           </tbody>
         </table>
       )}
