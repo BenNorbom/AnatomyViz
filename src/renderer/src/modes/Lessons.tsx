@@ -12,7 +12,7 @@ const PASS = 0.8
 
 export function Lessons({ startLessonId, onStarted }: { startLessonId?: string | null; onStarted?: () => void }) {
   const [active, setActive] = useState<Lesson | null>(null)
-  const [phase, setPhase] = useState<'guided' | 'dissect' | 'tour' | 'drill' | 'pins' | 'result'>('guided')
+  const [phase, setPhase] = useState<'guided' | 'review' | 'dissect' | 'tour' | 'drill' | 'pins' | 'result'>('guided')
   const [result, setResult] = useState<DrillResult | null>(null)
   const progress = useApp((s) => s.progress)
   const completeLesson = useApp((s) => s.completeLesson)
@@ -39,8 +39,8 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
     [active, phase, pool]
   )
 
-  if (active && (phase === 'guided' || phase === 'dissect'))
-    return <GuidedLesson key={active.id + phase} dissectOnly={phase === 'dissect'} lesson={active} onExit={() => setActive(null)} onPins={() => setPhase('pins')} onPractice={() => setPhase('drill')} />
+  if (active && (phase === 'guided' || phase === 'dissect' || phase === 'review'))
+    return <GuidedLesson key={active.id + phase} dissectOnly={phase === 'dissect'} reviewMode={phase === 'review'} lesson={active} onExit={() => setActive(null)} onPins={() => setPhase('pins')} onPractice={() => setPhase('drill')} />
   if (active && phase === 'tour') return <Tour lesson={active} onExit={() => setActive(null)} onPractice={() => setPhase('drill')} />
   if (active && (phase === 'drill' || phase === 'pins'))
     return (
@@ -72,6 +72,7 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
               : `You need ${Math.round(PASS * 100)}% to complete the lesson. Review the tour and try again — your answers still count toward review.`}
           </p>
           <div className="row">
+            <button onClick={() => setPhase('review')}>Review (shuffled)</button>
             <button onClick={() => setPhase('guided')}>Lesson again</button>
             <button onClick={() => setPhase('tour')}>Quick tour</button>
             <button onClick={() => setPhase('drill')}>Practice again</button>
@@ -88,7 +89,7 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
     <div className="page">
       <h1>Lessons</h1>
       <p className="muted">
-        <b>Start</b> builds the region up on the skeleton one structure at a time — origins glow green, insertions purple — with quick checks along the way and a dissection at the end. <b>Dissect</b> jumps straight to peeling the region apart; <b>Practice only</b> is a fast mixed drill. Score 80% in the full lesson to complete it.
+        <b>Start</b> builds the region up on the skeleton one structure at a time — origins glow green, insertions purple — with quick checks along the way and a dissection at the end. <b>Dissect</b> jumps straight to peeling the region apart; <b>Practice only</b> is a fast mixed drill. Score 80% in the full lesson to complete it. Once a lesson is complete, <b>Review</b> skips the build-up and quizzes every structure in a random order; <b>Relearn</b> replays the full lesson.
       </p>
       {CURRICULUM.map((u) => (
         <div key={u.id} style={{ marginTop: 22 }}>
@@ -112,11 +113,22 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
                       className="primary"
                       onClick={() => {
                         setActive(l)
-                        setPhase('guided')
+                        setPhase(done ? 'review' : 'guided')
                       }}
                     >
                       {done ? 'Review' : 'Start'}
                     </button>
+                    {done && (
+                      <button
+                        title="Walk through the whole lesson again from the beginning"
+                        onClick={() => {
+                          setActive(l)
+                          setPhase('guided')
+                        }}
+                      >
+                        Relearn
+                      </button>
+                    )}
                     <button
                       onClick={() => {
                         setActive(l)

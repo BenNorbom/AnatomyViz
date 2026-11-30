@@ -3,5 +3,5 @@ import { resolve } from 'node:path'
 
 export default defineConfig({
   resolve: { alias: { '@shared': resolve(__dirname, 'src/shared') } },
-  test: { include: ['tests/**/*.test.ts'], environment: 'node' }
+  test: { include: ['tests/**/*.test.ts'], environment: 'node', pool: 'vmThreads' }
 })

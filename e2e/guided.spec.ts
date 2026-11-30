@@ -47,7 +47,7 @@ async function playLesson(page: Page, prefix: string) {
     const fb = page.locator('.lesson-card .feedback.bad')
     if (await fb.count()) console.log('WRONG', st.kind, st.type ?? '', st.id ?? st.target, '→', await fb.textContent())
     const next = page.getByTestId('lesson-next')
-    await expect(next).toBeEnabled({ timeout: 15000 })
+    await expect(next, `stuck on ${JSON.stringify(st)}`).toBeEnabled({ timeout: 15000 })
     await next.click()
     await page.waitForTimeout(st.kind === 'dissect' ? 900 : 250)
   }

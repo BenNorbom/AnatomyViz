@@ -23,6 +23,50 @@ export function dueQuestions(p: ProgressData, max = 20, now = new Date()): Quest
   return qs
 }
 
+interface Stage {
+  title: string
+  pool: string[]
+  view: View
+  questions: Question[]
+}
+
+/** Every structure the learner has met: those in completed lessons plus anything they have answered questions on. */
+export function learnedIds(p: ProgressData): string[] {
+  const ids = new Set<string>()
+  for (const l of CURRICULUM.flatMap((u) => u.lessons)) if (p.lessons[l.id]) l.structures.forEach((id) => ids.add(id))
+  for (const key of Object.keys(p.items)) ids.add(key.split(':')[0])
+  return [...ids].filter((id) => STRUCTURES[id])
+}
+
+/**
+ * Comprehensive review: one stage per region (unit), regions in random order, questions within a region in random
+ * order — never the order the material was taught. `weakest` limits it to the N least-mastered structures.
+ */
+export function comprehensiveStages(p: ProgressData, weakest?: number): Stage[] {
+  let ids = learnedIds(p)
+  if (weakest && ids.length > weakest) ids = ids.slice().sort((a, b) => mastery(p, a) - mastery(p, b)).slice(0, weakest)
+  const left = new Set(ids)
+  const stages: Stage[] = []
+  for (const u of CURRICULUM) {
+    const pool = [...new Set(u.lessons.flatMap((l) => l.structures))].filter((id) => left.has(id))
+    pool.forEach((id) => left.delete(id))
+    if (!pool.length) continue
+    // a lesson that mixes systems (e.g. vessels) keeps its own camera view; use the first lesson that contributed
+    const view = (u.lessons.find((l) => l.structures.some((id) => pool.includes(id))) ?? u.lessons[0]).view
+    stages.push({ title: u.title, pool, view, questions: buildQuestions(pool, { count: pool.length }) })
+  }
+  // learned structures that belong to no curriculum unit (should not happen) go in a last stage
+  if (left.size) {
+    const pool = [...left]
+    stages.push({ title: 'Other structures', pool, view: 'anterior', questions: buildQuestions(pool, { count: pool.length }) })
+  }
+  for (let i = stages.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[stages[i], stages[j]] = [stages[j], stages[i]]
+  }
+  return stages
+}
+
 export function countDue(p: ProgressData, now = new Date()) {
   return Object.values(p.items).filter((it) => new Date(it.card.due) <= now).length
 }
@@ -31,6 +75,7 @@ export function Practice() {
   const progress = useApp((s) => s.progress)
   const [session, setSession] = useState<{ title: string; pool: string[]; view: View; questions: Question[] } | null>(null)
   const [result, setResult] = useState<DrillResult | null>(null)
+  const [multi, setMulti] = useState<{ stages: Stage[]; idx: number; acc: DrillResult } | null>(null)
   const due = countDue(progress)
   const completedLessons = CURRICULUM.flatMap((u) => u.lessons).filter((l) => progress.lessons[l.id])
 
@@ -47,6 +92,28 @@ export function Practice() {
   }
 
   const units = useMemo(() => CURRICULUM, [])
+  const learnedCount = learnedIds(progress).length
+  if (multi) {
+    const st = multi.stages[multi.idx]
+    return (
+      <Drill
+        key={multi.idx}
+        title={`Comprehensive review · ${st.title} (${multi.idx + 1}/${multi.stages.length})`}
+        pool={st.pool}
+        view={st.view}
+        questions={st.questions}
+        onExit={() => setMulti(null)}
+        onDone={(r) => {
+          const acc = { correct: multi.acc.correct + r.correct, total: multi.acc.total + r.total }
+          if (multi.idx + 1 < multi.stages.length) setMulti({ ...multi, idx: multi.idx + 1, acc })
+          else {
+            setResult(acc)
+            setMulti(null)
+          }
+        }}
+      />
+    )
+  }
   if (session)
     return (
       <Drill
@@ -79,6 +146,20 @@ export function Practice() {
         <div>
           <button className="primary" disabled={completedLessons.length === 0 && due === 0} onClick={startDaily}>
             Start daily review
+          </button>
+        </div>
+      </div>
+      <div className="card col" style={{ maxWidth: 640, marginTop: 12 }}>
+        <h2>Comprehensive review</h2>
+        <p className="muted">
+          Everything you have learned so far ({learnedCount} structure{learnedCount === 1 ? '' : 's'}), region by region. Regions and questions come in a random order, not the order you learned them.
+        </p>
+        <div className="row">
+          <button className="primary" disabled={learnedCount === 0} onClick={() => setMulti({ stages: comprehensiveStages(progress), idx: 0, acc: { correct: 0, total: 0 } })}>
+            Review everything
+          </button>
+          <button disabled={learnedCount === 0} onClick={() => setMulti({ stages: comprehensiveStages(progress, 40), idx: 0, acc: { correct: 0, total: 0 } })}>
+            Weakest 40
           </button>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { FACTS } from '@shared/facts'
 import { STRUCTURE_FACTS, factLabels, fromQuestion } from '@shared/structureFacts'
 import { SYSTEM_BY_ID, type System } from '@shared/systems'
 import { bonesInText } from '@shared/attachmentBones'
-import { planLesson, type Step } from '@shared/lessonPlan'
+import { planLesson, planReview, type Step } from '@shared/lessonPlan'
 import { Viewer, type StyleFn, type StyleMode, type ViewerHandle } from '../viewer/Viewer'
 import { MESHES, STRUCTURES, UNIT_OF_STRUCTURE, matcher, meshesOf, sidesOf, sourceNote, type Side } from '../data/catalog'
 import { useApp } from '../state/store'
@@ -31,7 +31,8 @@ export function GuidedLesson({
   onExit,
   onPins,
   onPractice,
-  dissectOnly = false
+  dissectOnly = false,
+  reviewMode = false
 }: {
   lesson: Lesson
   onExit(): void
@@ -39,6 +40,8 @@ export function GuidedLesson({
   onPractice(): void
   /** quick review: skip the build-up and go straight to the dissection */
   dissectOnly?: boolean
+  /** completed lesson: no build-up; every structure quizzed in shuffled order, then the dissection */
+  reviewMode?: boolean
 }) {
   const viewer = useRef<ViewerHandle>(null)
   const answer = useApp((s) => s.answer)
@@ -80,6 +83,7 @@ export function GuidedLesson({
       const st = steps[k]
       if (st.kind === 'introduce') s.add(st.id)
     }
+    if (reviewMode) ids.forEach((id) => s.add(id))
     if (step && (step.kind === 'dissect' || step.kind === 'summary' || step.kind === 'overview')) ids.forEach((id) => s.add(id))
     return s
   }, [steps, si, step, ids])
@@ -96,12 +100,13 @@ export function GuidedLesson({
       if (!v) return
       await v.focus(allFiles, lesson.view, false)
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))
-      const ex = isBones ? {} : v.exposure(Object.fromEntries(ids.map((id) => [id, filesOf(id)])))
+      const ex = v.exposure(Object.fromEntries(ids.map((id) => [id, filesOf(id)])))
       // muscles: build deepest → most superficial; bones and soft structures (vessels run proximal → distal): curriculum order
       const order = isBones || isSoft ? ids : ids.slice().sort((a, b) => ex[a].exposed - ex[b].exposed || ids.indexOf(b) - ids.indexOf(a))
       if (!alive) return
       setExposure(ex)
-      setSteps(dissectOnly ? [{ kind: 'dissect' }, { kind: 'summary' }] : planLesson(order, { nameOf: nm, hasFacts: (id) => !!FACTS[id], hasFrom: (id) => !!STRUCTURE_FACTS[id]?.from }))
+      const planOpts = { nameOf: nm, canFind: (id: string) => (ex[id]?.exposed ?? 1) >= 0.12, hasFacts: (id: string) => !!FACTS[id], hasFrom: (id: string) => !!STRUCTURE_FACTS[id]?.from }
+      setSteps(dissectOnly ? [{ kind: 'dissect' }, { kind: 'summary' }] : reviewMode ? planReview(order, planOpts) : planLesson(order, planOpts))
     })()
     return () => {
       alive = false
@@ -169,7 +174,9 @@ export function GuidedLesson({
         const f = [...filesOf(step.a), ...filesOf(step.b)]
         await v.focus(f, v.bestView(f, lesson.view), true, 1.8)
       } else if (step.kind === 'check' && step.type === 'find') {
-        await v.focus([...introduced].flatMap((id) => meshesOf(id)), lesson.view, true)
+        // frame everything taught so far from the angle where the target is least hidden by its neighbours
+        const shownFiles = [...introduced].flatMap((id) => meshesOf(id))
+        await v.focus(shownFiles, v.bestView(filesOf(step.id), lesson.view), true)
       } else if (step.kind === 'overview' || step.kind === 'dissect') {
         await v.focus(allFiles, lesson.view, true)
         if (step.kind === 'dissect') pickDissectTarget(new Set())
@@ -359,8 +366,16 @@ export function GuidedLesson({
       <aside className="lesson-card" data-testid="lesson-card">
         {step?.kind === 'overview' && (
           <>
-            <div className="eyebrow">Lesson</div>
+            <div className="eyebrow">{reviewMode ? 'Review' : 'Lesson'}</div>
             <h2>{lesson.title}</h2>
+            {reviewMode ? (
+              <>
+                <p>
+                  Review of all {ids.length} {isBones ? 'bones' : isSoft ? kindWord : 'structures'} in this lesson. Questions come in a random order, not the order you learned them, then you dissect the region.
+                </p>
+                <p className="muted small">Your answers update your daily review schedule.</p>
+              </>
+            ) : (
             <p>
               {isBones
                 ? `We'll place ${ids.length} bones one at a time, relating each to the ones you already know.`
@@ -368,7 +383,8 @@ export function GuidedLesson({
                   ? `We'll place ${ids.length} ${kindWord} one at a time, on a see-through skeleton so you can always tell where you are.`
                   : `We'll build this region up on the skeleton, deepest muscle first. As each muscle appears, its origin bones glow green and its insertion bones glow purple.`}
             </p>
-            <p className="muted small">Quick checks come every couple of structures, and the lesson ends with a dissection: you name each outermost structure to peel it away.</p>
+            )}
+            {!reviewMode && <p className="muted small">Quick checks come along the way (on any structure so far, in random order). After the last structure there is a shuffled quiz on all of them, then a dissection: you name each outermost structure to peel it away.</p>}
             {lesson.note && <div className="card small">{lesson.note}</div>}
           </>
         )}
@@ -379,7 +395,7 @@ export function GuidedLesson({
 
         {step?.kind === 'check' && (
           <>
-            <div className="eyebrow">Quick check</div>
+            <div className="eyebrow">{step.final ? 'Quiz' : 'Quick check'}</div>
             {step.type === 'find' && (
               <h3>
                 Click the <span className="accent">{lower(step.id)}</span>

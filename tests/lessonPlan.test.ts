@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { confusable, planLesson } from '../src/shared/lessonPlan'
+import { confusable, planLesson, planReview, quizOrder } from '../src/shared/lessonPlan'
 
 const names: Record<string, string> = {
   a: 'Deltoid',
@@ -53,5 +53,60 @@ describe('lesson planner', () => {
   it('bone lessons (no facts) only use find/name checks', () => {
     const steps = planLesson(['a', 'b', 'c', 'd'], { nameOf: (id) => names[id], hasFacts: () => false })
     for (const s of steps) if (s.kind === 'check') expect(['find', 'name']).toContain(s.type)
+  })
+
+  it('the final quiz covers every structure once, never in the order taught', () => {
+    const order = ['e', 'f', 'd', 'c', 'b', 'a']
+    for (let trial = 0; trial < 50; trial++) {
+      const steps = planLesson(order, { nameOf: (id) => names[id], hasFacts: () => true })
+      const finals = steps.filter((s) => s.kind === 'check' && s.final).map((s: any) => s.id)
+      expect([...finals].sort()).toEqual([...order].sort())
+      expect(finals).not.toEqual(order)
+      // quiz comes after all teaching and before the dissection
+      const lastIntro = steps.map((s) => s.kind).lastIndexOf('introduce')
+      expect(steps.findIndex((s) => s.kind === 'check' && s.final)).toBeGreaterThan(lastIntro)
+    }
+  })
+
+  it('quick checks are not just the two most recently introduced structures', () => {
+    const order = ['a', 'b', 'c', 'd', 'e', 'f']
+    const early = new Set<string>()
+    for (let trial = 0; trial < 60; trial++) {
+      const steps = planLesson(order, { nameOf: (id) => names[id], hasFacts: () => false })
+      const seen: string[] = []
+      for (const s of steps) {
+        if (s.kind === 'introduce') seen.push(s.id)
+        else if (s.kind === 'check' && !s.final && seen.length >= 4 && !seen.slice(-2).includes(s.id)) early.add(s.id)
+      }
+    }
+    expect(early.size).toBeGreaterThan(0)
+  })
+
+  it('quizOrder always differs from the taught order, even for 2 items', () => {
+    for (let trial = 0; trial < 100; trial++) {
+      expect(quizOrder(['x', 'y'])).toEqual(['y', 'x'])
+      expect(quizOrder(['a', 'b', 'c'])).not.toEqual(['a', 'b', 'c'])
+    }
+    expect(quizOrder(['solo'])).toEqual(['solo'])
+  })
+
+  it('review of a completed lesson has no teaching, only a shuffled quiz then dissection', () => {
+    const order = ['a', 'b', 'c', 'd', 'e', 'f']
+    const steps = planReview(order, { nameOf: (id) => names[id], hasFacts: () => true })
+    expect(steps.map((s) => s.kind)).toEqual(['overview', ...order.map(() => 'check'), 'dissect', 'summary'])
+    const ids = steps.filter((s) => s.kind === 'check').map((s: any) => s.id)
+    expect([...ids].sort()).toEqual(order)
+    expect(ids).not.toEqual(order)
+  })
+
+  it('never asks to click a structure that is too hidden to find', () => {
+    const order = ['a', 'b', 'c', 'd', 'e', 'f']
+    for (let trial = 0; trial < 50; trial++) {
+      const steps = [
+        ...planLesson(order, { nameOf: (id) => names[id], hasFacts: () => false, canFind: (id) => id !== 'c' }),
+        ...planReview(order, { nameOf: (id) => names[id], hasFacts: () => true, canFind: (id) => id !== 'c' })
+      ]
+      for (const st of steps) if (st.kind === 'check' && st.id === 'c') expect(st.type).not.toBe('find')
+    }
   })
 })

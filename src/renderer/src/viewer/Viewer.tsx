@@ -454,6 +454,33 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
     // test/debug hook (used by the e2e suite to verify geometry and camera)
     ;(window as any).__av = { camera, controls: controls.current, registry: registry.current, THREE }
   }, [])
+  // Wheel/touchpad zoom. camera-controls' built-in handler is tuned for mouse wheels: a touchpad pinch
+  // (ctrlKey wheel events with tiny deltas) becomes a weak FOV zoom and two-finger scrolls barely move.
+  // We handle it ourselves with an exponential dolly; a mouse notch (deltaY≈100) feels exactly as before.
+  const { gl } = useThree()
+  useEffect(() => {
+    const c = controls.current
+    const el = gl.domElement
+    if (!c) return
+    const prevWheel = c.mouseButtons.wheel
+    c.mouseButtons.wheel = 0 // ACTION.NONE
+    const K = 0.01026 // ln(zoom factor) per deltaY unit — matches the old mouse-wheel feel
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault()
+      let dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY
+      // Touchpad input: pinch (ctrlKey) or small continuous scroll deltas (a mouse notch is ≥ ~100).
+      if (e.ctrlKey) dy *= 4
+      else if (Math.abs(dy) < 60) dy *= 3
+      const lnScale = Math.max(-1.2, Math.min(1.2, dy * K))
+      const end = (c as any)._sphericalEnd?.radius ?? c.distance
+      c.dollyTo(Math.min(6, Math.max(0.05, end * Math.exp(lnScale))), true)
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      el.removeEventListener('wheel', onWheel)
+      c.mouseButtons.wheel = prevWheel
+    }
+  }, [gl])
   void scene
   return <CameraControls ref={controls} makeDefault minDistance={0.05} maxDistance={6} dollySpeed={0.6} smoothTime={0.35} />
 }
