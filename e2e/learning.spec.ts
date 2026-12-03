@@ -31,13 +31,14 @@ async function clickStructure(page: Page, structureName: string) {
 }
 
 test('lesson: tour → find/name/pins drill → completion saved and survives restart', async () => {
+  test.setTimeout(600000) // the shoulder lesson grew to 10 muscles (v1.3.0): its drill is now 31 questions
   const first = await launch()
   const { page } = first
   await page.getByTestId('nav-lessons').click()
   await page.getByTestId('category-muscles').locator('summary').click()
   await page.screenshot({ path: path.join(SHOTS, '10-lessons.png') })
   // Rotator cuff lesson
-  const card = page.locator('.card', { hasText: 'Deltoid & rotator cuff' })
+  const card = page.locator('.card', { hasText: 'Pectoral region, deltoid & rotator cuff' })
   await card.getByRole('button', { name: 'Practice only' }).click()
   await waitFor3D(page)
 
@@ -47,7 +48,11 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
     if (prompt.startsWith('Which nerve')) {
       const label = await page.evaluate(() => (window as any).__nerveAnswer())
       if (shots < 3) await page.screenshot({ path: path.join(SHOTS, '15b-nerve.png') }), shots++
-      await page.locator('.choices button', { hasText: label }).first().click()
+      // Pick the exact answer: one option can contain another ("Lower subscapular nerve" / "Upper and lower subscapular nerves").
+      const options = page.locator('.choices button')
+      const texts = (await options.allTextContents()).map((t) => t.trim())
+      const exact = texts.indexOf(String(label).trim())
+      await options.nth(exact >= 0 ? exact : Math.max(0, texts.findIndex((t) => t.includes(label)))).click()
     } else if (prompt.startsWith('Name the highlighted')) {
       // answer honestly using the highlighted structure's name via debug hook
       const name = await page.evaluate(() => (window as any).__highlightedName?.() ?? '')
@@ -87,7 +92,7 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
   await first.app.close()
 
   const saved = JSON.parse(fs.readFileSync(path.join(first.userData, 'progress.json'), 'utf8'))
-  expect(saved.lessons['ul.shoulder']).toBeTruthy()
+  expect(saved.lessons['ul.pectoral_shoulder']).toBeTruthy()
   expect(Object.keys(saved.items).length).toBeGreaterThan(5)
 
   // relaunch with the same data folder: progress must still be there (simulates an update)

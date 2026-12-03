@@ -33,7 +33,13 @@ async function playLesson(page: Page, prefix: string) {
       } else {
         const label = await page.evaluate(() => (window as any).__mcAnswer())
         await snap('check-' + st.type)
-        await page.locator('.lesson-card button.mc', { hasText: label.slice(0, 40) }).first().click()
+        // Pick the exact answer: one option can contain another (e.g. "Lower subscapular nerve" inside "Upper and lower subscapular nerves").
+        const options = page.locator('.lesson-card button.mc')
+        const texts = (await options.allTextContents()).map((t) => t.trim())
+        let pick = texts.indexOf(label.trim())
+        if (pick < 0) pick = texts.findIndex((t) => t.startsWith(label.slice(0, 40)))
+        if (pick < 0) pick = texts.findIndex((t) => t.includes(label.slice(0, 40)))
+        await options.nth(Math.max(0, pick)).click()
       }
     } else if (st.kind === 'dissect') {
       if (!st.target) { await page.waitForTimeout(300); continue }
@@ -57,18 +63,18 @@ async function playLesson(page: Page, prefix: string) {
 }
 
 test('guided muscle lesson: build-up, checks, contrast, dissection → completed', async () => {
-  test.setTimeout(300000)
+  test.setTimeout(600000) // 10 muscles since the pectoral and shoulder lessons were combined (v1.3.0)
   const { app, page, userData, errors } = await launch()
   await page.getByTestId('nav-lessons').click()
   await page.getByTestId('category-muscles').locator('summary').click()
-  await page.locator('.card', { hasText: 'Deltoid & rotator cuff' }).getByRole('button', { name: 'Start' }).click()
+  await page.locator('.card', { hasText: 'Pectoral region, deltoid & rotator cuff' }).getByRole('button', { name: 'Start' }).click()
   const result = await playLesson(page, '40-shoulder')
   console.log('Shoulder lesson:', result)
   expect(result).toContain('100%')
   await page.waitForTimeout(1500)
   await app.close()
   const saved = JSON.parse(fs.readFileSync(path.join(userData, 'progress.json'), 'utf8'))
-  expect(saved.lessons['ul.shoulder']).toBeTruthy()
+  expect(saved.lessons['ul.pectoral_shoulder']).toBeTruthy()
   expect(errors.filter((e) => !/DevTools|Autofill/.test(e))).toEqual([])
 })
 

@@ -7,3 +7,5 @@ playwright-report/
 e2e/screenshots/
 *.log
 /dist-old/
+.env.local
+.env.*.local

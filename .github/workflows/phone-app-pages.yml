@@ -41,6 +41,10 @@ jobs:
         env:
           ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       - run: npx vite build --config mobile/vite.config.ts
+        env:
+          # Accounts (README → Accounts). Repo Settings → Secrets and variables → Actions → Variables. Unset: accounts off.
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
       - run: npx vite build --config wallpaper/vite.config.ts
       - name: Combine into one site
         run: |

@@ -1,4 +1,4 @@
-import { CURRICULUM } from '@shared/curriculum'
+import { CURRICULUM, lessonRecord } from '@shared/curriculum'
 import { useApp } from '../state/store'
 import { mastery, streak } from '../learning/scheduler'
 import { countDue } from './Practice'
@@ -8,8 +8,8 @@ export function Home({ onStartLesson }: { onStartLesson(id: string): void }) {
   const progress = useApp((s) => s.progress)
   const setMode = useApp((s) => s.setMode)
   const lessons = CURRICULUM.flatMap((u) => u.lessons)
-  const done = lessons.filter((l) => progress.lessons[l.id]).length
-  const next = lessons.find((l) => !progress.lessons[l.id])
+  const done = lessons.filter((l) => lessonRecord(progress.lessons, l)).length
+  const next = lessons.find((l) => !lessonRecord(progress.lessons, l))
   const start = new Date(progress.settings.medSchoolStart + 'T00:00:00')
   const days = Math.max(0, Math.ceil((+start - Date.now()) / 86400000))
   const weeks = Math.max(1, Math.floor(days / 7))

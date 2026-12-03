@@ -14,6 +14,7 @@ It covers bones, muscles, organs, arteries, veins, the brain, ventricles and spi
 - **Key facts** for every taught muscle (origin, insertion, action, innervation) and every taught organ, vessel, nerve and brain structure (location, key relations, origin or drainage, blood supply, function). Facts are cross-checked against an independent source; every disagreement or gap is reviewed by hand and logged in `src/shared/factReview.ts`, and tests block any unreviewed fact. Drills include "which nerve supplies the highlighted muscle?" and "what does this vessel arise from / drain into?" questions.
 - **Practice:** daily review uses spaced repetition (FSRS), graded automatically from whether you were right and how fast you answered. You can also drill any lesson or region.
 - **Home:** countdown to your med-school start date, items due, mastery by region.
+- **Accounts:** create an account with an email and password (Settings → Account) and your progress follows you to any computer or phone you sign in on. Several people can share one device: signing out saves your study to your account and clears the device for the next person. Accounts are optional; without one the app works exactly as before.
 
 Skin, hair and genital or sexual organs are intentionally not included. The bladder, rectum and ureters are included.
 
@@ -38,6 +39,29 @@ Progress is saved to `%APPDATA%\AnatomyViz\progress.json`, with daily backups in
 
 The installer is unsigned, so Windows SmartScreen may warn on first run. Click **More info → Run anyway**.
 
+## Accounts
+
+Sign-in uses [Supabase](https://supabase.com) Auth (email + password); each user's progress is one row in a `progress` table that only they can read or write (Row Level Security). The app talks to it with plain `fetch` (`src/renderer/src/state/account.ts`); syncing and merging work as for the GitHub-token sync (`src/renderer/src/state/sync.ts`).
+
+- **Sign in** merges the account's progress with the device's. If the device has study that belongs to no account and the account already has progress, the app asks whether to add it to the account or leave it out. Progress belonging to a *different* account is never copied in.
+- **Sign out** uploads the latest study first (and warns if it can't), then clears the device. The desktop app's daily backups in `%APPDATA%\AnatomyViz\backups` are not cleared.
+- **Forgot password** emails a link that opens the web app, where the user chooses a new password (works whichever device they read the email on). **Change password** and **Delete account** are in the Account card. Deleting removes the account and its synced progress; the device keeps its copy.
+- Two devices saving at the same moment cannot overwrite each other: each write only succeeds if the row is still at the revision it read; otherwise the device re-reads, merges and retries.
+- Signing in to an account turns off GitHub-token sync on that device; the token method is still available, under **Other ways to sync**, for anyone not signed in.
+
+### One-time setup
+
+Accounts are off until the app is built with a Supabase project's URL and public key.
+
+1. Create a project at [supabase.com](https://supabase.com) (the free tier is enough).
+2. **SQL Editor → New query:** paste [`supabase/schema.sql`](supabase/schema.sql) and **Run**.
+3. **Authentication → URL Configuration:** set **Site URL** to `https://bennorbom.github.io/AnatomyViz/` and add the same address under **Redirect URLs**. Sign-up confirmation and password-reset emails link there.
+4. **Authentication → Sign In / Providers → Email:** keep **Confirm email** on. Supabase's built-in email sender is only for testing (a few emails an hour); before inviting other people, add your own SMTP server under **Authentication → Emails → SMTP Settings**.
+5. **Project Settings → API:** copy the **Project URL** and the **anon public** key (never the `service_role` key) into this repo's **Settings → Secrets and variables → Actions → Variables** as `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+6. Re-run **iPhone app (GitHub Pages)** (Actions tab → Run workflow) and release a new Windows version. Both builds pick up the variables.
+
+For local development, copy `.env.example` to `.env.local` and fill in the same two values.
+
 ## Accuracy safeguards
 
 - **Labels come from data.** Every label comes from the FMA name stored with its 3D mesh. Nothing is placed by hand.
@@ -55,7 +79,7 @@ The installer is unsigned, so Windows SmartScreen may warn on first run. Click *
   - The build fails unless these relations hold on both sides: the ulnar nerve is medial to the median nerve in the forearm, the radial nerve is posterior to it in the arm, the ulnar nerve is behind the distal humerus and the median nerve in front of it, the sciatic nerve is posterior to the femur, the femoral nerve is anterior to the sciatic nerve, the tibial nerve is posterior to the tibia, and the deep fibular nerve is anterior to the tibial nerve.
   - The spinal cord must lie inside the T6 vertebra at the midline.
 - **Exclusions are tested.** Tests confirm that nothing excluded ships and that every lesson structure exists.
-- **Progress is safe across updates.** Structure and lesson IDs never change; a test checks that every ID shipped in earlier versions still exists.
+- **Progress is safe across updates.** Structure and lesson IDs never change; a test checks that every ID shipped in earlier versions still exists. When small lessons were combined (v1.3.0, so that every lesson teaches at least 5 new structures), the combined lessons got new IDs and the old ones were kept as retired lessons: a combined lesson counts as complete if all of its earlier parts were completed, and structures from completed retired lessons stay in your reviews. Tests check that no structure was dropped and that a combined lesson teaches nothing its parts did not.
 
 ## Development
 
