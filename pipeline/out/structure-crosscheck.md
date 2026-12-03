@@ -1,6 +1,6 @@
 # Organ / vessel / nerve facts vs Wikipedia infoboxes
 
-NO FIELD: 63 · NO SOURCE: 10 · AGREE: 131 · MISMATCH: 4
+NO FIELD: 79 · NO SOURCE: 12 · AGREE: 169 · MISMATCH: 17
 
 | Structure | Result | Ours | Wikipedia |
 |---|---|---|---|
@@ -212,3 +212,72 @@ NO FIELD: 63 · NO SOURCE: 10 · AGREE: 131 · MISMATCH: 4
 | Posterior cerebral artery | AGREE | Basilar artery | Basilar artery (most common in adults) |
 | Anterior communicating artery | NO FIELD | Anterior cerebral arteries | — |
 | Posterior communicating artery | NO FIELD | Internal carotid artery | — |
+| Roots of brachial plexus | NO FIELD | Anterior rami of C5–T1 | — |
+| Superior trunk of brachial plexus | MISMATCH | C5 and C6 roots | Ventral rami of C5 and C6 |
+| Middle trunk of brachial plexus | NO SOURCE | — | — |
+| Inferior trunk of brachial plexus | NO SOURCE | — | — |
+| Anterior division of superior trunk of brachial plexus | NO FIELD | Superior trunk | — |
+| Anterior division of middle trunk of brachial plexus | NO FIELD | Middle trunk | — |
+| Anterior division of inferior trunk of brachial plexus | NO FIELD | Inferior trunk | — |
+| Posterior division of inferior trunk of brachial plexus | NO FIELD | Inferior trunk | — |
+| Posterior cord of brachial plexus | AGREE | Posterior divisions of all three trunks | Brachial plexus - posterior divisions of the three trunks |
+| Musculocutaneous nerve | AGREE | Lateral cord | Lateral cord (C5-C7) |
+| Axillary nerve | AGREE | Posterior cord | Posterior cord (C5, C6) |
+| Radial nerve | AGREE | Posterior cord | Posterior cord |
+| Median nerve | AGREE | Lateral and medial cords | Lateral cord and medial cord |
+| Ulnar nerve | AGREE | Medial cord | C8, T1 (branch from medial cord) |
+| Dorsal scapular nerve | MISMATCH | C5 root | C5 of brachial plexus |
+| Long thoracic nerve | MISMATCH | C5–C7 roots | Brachial plexus (C5-C7) |
+| Suprascapular nerve | AGREE | Superior trunk | Upper trunk (C5–C6) of brachial plexus |
+| Subclavian nerve | AGREE | Superior trunk | Upper trunk (C5-C6) of brachial plexus |
+| Lateral pectoral nerve | AGREE | Lateral cord | Lateral cord |
+| Medial pectoral nerve | AGREE | Medial cord | Medial cord |
+| Superior subscapular nerve | AGREE | Posterior cord | Posterior cord |
+| Thoracodorsal nerve | AGREE | Posterior cord | Posterior cord (C6-C8) |
+| Inferior subscapular nerve | AGREE | Posterior cord | Posterior cord |
+| Medial brachial cutaneous nerve | AGREE | Medial cord | T1 (medial cord) |
+| Medial antebrachial cutaneous nerve | AGREE | Medial cord | Medial cord |
+| Ilio-inguinal nerve | MISMATCH | L1 anterior ramus | lumbar plexus |
+| Genitofemoral nerve | MISMATCH | L1 and L2 anterior rami | Lumbar plexus |
+| Lateral femoral cutaneous nerve | MISMATCH | L2 and L3 anterior rami | Lumbar plexus (L2–L3) |
+| Femoral nerve | MISMATCH | Lumbar plexus (L2–L4) | L2 |
+| Obturator nerve | AGREE | Lumbar plexus (L2–L4) | Lumbar plexus L2-L4 |
+| Saphenous nerve | AGREE | Femoral nerve | Femoral nerve (L3, L4) |
+| Superior gluteal nerve | AGREE | Sacral plexus (L4–S1) | Sacral plexus (L4-S1) |
+| Sciatic nerve | AGREE | Sacral plexus (L4–S3) | Lumbar and sacral plexus (L4-S3) |
+| Posterior femoral cutaneous nerve | AGREE | Sacral plexus (S1–S3) | Sacral plexus (S1, S2, S3) |
+| Pudendal nerve | AGREE | Sacral plexus (S2–S4) | Sacral nerves S2, S3, S4 |
+| Nerve to piriformis muscle | AGREE | Sacral plexus (S1–S2) | Sacral plexus (S1–S2) |
+| Nerve to quadratus femoris muscle | AGREE | Sacral plexus (L4–S1) | Sacral plexus (L4, L5, S1) |
+| Tibial nerve | AGREE | Sciatic nerve | Sacral plexus via sciatic nerve |
+| Common fibular nerve | AGREE | Sciatic nerve | Sacral plexus via sciatic nerve (L4-S2) |
+| Deep fibular nerve | AGREE | Common fibular nerve | Common fibular nerve |
+| Superficial fibular nerve | AGREE | Common fibular nerve | Common fibular nerve |
+| Sural nerve | MISMATCH | Tibial and common fibular nerves | Union of Medial sural cutaneous nerve + sural communicating nerve |
+| Medial plantar nerve | AGREE | Tibial nerve | Tibial nerve |
+| Lateral plantar nerve | AGREE | Tibial nerve | Tibial nerve |
+| Oculomotor nerve | MISMATCH | Midbrain | Oculomotor nucleus, Edinger-Westphal nucleus |
+| Trigeminal nerve | NO FIELD | Pons | — |
+| Abducens nerve | MISMATCH | Pons (pontomedullary junction) | Abducens nucleus |
+| Facial nerve | MISMATCH | Pons (pontomedullary junction) | Facial nerve nucleus, intermediate nerve |
+| Vestibulocochlear nerve | NO FIELD | Pons (pontomedullary junction) | — |
+| Glossopharyngeal nerve | NO FIELD | Medulla oblongata | — |
+| Right vagus nerve | NO FIELD | Medulla oblongata | — |
+| Left vagus nerve | NO FIELD | Medulla oblongata | — |
+| Accessory nerve | NO FIELD | Upper cervical spinal cord | — |
+| Hypoglossal nerve | NO FIELD | Medulla oblongata | — |
+| Maxillary nerve | AGREE | Trigeminal nerve (CN V) | Trigeminal nerve |
+| Anterior division of mandibular nerve | MISMATCH | Mandibular nerve (CN V3) | Trigeminal nerve (CN V) |
+| Posterior division of mandibular nerve | MISMATCH | Mandibular nerve (CN V3) | Trigeminal nerve (CN V) |
+| Buccal nerve | AGREE | Mandibular nerve (anterior division) | Mandibular nerve |
+| Lingual nerve | AGREE | Mandibular nerve (posterior division) | Mandibular nerve |
+| Inferior alveolar nerve | AGREE | Mandibular nerve (posterior division) | Mandibular nerve |
+| Mental nerve | AGREE | Inferior alveolar nerve | Inferior alveolar nerve |
+| Nerve to mylohyoid muscle | AGREE | Inferior alveolar nerve | Inferior alveolar nerve |
+| Chorda tympani | AGREE | Facial nerve (CN VII) | Facial nerve |
+| Spinal cord | AGREE | One anterior and two posterior spinal arteries, reinforced by segmental medullary arteries (including the great anterior segmental medullary artery of Adamkiewicz) | Spinal artery |
+| Cauda equina | NO FIELD | Spinal cord (conus medullaris) | — |
+| Anterior root of spinal nerve | NO FIELD | Anterior horn of the spinal cord | — |
+| Posterior root of spinal nerve | NO FIELD | Spinal ganglion | — |
+| Sympathetic trunk | NO FIELD | Preganglionic fibres from T1–L2 | — |
+| Intercostal nerves | AGREE | Anterior rami of T1–T11 | Thoracic nerves (T1-T11) |

@@ -11,7 +11,9 @@ export const SKIP_MESH = /^(cavity of (atrium|ventricle)|lacrimal lake|interpedu
  * When BP3D ships the same geometry under two FMA names, which name to keep (TA / textbook term).
  * The dropped name becomes a synonym of the kept structure.
  */
-export const DUPLICATE_PREFERENCE = ['celiac trunk', 'hepatic portal vein', 'marginal artery of colon']
+// Z-Anatomy: its sympathetic trunk and 'ganglia of sympathetic trunk' meshes overlap almost entirely (5 mm apart
+// on average); the trunk is the structure learners name.
+export const DUPLICATE_PREFERENCE = ['celiac trunk', 'hepatic portal vein', 'marginal artery of colon', 'sympathetic trunk']
 
 /**
  * Left/right meshes of these are DIFFERENT structures (right vs left atrium, right vs left gastric artery),

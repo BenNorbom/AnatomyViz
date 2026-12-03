@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CURRICULUM, lessonsByCategory, type Lesson } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
-import { STRUCTURES, meshesOf, sidesOf, sourceNote, systemsOf } from '../data/catalog'
+import { STRUCTURES, fmaIds, meshesOf, sidesOf, sourceNote, systemsOf } from '../data/catalog'
 import { useApp } from '../state/store'
 import { Drill, buildQuestions, type DrillResult } from './Drill'
 import { mastery } from '../learning/scheduler'
@@ -263,7 +263,7 @@ function Tour({ lesson, onExit, onPractice }: { lesson: Lesson; onExit(): void; 
             {s.parts.length > 0 && <div className="muted small">Parts in this model: {s.parts.join(', ')}</div>}
             {sourceNote(s) && <div className="muted small">{sourceNote(s)}</div>}
             <FactsCard id={s.id} compact />
-            <div className="muted small" style={{ marginTop: 6 }}>FMA: {s.concepts.join(', ')}</div>
+            {fmaIds(s).length > 0 && <div className="muted small" style={{ marginTop: 6 }}>FMA: {fmaIds(s).join(', ')}</div>}
           </div>
         )}
       </div>

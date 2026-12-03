@@ -1037,5 +1037,397 @@
   "status": "NO FIELD",
   "field": "from",
   "ours": "Internal carotid artery"
+ },
+ "nerve.roots_of_brachial_plexus": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Anterior rami of C5–T1"
+ },
+ "nerve.superior_trunk_of_brachial_plexus": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "C5 and C6 roots",
+  "wiki": "Ventral rami of C5 and C6"
+ },
+ "nerve.middle_trunk_of_brachial_plexus": {
+  "status": "NO SOURCE"
+ },
+ "nerve.inferior_trunk_of_brachial_plexus": {
+  "status": "NO SOURCE"
+ },
+ "nerve.anterior_division_of_superior_trunk_of_brachial_plexus": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Superior trunk"
+ },
+ "nerve.anterior_division_of_middle_trunk_of_brachial_plexus": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Middle trunk"
+ },
+ "nerve.anterior_division_of_inferior_trunk_of_brachial_plexus": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Inferior trunk"
+ },
+ "nerve.posterior_division_of_inferior_trunk_of_brachial_plexus": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Inferior trunk"
+ },
+ "nerve.posterior_cord_of_brachial_plexus": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Posterior divisions of all three trunks",
+  "wiki": "Brachial plexus - posterior divisions of the three trunks"
+ },
+ "nerve.musculocutaneous_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Lateral cord",
+  "wiki": "Lateral cord (C5-C7)"
+ },
+ "nerve.axillary_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Posterior cord",
+  "wiki": "Posterior cord (C5, C6)"
+ },
+ "nerve.radial_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Posterior cord",
+  "wiki": "Posterior cord"
+ },
+ "nerve.median_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Lateral and medial cords",
+  "wiki": "Lateral cord and medial cord"
+ },
+ "nerve.ulnar_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Medial cord",
+  "wiki": "C8, T1 (branch from medial cord)"
+ },
+ "nerve.dorsal_scapular_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "C5 root",
+  "wiki": "C5 of brachial plexus"
+ },
+ "nerve.long_thoracic_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "C5–C7 roots",
+  "wiki": "Brachial plexus (C5-C7)"
+ },
+ "nerve.suprascapular_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Superior trunk",
+  "wiki": "Upper trunk (C5–C6) of brachial plexus"
+ },
+ "nerve.subclavian_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Superior trunk",
+  "wiki": "Upper trunk (C5-C6) of brachial plexus"
+ },
+ "nerve.lateral_pectoral_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Lateral cord",
+  "wiki": "Lateral cord"
+ },
+ "nerve.medial_pectoral_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Medial cord",
+  "wiki": "Medial cord"
+ },
+ "nerve.superior_subscapular_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Posterior cord",
+  "wiki": "Posterior cord"
+ },
+ "nerve.thoracodorsal_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Posterior cord",
+  "wiki": "Posterior cord (C6-C8)"
+ },
+ "nerve.inferior_subscapular_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Posterior cord",
+  "wiki": "Posterior cord"
+ },
+ "nerve.medial_brachial_cutaneous_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Medial cord",
+  "wiki": "T1 (medial cord)"
+ },
+ "nerve.medial_antebrachial_cutaneous_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Medial cord",
+  "wiki": "Medial cord"
+ },
+ "nerve.ilio_inguinal_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "L1 anterior ramus",
+  "wiki": "lumbar plexus"
+ },
+ "nerve.genitofemoral_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "L1 and L2 anterior rami",
+  "wiki": "Lumbar plexus"
+ },
+ "nerve.lateral_femoral_cutaneous_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "L2 and L3 anterior rami",
+  "wiki": "Lumbar plexus (L2–L3)"
+ },
+ "nerve.femoral_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Lumbar plexus (L2–L4)",
+  "wiki": "L2"
+ },
+ "nerve.obturator_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Lumbar plexus (L2–L4)",
+  "wiki": "Lumbar plexus L2-L4"
+ },
+ "nerve.saphenous_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Femoral nerve",
+  "wiki": "Femoral nerve (L3, L4)"
+ },
+ "nerve.superior_gluteal_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sacral plexus (L4–S1)",
+  "wiki": "Sacral plexus (L4-S1)"
+ },
+ "nerve.sciatic_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sacral plexus (L4–S3)",
+  "wiki": "Lumbar and sacral plexus (L4-S3)"
+ },
+ "nerve.posterior_femoral_cutaneous_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sacral plexus (S1–S3)",
+  "wiki": "Sacral plexus (S1, S2, S3)"
+ },
+ "nerve.pudendal_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sacral plexus (S2–S4)",
+  "wiki": "Sacral nerves S2, S3, S4"
+ },
+ "nerve.nerve_to_piriformis_muscle": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sacral plexus (S1–S2)",
+  "wiki": "Sacral plexus (S1–S2)"
+ },
+ "nerve.nerve_to_quadratus_femoris_muscle": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sacral plexus (L4–S1)",
+  "wiki": "Sacral plexus (L4, L5, S1)"
+ },
+ "nerve.tibial_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sciatic nerve",
+  "wiki": "Sacral plexus via sciatic nerve"
+ },
+ "nerve.common_fibular_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Sciatic nerve",
+  "wiki": "Sacral plexus via sciatic nerve (L4-S2)"
+ },
+ "nerve.deep_fibular_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Common fibular nerve",
+  "wiki": "Common fibular nerve"
+ },
+ "nerve.superficial_fibular_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Common fibular nerve",
+  "wiki": "Common fibular nerve"
+ },
+ "nerve.sural_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Tibial and common fibular nerves",
+  "wiki": "Union of Medial sural cutaneous nerve + sural communicating nerve"
+ },
+ "nerve.medial_plantar_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Tibial nerve",
+  "wiki": "Tibial nerve"
+ },
+ "nerve.lateral_plantar_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Tibial nerve",
+  "wiki": "Tibial nerve"
+ },
+ "nerve.oculomotor_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Midbrain",
+  "wiki": "Oculomotor nucleus, Edinger-Westphal nucleus"
+ },
+ "nerve.trigeminal_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Pons"
+ },
+ "nerve.abducens_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Pons (pontomedullary junction)",
+  "wiki": "Abducens nucleus"
+ },
+ "nerve.facial_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Pons (pontomedullary junction)",
+  "wiki": "Facial nerve nucleus, intermediate nerve"
+ },
+ "nerve.vestibulocochlear_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Pons (pontomedullary junction)"
+ },
+ "nerve.glossopharyngeal_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Medulla oblongata"
+ },
+ "nerve.right_vagus_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Medulla oblongata"
+ },
+ "nerve.left_vagus_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Medulla oblongata"
+ },
+ "nerve.accessory_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Upper cervical spinal cord"
+ },
+ "nerve.hypoglossal_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Medulla oblongata"
+ },
+ "nerve.maxillary_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Trigeminal nerve (CN V)",
+  "wiki": "Trigeminal nerve"
+ },
+ "nerve.anterior_division_of_mandibular_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Mandibular nerve (CN V3)",
+  "wiki": "Trigeminal nerve (CN V)"
+ },
+ "nerve.posterior_division_of_mandibular_nerve": {
+  "status": "MISMATCH",
+  "field": "from",
+  "ours": "Mandibular nerve (CN V3)",
+  "wiki": "Trigeminal nerve (CN V)"
+ },
+ "nerve.buccal_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Mandibular nerve (anterior division)",
+  "wiki": "Mandibular nerve"
+ },
+ "nerve.lingual_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Mandibular nerve (posterior division)",
+  "wiki": "Mandibular nerve"
+ },
+ "nerve.inferior_alveolar_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Mandibular nerve (posterior division)",
+  "wiki": "Mandibular nerve"
+ },
+ "nerve.mental_nerve": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior alveolar nerve",
+  "wiki": "Inferior alveolar nerve"
+ },
+ "nerve.nerve_to_mylohyoid_muscle": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Inferior alveolar nerve",
+  "wiki": "Inferior alveolar nerve"
+ },
+ "nerve.chorda_tympani": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Facial nerve (CN VII)",
+  "wiki": "Facial nerve"
+ },
+ "cns.spinal_cord": {
+  "status": "AGREE",
+  "field": "supply",
+  "ours": "One anterior and two posterior spinal arteries, reinforced by segmental medullary arteries (including the great anterior segmental medullary artery of Adamkiewicz)",
+  "wiki": "Spinal artery"
+ },
+ "nerve.cauda_equina": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Spinal cord (conus medullaris)"
+ },
+ "nerve.anterior_root_of_spinal_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Anterior horn of the spinal cord"
+ },
+ "nerve.posterior_root_of_spinal_nerve": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Spinal ganglion"
+ },
+ "nerve.sympathetic_trunk": {
+  "status": "NO FIELD",
+  "field": "from",
+  "ours": "Preganglionic fibres from T1–L2"
+ },
+ "nerve.intercostal_nerves": {
+  "status": "AGREE",
+  "field": "from",
+  "ours": "Anterior rami of T1–T11",
+  "wiki": "Thoracic nerves (T1-T11)"
  }
 }

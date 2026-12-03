@@ -13,6 +13,8 @@ import type { View } from '@shared/curriculum'
 import { SYSTEMS, SYSTEM_BY_ID, colorOf, type System } from '@shared/systems'
 
 const EAGER_BUNDLES = SYSTEMS.filter((s) => s.eager).map((s) => s.bundle)
+/** thin structures that clicks snap to when they land on nothing selectable */
+const THIN = new Set<System | undefined>(['nerve', 'artery', 'vein'])
 
 /**
  * normal/dim/ghost/hidden: visibility styles. highlight: static yellow; pulse: breathing yellow;
@@ -213,6 +215,39 @@ function Models({ styleFn, styleKey, onPick, onHover, registry, bundles, onLoade
   const anims = useRef(new Map<string, { from: number; to: number; t0: number; dur: number; hideAfter: boolean }>())
   const pulses = useRef(new Set<string>())
   const sh = useMemo<Shared>(() => ({ registry, anims, pulses, hovered }), [registry])
+  const { camera, gl } = useThree()
+  const snapRay = useMemo(() => new THREE.Raycaster(), [])
+  const downAt = useRef<{ x: number; y: number } | null>(null)
+  useEffect(() => {
+    const el = gl.domElement
+    const down = (e: PointerEvent) => (downAt.current = { x: e.clientX, y: e.clientY })
+    el.addEventListener('pointerdown', down)
+    return () => el.removeEventListener('pointerdown', down)
+  }, [gl])
+
+  /**
+   * Nerves and small vessels are only a few pixels wide on screen. When a click lands on nothing
+   * selectable (background, or a see-through context bone), look in a small ring around the pointer and
+   * take the nearest nerve/artery/vein there. A click directly on any selectable structure is unchanged.
+   */
+  const snapThin = (clientX: number, clientY: number, touch: boolean): string | null => {
+    const rect = gl.domElement.getBoundingClientRect()
+    const pickable = [...registry.current.values()].filter((m) => m.visible && m.userData.pickable)
+    const ndc = new THREE.Vector2()
+    // rings from 1 px outward, so the NEAREST thin structure wins (median and ulnar nerves run side by side)
+    for (const r of touch ? [2, 4, 6, 8, 11, 14, 17, 20] : [1, 2, 3, 4, 6, 8, 10, 12]) {
+      for (let k = 0; k < 12; k++) {
+        const t = (k * Math.PI) / 6
+        ndc.set(((clientX + r * Math.cos(t) - rect.left) / rect.width) * 2 - 1, -((clientY + r * Math.sin(t) - rect.top) / rect.height) * 2 + 1)
+        snapRay.setFromCamera(ndc, camera)
+        const hit = snapRay.intersectObjects(pickable, false)[0]
+        const file = hit?.object.userData.file as string | undefined
+        if (file && THIN.has(MESHES[file]?.system)) return file
+      }
+    }
+    return null
+  }
+  const isDrag = (x: number, y: number) => !!downAt.current && Math.hypot(x - downAt.current.x, y - downAt.current.y) > 5
 
   useFrame(() => {
     const now = performance.now()
@@ -240,9 +275,11 @@ function Models({ styleFn, styleKey, onPick, onHover, registry, bundles, onLoade
     }
   })
 
-  const pickFrom = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
+  const pickFrom = (e: ThreeEvent<PointerEvent | MouseEvent>, snap = false) => {
     const hit = e.intersections.find((i) => i.object.visible && i.object.userData.pickable)
-    return (hit?.object.userData.file as string | undefined) ?? null
+    const file = (hit?.object.userData.file as string | undefined) ?? null
+    if (file || !snap) return file
+    return snapThin(e.nativeEvent.clientX, e.nativeEvent.clientY, (e.nativeEvent as PointerEvent).pointerType === 'touch')
   }
 
   const setHover = (file: string | null) => {
@@ -269,7 +306,13 @@ function Models({ styleFn, styleKey, onPick, onHover, registry, bundles, onLoade
       onClick={(e) => {
         if (!onPick || e.delta > 5) return
         e.stopPropagation()
-        onPick(pickFrom(e))
+        onPick(pickFrom(e, true))
+      }}
+      onPointerMissed={(e) => {
+        // click on empty background (no mesh at all under the pointer): only a nearby thin structure counts
+        if (!onPick || isDrag(e.clientX, e.clientY)) return
+        const file = snapThin(e.clientX, e.clientY, (e as PointerEvent).pointerType === 'touch')
+        if (file) onPick(file)
       }}
     >
       {/* eager bundles suspend the whole scene (first paint); lazy ones load in the background */}

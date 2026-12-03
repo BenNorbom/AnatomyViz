@@ -930,6 +930,361 @@ export const STRUCTURE_FACTS: Record<string, StructureFacts> = {
     where: 'Runs back beside the optic tract and the oculomotor nerve',
     from: 'Internal carotid artery',
     to: 'Joins the internal carotid to the posterior cerebral artery on each side of the arterial circle (circle of Willis); an aneurysm here can compress CN III'
+  },
+  // ================= NERVES (Z-Anatomy models, v1.3) =================
+  // ---- brachial plexus: roots, trunks, divisions, cords ----
+  'nerve.roots_of_brachial_plexus': {
+    where: 'Anterior rami of C5–T1 emerging between scalenus anterior and scalenus medius',
+    from: 'Anterior rami of C5–T1',
+    to: 'Unite to form the three trunks; the dorsal scapular (C5) and long thoracic (C5–C7) nerves arise directly from the roots'
+  },
+  'nerve.superior_trunk_of_brachial_plexus': {
+    where: 'Posterior triangle of the neck, the uppermost of the three trunks',
+    from: 'C5 and C6 roots',
+    to: 'Divides into anterior and posterior divisions; gives the suprascapular nerve and the nerve to subclavius'
+  },
+  'nerve.middle_trunk_of_brachial_plexus': {
+    where: 'Posterior triangle of the neck, between the superior and inferior trunks',
+    from: 'C7 root',
+    to: 'Divides into anterior and posterior divisions'
+  },
+  'nerve.inferior_trunk_of_brachial_plexus': {
+    where: 'Lies on the first rib, posterior to the subclavian artery',
+    from: 'C8 and T1 roots',
+    to: 'Divides into anterior and posterior divisions'
+  },
+  'nerve.anterior_division_of_superior_trunk_of_brachial_plexus': {
+    where: 'Behind the clavicle',
+    from: 'Superior trunk',
+    to: 'Joins the anterior division of the middle trunk to form the lateral cord'
+  },
+  'nerve.anterior_division_of_middle_trunk_of_brachial_plexus': {
+    where: 'Behind the clavicle',
+    from: 'Middle trunk',
+    to: 'Joins the anterior division of the superior trunk to form the lateral cord'
+  },
+  'nerve.anterior_division_of_inferior_trunk_of_brachial_plexus': {
+    where: 'Behind the clavicle',
+    from: 'Inferior trunk',
+    to: 'Continues as the medial cord'
+  },
+  'nerve.posterior_division_of_inferior_trunk_of_brachial_plexus': {
+    where: 'Behind the clavicle',
+    from: 'Inferior trunk',
+    to: 'Joins the posterior divisions of the superior and middle trunks to form the posterior cord'
+  },
+  'nerve.posterior_cord_of_brachial_plexus': {
+    where: 'In the axilla, posterior to the second part of the axillary artery (behind pectoralis minor)',
+    from: 'Posterior divisions of all three trunks',
+    to: 'Upper and lower subscapular, thoracodorsal, axillary and radial nerves'
+  },
+  // ---- brachial plexus: terminal branches ----
+  'nerve.musculocutaneous_nerve': {
+    where: 'Pierces coracobrachialis, then runs between biceps brachii and brachialis; continues as the lateral antebrachial cutaneous nerve',
+    from: 'Lateral cord',
+    to: 'Coracobrachialis, biceps brachii and brachialis; skin of the lateral forearm'
+  },
+  'nerve.axillary_nerve': {
+    where: 'Passes through the quadrangular space with the posterior circumflex humeral artery and winds around the surgical neck of the humerus',
+    from: 'Posterior cord',
+    to: 'Deltoid and teres minor; skin over the lower deltoid ("regimental badge" area)'
+  },
+  'nerve.radial_nerve': {
+    where: 'Passes through the triangular interval, then runs in the radial (spiral) groove of the humerus with the deep brachial artery; divides into superficial and deep branches anterior to the lateral epicondyle',
+    from: 'Posterior cord',
+    to: 'Triceps, anconeus, brachioradialis and the extensors of the forearm (deep branch / posterior interosseous nerve); skin of the posterior arm, posterior forearm and dorsolateral hand. Midshaft humerus fracture → wrist drop'
+  },
+  'nerve.median_nerve': {
+    where: 'Formed anterior to the axillary artery; descends with the brachial artery, enters the forearm between the heads of pronator teres and passes through the carpal tunnel',
+    from: 'Lateral and medial cords',
+    to: 'Most anterior forearm muscles (not flexor carpi ulnaris or the ulnar half of flexor digitorum profundus), the thenar muscles and the lateral two lumbricals; skin of the lateral palm and lateral 3½ digits. Compressed in carpal tunnel syndrome'
+  },
+  'nerve.ulnar_nerve': {
+    where: 'Descends medial to the brachial artery, passes posterior to the medial epicondyle ("funny bone"), enters the forearm between the heads of flexor carpi ulnaris and enters the hand superficial to the flexor retinaculum (ulnar canal)',
+    from: 'Medial cord',
+    to: 'Flexor carpi ulnaris, the ulnar half of flexor digitorum profundus and most intrinsic muscles of the hand; skin of the medial 1½ digits'
+  },
+  // ---- brachial plexus: other branches ----
+  'nerve.dorsal_scapular_nerve': {
+    where: 'Pierces scalenus medius and runs deep to levator scapulae and the rhomboids',
+    from: 'C5 root',
+    to: 'Rhomboid major and rhomboid minor; often levator scapulae'
+  },
+  'nerve.long_thoracic_nerve': {
+    where: 'Descends on the external surface of serratus anterior, posterior to the midaxillary line',
+    from: 'C5–C7 roots',
+    to: 'Serratus anterior (injury → winged scapula)'
+  },
+  'nerve.suprascapular_nerve': {
+    where: 'Passes through the suprascapular notch, beneath the superior transverse scapular ligament',
+    from: 'Superior trunk',
+    to: 'Supraspinatus and infraspinatus; the shoulder joint'
+  },
+  'nerve.subclavian_nerve': {
+    where: 'Descends anterior to the plexus and the subclavian artery (the nerve to subclavius)',
+    from: 'Superior trunk',
+    to: 'Subclavius'
+  },
+  'nerve.lateral_pectoral_nerve': {
+    where: 'Pierces the clavipectoral fascia to reach the deep surface of pectoralis major',
+    from: 'Lateral cord',
+    to: 'Pectoralis major'
+  },
+  'nerve.medial_pectoral_nerve': {
+    where: 'Passes through pectoralis minor on its way to pectoralis major',
+    from: 'Medial cord',
+    to: 'Pectoralis minor and pectoralis major'
+  },
+  'nerve.superior_subscapular_nerve': {
+    where: 'Short course to the anterior surface of subscapularis (the upper subscapular nerve)',
+    from: 'Posterior cord',
+    to: 'Upper part of subscapularis'
+  },
+  'nerve.thoracodorsal_nerve': {
+    where: 'Runs inferolaterally along the posterior axillary wall with the thoracodorsal artery',
+    from: 'Posterior cord',
+    to: 'Latissimus dorsi'
+  },
+  'nerve.inferior_subscapular_nerve': {
+    where: 'Runs inferolaterally on subscapularis (the lower subscapular nerve)',
+    from: 'Posterior cord',
+    to: 'Lower part of subscapularis and teres major'
+  },
+  'nerve.medial_brachial_cutaneous_nerve': {
+    where: 'Runs along the medial side of the axillary and brachial veins',
+    from: 'Medial cord',
+    to: 'Skin of the medial arm'
+  },
+  'nerve.medial_antebrachial_cutaneous_nerve': {
+    where: 'Runs between the axillary artery and vein, then pierces the deep fascia with the basilic vein',
+    from: 'Medial cord',
+    to: 'Skin of the medial forearm'
+  },
+  // ---- lumbar plexus ----
+  'nerve.ilio_inguinal_nerve': {
+    where: 'Crosses quadratus lumborum and iliacus, pierces the abdominal wall and runs through the inguinal canal to the superficial inguinal ring',
+    from: 'L1 anterior ramus',
+    to: 'Lowest fibres of internal oblique and transversus abdominis; skin of the upper medial thigh'
+  },
+  'nerve.genitofemoral_nerve': {
+    where: 'Emerges on the anterior surface of psoas major and descends on it',
+    from: 'L1 and L2 anterior rami',
+    to: 'Divides into a genital branch and a femoral branch; the femoral branch supplies skin over the femoral triangle'
+  },
+  'nerve.lateral_femoral_cutaneous_nerve': {
+    where: 'Crosses iliacus and passes deep to the inguinal ligament just medial to the anterior superior iliac spine (compression → meralgia paresthetica)',
+    from: 'L2 and L3 anterior rami',
+    to: 'Skin of the anterior and lateral thigh'
+  },
+  'nerve.femoral_nerve': {
+    where: 'Emerges from the lateral border of psoas major, descends between psoas and iliacus, and passes deep to the inguinal ligament lateral to the femoral artery (NAVeL, lateral → medial)',
+    from: 'Lumbar plexus (L2–L4)',
+    to: 'Iliacus, pectineus, sartorius and quadriceps femoris; skin of the anterior thigh and, via the saphenous nerve, the medial leg and foot'
+  },
+  'nerve.obturator_nerve': {
+    where: 'Emerges from the medial border of psoas major, runs along the lateral pelvic wall and leaves the pelvis through the obturator canal',
+    from: 'Lumbar plexus (L2–L4)',
+    to: 'Adductor longus, adductor brevis, the adductor part of adductor magnus, gracilis and obturator externus; skin of the medial thigh'
+  },
+  'nerve.saphenous_nerve': {
+    where: 'Descends through the adductor canal, then runs with the great saphenous vein down the medial leg',
+    from: 'Femoral nerve',
+    to: 'Skin of the medial leg and the medial side of the foot'
+  },
+  // ---- sacral plexus ----
+  'nerve.superior_gluteal_nerve': {
+    where: 'Leaves the pelvis through the greater sciatic foramen above piriformis and runs between gluteus medius and gluteus minimus',
+    from: 'Sacral plexus (L4–S1)',
+    to: 'Gluteus medius, gluteus minimus and tensor fasciae latae (injury → Trendelenburg sign)'
+  },
+  'nerve.sciatic_nerve': {
+    where: 'Leaves the pelvis through the greater sciatic foramen below piriformis, descends deep to gluteus maximus and the long head of biceps femoris, and usually divides into the tibial and common fibular nerves above the popliteal fossa',
+    from: 'Sacral plexus (L4–S3)',
+    to: 'The hamstrings and the hamstring part of adductor magnus; through its tibial and common fibular divisions, every muscle below the knee'
+  },
+  'nerve.posterior_femoral_cutaneous_nerve': {
+    where: 'Leaves the pelvis below piriformis and descends deep to the fascia lata down the middle of the back of the thigh',
+    from: 'Sacral plexus (S1–S3)',
+    to: 'Skin of the lower buttock, posterior thigh and popliteal fossa'
+  },
+  'nerve.pudendal_nerve': {
+    where: 'Leaves the pelvis through the greater sciatic foramen below piriformis, hooks around the sacrospinous ligament and enters the perineum through the lesser sciatic foramen to run in the pudendal canal',
+    from: 'Sacral plexus (S2–S4)',
+    to: 'The main nerve of the perineum, including the external anal and external urethral sphincters'
+  },
+  'nerve.nerve_to_piriformis_muscle': {
+    where: 'Enters the anterior (pelvic) surface of piriformis',
+    from: 'Sacral plexus (S1–S2)',
+    to: 'Piriformis'
+  },
+  'nerve.nerve_to_quadratus_femoris_muscle': {
+    where: 'Leaves the pelvis below piriformis, deep to the sciatic nerve',
+    from: 'Sacral plexus (L4–S1)',
+    to: 'Quadratus femoris and gemellus inferior; the hip joint'
+  },
+  // ---- leg and foot ----
+  'nerve.tibial_nerve': {
+    where: 'Descends through the popliteal fossa and the posterior compartment of the leg, then passes behind the medial malleolus (tarsal tunnel), where it divides into the medial and lateral plantar nerves',
+    from: 'Sciatic nerve',
+    to: 'All posterior compartment muscles of the leg (gastrocnemius, soleus, plantaris, popliteus, tibialis posterior, flexor digitorum longus, flexor hallucis longus); the sole via the plantar nerves'
+  },
+  'nerve.common_fibular_nerve': {
+    where: 'Follows the medial border of biceps femoris out of the popliteal fossa and winds around the neck of the fibula, where it divides into the superficial and deep fibular nerves (injury here → foot drop)',
+    from: 'Sciatic nerve',
+    to: 'Short head of biceps femoris; through its branches, the anterior and lateral compartments of the leg'
+  },
+  'nerve.deep_fibular_nerve': {
+    where: 'Pierces extensor digitorum longus and descends on the interosseous membrane with the anterior tibial artery',
+    from: 'Common fibular nerve',
+    to: 'Anterior compartment (tibialis anterior, extensor hallucis longus, extensor digitorum longus, fibularis tertius) and extensor digitorum brevis; skin of the first web space'
+  },
+  'nerve.superficial_fibular_nerve': {
+    where: 'Descends in the lateral compartment between the fibularis muscles and extensor digitorum longus, becoming cutaneous in the distal third of the leg',
+    from: 'Common fibular nerve',
+    to: 'Fibularis longus and fibularis brevis; skin of the distal anterolateral leg and most of the dorsum of the foot'
+  },
+  'nerve.sural_nerve': {
+    where: 'Descends with the small saphenous vein and passes behind the lateral malleolus',
+    from: 'Tibial and common fibular nerves',
+    to: 'Skin of the posterolateral leg and the lateral side of the foot'
+  },
+  'nerve.medial_plantar_nerve': {
+    where: 'Runs forward in the sole between abductor hallucis and flexor digitorum brevis',
+    from: 'Tibial nerve',
+    to: 'Abductor hallucis, flexor digitorum brevis, flexor hallucis brevis and the first lumbrical; skin of the medial sole and medial 3½ toes'
+  },
+  'nerve.lateral_plantar_nerve': {
+    where: 'Runs laterally across the sole between flexor digitorum brevis and quadratus plantae',
+    from: 'Tibial nerve',
+    to: 'Most intrinsic muscles of the sole (quadratus plantae, abductor digiti minimi, adductor hallucis, the interossei and the lateral three lumbricals); skin of the lateral sole and lateral 1½ toes'
+  },
+  // ---- cranial nerves ----
+  'nerve.oculomotor_nerve': {
+    where: 'Emerges from the interpeduncular fossa of the midbrain, runs in the lateral wall of the cavernous sinus and enters the orbit through the superior orbital fissure within the common tendinous ring',
+    from: 'Midbrain',
+    to: 'Levator palpebrae superioris, superior, inferior and medial recti and inferior oblique; parasympathetic fibres to sphincter pupillae and the ciliary muscle via the ciliary ganglion (CN III)'
+  },
+  'nerve.trigeminal_nerve': {
+    where: 'Emerges from the lateral pons; its sensory (trigeminal) ganglion lies in the trigeminal cave; divides into the ophthalmic, maxillary and mandibular nerves',
+    from: 'Pons',
+    to: 'Sensation from the face, scalp, eye, nose, mouth and teeth; muscles of mastication via the mandibular nerve (CN V)'
+  },
+  'nerve.abducens_nerve': {
+    where: 'Emerges at the junction of the pons and medulla, runs a long course up the clivus and through the cavernous sinus, and enters the orbit through the superior orbital fissure within the common tendinous ring',
+    from: 'Pons (pontomedullary junction)',
+    to: 'Lateral rectus (CN VI)'
+  },
+  'nerve.facial_nerve': {
+    where: 'Emerges at the pontomedullary junction, enters the internal acoustic meatus, runs in the facial canal, leaves the skull through the stylomastoid foramen and branches within the parotid gland',
+    from: 'Pons (pontomedullary junction)',
+    to: 'Muscles of facial expression, stapedius, the posterior belly of digastric and stylohyoid; taste from the anterior two-thirds of the tongue (chorda tympani); the lacrimal, submandibular and sublingual glands (CN VII)'
+  },
+  'nerve.vestibulocochlear_nerve': {
+    where: 'Emerges at the cerebellopontine angle (pontomedullary junction) and enters the internal acoustic meatus with the facial nerve',
+    from: 'Pons (pontomedullary junction)',
+    to: 'Hearing (cochlear nerve) and balance (vestibular nerve) (CN VIII)'
+  },
+  'nerve.glossopharyngeal_nerve': {
+    where: 'Emerges from the side of the medulla and leaves the skull through the jugular foramen',
+    from: 'Medulla oblongata',
+    to: 'Stylopharyngeus; general sensation and taste from the posterior third of the tongue, the pharynx, carotid sinus and carotid body; the parotid gland via the otic ganglion (CN IX)'
+  },
+  'nerve.right_vagus_nerve': {
+    where: 'Leaves the skull through the jugular foramen, descends in the carotid sheath, crosses anterior to the right subclavian artery (giving the right recurrent laryngeal nerve, which hooks under it) and passes posterior to the root of the right lung onto the esophagus',
+    from: 'Medulla oblongata',
+    to: 'Pharynx and larynx (most muscles), heart, lungs and the gut as far as the left colic flexure (parasympathetic) (CN X)'
+  },
+  'nerve.left_vagus_nerve': {
+    where: 'Leaves the skull through the jugular foramen, descends in the carotid sheath, crosses the left side of the aortic arch (giving the left recurrent laryngeal nerve, which hooks under the arch beside the ligamentum arteriosum) and passes posterior to the root of the left lung onto the esophagus',
+    from: 'Medulla oblongata',
+    to: 'Pharynx and larynx (most muscles), heart, lungs and the gut as far as the left colic flexure (parasympathetic) (CN X)'
+  },
+  'nerve.accessory_nerve': {
+    where: 'Rootlets from the upper cervical cord ascend through the foramen magnum, then leave through the jugular foramen; the nerve crosses the posterior triangle of the neck',
+    from: 'Upper cervical spinal cord',
+    to: 'Sternocleidomastoid and trapezius (CN XI)'
+  },
+  'nerve.hypoglossal_nerve': {
+    where: 'Emerges from the medulla between the pyramid and the olive, leaves through the hypoglossal canal and loops forward below the posterior belly of digastric into the tongue',
+    from: 'Medulla oblongata',
+    to: 'All intrinsic and extrinsic muscles of the tongue except palatoglossus (CN XII)'
+  },
+  // ---- trigeminal branches ----
+  'nerve.maxillary_nerve': {
+    where: 'Runs in the lateral wall of the cavernous sinus, leaves the skull through the foramen rotundum into the pterygopalatine fossa, and continues as the infra-orbital nerve',
+    from: 'Trigeminal nerve (CN V)',
+    to: 'Sensation from the cheek, upper lip, upper teeth, palate, nasal cavity and maxillary sinus (CN V2)'
+  },
+  'nerve.anterior_division_of_mandibular_nerve': {
+    where: 'The smaller division of the mandibular nerve, in the infratemporal fossa just below the foramen ovale',
+    from: 'Mandibular nerve (CN V3)',
+    to: 'Masseter, temporalis and lateral pterygoid; the buccal nerve'
+  },
+  'nerve.posterior_division_of_mandibular_nerve': {
+    where: 'The larger division of the mandibular nerve, in the infratemporal fossa just below the foramen ovale',
+    from: 'Mandibular nerve (CN V3)',
+    to: 'The auriculotemporal, lingual and inferior alveolar nerves'
+  },
+  'nerve.buccal_nerve': {
+    where: 'Passes between the two heads of lateral pterygoid onto the surface of buccinator',
+    from: 'Mandibular nerve (anterior division)',
+    to: 'Skin and mucosa of the cheek (sensory only: buccinator itself is supplied by the facial nerve)'
+  },
+  'nerve.lingual_nerve': {
+    where: 'Descends between medial pterygoid and the ramus of the mandible, then runs in the floor of the mouth close to the lower third molar; joined by the chorda tympani',
+    from: 'Mandibular nerve (posterior division)',
+    to: 'General sensation from the anterior two-thirds of the tongue and the floor of the mouth; carries chorda tympani fibres (taste and secretomotor)'
+  },
+  'nerve.inferior_alveolar_nerve': {
+    where: 'Enters the mandibular foramen and runs in the mandibular canal; ends as the mental nerve',
+    from: 'Mandibular nerve (posterior division)',
+    to: 'The lower teeth; mylohyoid and the anterior belly of digastric (via the nerve to mylohyoid); the chin and lower lip (via the mental nerve)'
+  },
+  'nerve.mental_nerve': {
+    where: 'Emerges from the mental foramen below the second lower premolar',
+    from: 'Inferior alveolar nerve',
+    to: 'Skin of the chin and the lower lip'
+  },
+  'nerve.nerve_to_mylohyoid_muscle': {
+    where: 'Arises just before the mandibular foramen and runs in the mylohyoid groove of the mandible',
+    from: 'Inferior alveolar nerve',
+    to: 'Mylohyoid and the anterior belly of digastric'
+  },
+  'nerve.chorda_tympani': {
+    where: 'Crosses the middle ear over the tympanic membrane, leaves through the petrotympanic fissure and joins the lingual nerve',
+    from: 'Facial nerve (CN VII)',
+    to: 'Taste from the anterior two-thirds of the tongue; preganglionic parasympathetic fibres to the submandibular and sublingual glands'
+  },
+  // ---- spinal cord, roots and autonomic ----
+  'cns.spinal_cord': {
+    where: 'In the vertebral canal from the foramen magnum to about the L1–L2 disc in adults, where it tapers as the conus medullaris; gives 31 pairs of spinal nerves',
+    supply: 'One anterior and two posterior spinal arteries, reinforced by segmental medullary arteries (including the great anterior segmental medullary artery of Adamkiewicz)',
+    fn: 'Carries ascending sensory and descending motor tracts; grey matter holds motor neurons (anterior horn) and sensory relay neurons (posterior horn)'
+  },
+  'nerve.cauda_equina': {
+    where: 'Bundle of lumbar, sacral and coccygeal nerve roots in the lumbar cistern below the conus medullaris (about L2)',
+    from: 'Spinal cord (conus medullaris)',
+    to: 'Roots of the L2–Co1 spinal nerves: lower limbs, perineum, bladder and bowel'
+  },
+  'nerve.anterior_root_of_spinal_nerve': {
+    where: 'Leaves the anterolateral surface of the spinal cord and joins the posterior root at the intervertebral foramen to form the spinal nerve',
+    from: 'Anterior horn of the spinal cord',
+    to: 'Motor (efferent) fibres; also preganglionic sympathetic fibres at T1–L2'
+  },
+  'nerve.posterior_root_of_spinal_nerve': {
+    where: 'Enters the posterolateral surface of the spinal cord; carries the spinal (posterior root) ganglion in the intervertebral foramen',
+    from: 'Spinal ganglion',
+    to: 'Sensory (afferent) fibres from the body to the posterior horn'
+  },
+  'nerve.sympathetic_trunk': {
+    where: 'Paired chain of ganglia beside the vertebral bodies from the base of the skull to the coccyx',
+    from: 'Preganglionic fibres from T1–L2',
+    to: 'Postganglionic fibres to every spinal nerve (grey rami communicantes), the head and neck, the thoracic viscera and, via the splanchnic nerves, the abdominal and pelvic viscera'
+  },
+  'nerve.intercostal_nerves': {
+    where: 'Run in the costal groove of each rib between the internal and innermost intercostal muscles, below the posterior intercostal vein and artery (VAN, superior → inferior)',
+    from: 'Anterior rami of T1–T11',
+    to: 'The intercostal muscles, the anterolateral abdominal wall (T7–T11), and skin of the chest and abdomen'
   }
 }
 
