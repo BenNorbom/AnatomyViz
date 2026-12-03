@@ -48,7 +48,11 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
     if (prompt.startsWith('Which nerve')) {
       const label = await page.evaluate(() => (window as any).__nerveAnswer())
       if (shots < 3) await page.screenshot({ path: path.join(SHOTS, '15b-nerve.png') }), shots++
-      await page.locator('.choices button', { hasText: label }).first().click()
+      // Pick the exact answer: one option can contain another ("Lower subscapular nerve" / "Upper and lower subscapular nerves").
+      const options = page.locator('.choices button')
+      const texts = (await options.allTextContents()).map((t) => t.trim())
+      const exact = texts.indexOf(String(label).trim())
+      await options.nth(exact >= 0 ? exact : Math.max(0, texts.findIndex((t) => t.includes(label)))).click()
     } else if (prompt.startsWith('Name the highlighted')) {
       // answer honestly using the highlighted structure's name via debug hook
       const name = await page.evaluate(() => (window as any).__highlightedName?.() ?? '')

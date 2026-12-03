@@ -33,7 +33,13 @@ async function playLesson(page: Page, prefix: string) {
       } else {
         const label = await page.evaluate(() => (window as any).__mcAnswer())
         await snap('check-' + st.type)
-        await page.locator('.lesson-card button.mc', { hasText: label.slice(0, 40) }).first().click()
+        // Pick the exact answer: one option can contain another (e.g. "Lower subscapular nerve" inside "Upper and lower subscapular nerves").
+        const options = page.locator('.lesson-card button.mc')
+        const texts = (await options.allTextContents()).map((t) => t.trim())
+        let pick = texts.indexOf(label.trim())
+        if (pick < 0) pick = texts.findIndex((t) => t.startsWith(label.slice(0, 40)))
+        if (pick < 0) pick = texts.findIndex((t) => t.includes(label.slice(0, 40)))
+        await options.nth(Math.max(0, pick)).click()
       }
     } else if (st.kind === 'dissect') {
       if (!st.target) { await page.waitForTimeout(300); continue }

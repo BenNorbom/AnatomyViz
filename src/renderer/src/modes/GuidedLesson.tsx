@@ -65,6 +65,8 @@ export function GuidedLesson({
   const [score, setScore] = useState({ correct: 0, total: 0 })
   const [removed, setRemoved] = useState<Set<string>>(new Set())
   const [target, setTarget] = useState<string | null>(null)
+  /** true while the next dissection target is being chosen (no structure to name yet, and nothing to skip) */
+  const [finding, setFinding] = useState(false)
   const [finished, setFinished] = useState(false)
   const t0 = useRef(Date.now())
   const step: Step | null = steps ? steps[si] : null
@@ -191,12 +193,15 @@ export function GuidedLesson({
     const left = ids.filter((id) => !gone.has(id))
     if (!v || !left.length) {
       setTarget(null)
+      setFinding(false)
       return
     }
+    setFinding(true)
     requestAnimationFrame(() => {
       const ex = v.exposure(Object.fromEntries(left.map((id) => [id, meshesOf(id)])), 32)
       const best = left.slice().sort((a, b) => ex[b].exposed - ex[a].exposed)[0]
       setTarget(best)
+      setFinding(false)
       t0.current = Date.now()
     })
   }
@@ -300,10 +305,14 @@ export function GuidedLesson({
       setRemoved(gone)
       setFeedback(null)
       setTyped('')
+      // Clear the target at once: until the next one is picked, nothing may be answered against the removed structure.
+      setTarget(null)
       if (gone.size >= ids.length) {
-        setTarget(null)
         setTimeout(() => setSi(si + 1), 700)
-      } else setTimeout(() => pickDissectTarget(gone), 750) // let the peeled structure fade first
+      } else {
+        setFinding(true)
+        setTimeout(() => pickDissectTarget(gone), 750) // let the peeled structure fade first
+      }
       return
     }
     if (si + 1 < steps.length) setSi(si + 1)
@@ -341,7 +350,7 @@ export function GuidedLesson({
   const answered = !!feedback
   const canContinue =
     !!step &&
-    (step.kind === 'overview' || step.kind === 'introduce' || step.kind === 'contrast' || (step.kind === 'check' && answered) || (step.kind === 'dissect' && (answered || !target)))
+    (step.kind === 'overview' || step.kind === 'introduce' || step.kind === 'contrast' || (step.kind === 'check' && answered) || (step.kind === 'dissect' && (answered || (!target && !finding))))
 
   return (
     <div className="workspace lesson-layout">
