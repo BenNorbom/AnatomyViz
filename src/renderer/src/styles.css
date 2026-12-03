@@ -116,3 +116,21 @@ table.contrast td { padding: 6px; vertical-align: top; border-top: 1px solid var
 table.contrast td.ca { border-left: 3px solid #ffc93c; } table.contrast td.cb { border-left: 3px solid var(--accent); }
 .lesson-card .feedback { font-size: 14px; }
 .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 2px; vertical-align: baseline; border: 1px solid #0005; }
+
+/* Lessons: one collapsible section per category, regions inside */
+.lesson-category { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.lesson-category > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 14px 16px; border-radius: 12px; user-select: none;
+}
+.lesson-category > summary::-webkit-details-marker { display: none; }
+.lesson-category > summary::before {
+  content: ''; width: 7px; height: 7px; flex: none; margin-right: 2px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg); transition: transform 0.15s;
+}
+.lesson-category[open] > summary::before { transform: rotate(45deg); }
+.lesson-category > summary:hover { background: var(--panel-2); }
+.lesson-category-title { font-size: 17px; font-weight: 650; flex: 1; }
+.lesson-region { padding: 4px 16px 16px; }
+.lesson-region > h3 { margin: 6px 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }

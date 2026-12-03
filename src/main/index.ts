@@ -37,7 +37,7 @@ function createWindow() {
     }
   })
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith(REPO_URL)) shell.openExternal(url)
+    if (url.startsWith(REPO_URL) || url.startsWith('https://github.com/settings/tokens')) shell.openExternal(url)
     return { action: 'deny' }
   })
   if (process.env.ELECTRON_RENDERER_URL) win.loadURL(process.env.ELECTRON_RENDERER_URL)

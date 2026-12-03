@@ -116,3 +116,11 @@ describe('answer matching over the real catalog', () => {
     expect(m.check('coeliac trunk', 'artery.celiac_trunk').correct).toBe(true)
   })
 })
+
+describe('lesson categories', () => {
+  it('puts every lesson in exactly one category and region', async () => {
+    const { ALL_LESSONS, lessonsByCategory } = await import('../src/shared/curriculum')
+    const grouped = lessonsByCategory().flatMap((c) => c.regions.flatMap((r) => r.lessons.map((l) => l.id)))
+    expect(grouped.sort()).toEqual(ALL_LESSONS.map((l) => l.id).sort())
+  })
+})

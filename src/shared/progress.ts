@@ -45,6 +45,8 @@ export interface ProgressData {
   createdAt: string
   updatedAt: string
   settings: Settings
+  /** when settings were last changed on any device (used by sync to pick the newer settings) */
+  settingsUpdatedAt?: string
   /** key = `${structureId}:${skill}` */
   items: Record<string, ItemProgress>
   lessons: Record<string, LessonProgress>
