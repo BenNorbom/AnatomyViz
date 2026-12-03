@@ -34,6 +34,7 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
   const first = await launch()
   const { page } = first
   await page.getByTestId('nav-lessons').click()
+  await page.getByTestId('category-muscles').locator('summary').click()
   await page.screenshot({ path: path.join(SHOTS, '10-lessons.png') })
   // Rotator cuff lesson
   const card = page.locator('.card', { hasText: 'Deltoid & rotator cuff' })

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CURRICULUM, type Lesson } from '@shared/curriculum'
+import { CURRICULUM, lessonsByCategory, type Lesson } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
 import { STRUCTURES, meshesOf, sidesOf, sourceNote, systemsOf } from '../data/catalog'
 import { useApp } from '../state/store'
@@ -9,6 +9,10 @@ import { FactsCard } from '../ui/FactsCard'
 import { GuidedLesson } from './GuidedLesson'
 
 const PASS = 0.8
+const GROUPS = lessonsByCategory()
+// Which categories are expanded. Closed when the app starts; remembered while it runs, so coming back
+// from a lesson shows the list the way you left it.
+const openCategories = new Set<string>()
 
 export function Lessons({ startLessonId, onStarted }: { startLessonId?: string | null; onStarted?: () => void }) {
   const [active, setActive] = useState<Lesson | null>(null)
@@ -91,68 +95,91 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
       <p className="muted">
         <b>Start</b> builds the region up on the skeleton one structure at a time — origins glow green, insertions purple — with quick checks along the way and a dissection at the end. <b>Dissect</b> jumps straight to peeling the region apart; <b>Practice only</b> is a fast mixed drill. Score 80% in the full lesson to complete it. Once a lesson is complete, <b>Review</b> skips the build-up and quizzes every structure in a random order; <b>Relearn</b> replays the full lesson.
       </p>
-      {CURRICULUM.map((u) => (
-        <div key={u.id} style={{ marginTop: 22 }}>
-          <h2>{u.title}</h2>
-          <div className="grid2">
-            {u.lessons.map((l) => {
-              const done = progress.lessons[l.id]
-              const m = l.structures.reduce((a, id) => a + mastery(progress, id), 0) / l.structures.length
-              return (
-                <div key={l.id} className="card col">
-                  <div className="row" style={{ justifyContent: 'space-between' }}>
-                    <h3 style={{ margin: 0 }}>{l.title}</h3>
-                    {done ? <span className="tag good">✓ {Math.round(done.bestScore * 100)}%</span> : <span className="tag">new</span>}
-                  </div>
-                  <div className="muted small">{l.structures.length} structures</div>
-                  <div className="bar">
-                    <div style={{ width: `${Math.round(m * 100)}%` }} />
-                  </div>
-                  <div className="row">
-                    <button
-                      className="primary"
-                      onClick={() => {
-                        setActive(l)
-                        setPhase(done ? 'review' : 'guided')
-                      }}
-                    >
-                      {done ? 'Review' : 'Start'}
-                    </button>
-                    {done && (
-                      <button
-                        title="Walk through the whole lesson again from the beginning"
-                        onClick={() => {
-                          setActive(l)
-                          setPhase('guided')
-                        }}
-                      >
-                        Relearn
-                      </button>
-                    )}
-                    <button
-                      onClick={() => {
-                        setActive(l)
-                        setPhase('drill')
-                      }}
-                    >
-                      Practice only
-                    </button>
-                    <button
-                      title="Name the outermost structure to peel it away, layer by layer"
-                      onClick={() => {
-                        setActive(l)
-                        setPhase('dissect')
-                      }}
-                    >
-                      Dissect
-                    </button>
-                  </div>
+      {GROUPS.map((c) => {
+        const lessons = c.regions.flatMap((r) => r.lessons)
+        const doneCount = lessons.filter((l) => progress.lessons[l.id]).length
+        return (
+          <details
+            key={c.id}
+            className="lesson-category"
+            data-testid={`category-${c.id}`}
+            open={openCategories.has(c.id)}
+            onToggle={(e) => {
+              if ((e.currentTarget as HTMLDetailsElement).open) openCategories.add(c.id)
+              else openCategories.delete(c.id)
+            }}
+          >
+            <summary>
+              <span className="lesson-category-title">{c.title}</span>
+              <span className="muted small">
+                {doneCount} / {lessons.length} complete
+              </span>
+            </summary>
+            {c.regions.map((r) => (
+              <div key={r.id} className="lesson-region">
+                <h3 className="muted">{r.title}</h3>
+                <div className="grid2">
+                  {r.lessons.map((l) => {
+                    const done = progress.lessons[l.id]
+                    const m = l.structures.reduce((a, id) => a + mastery(progress, id), 0) / l.structures.length
+                    return (
+                      <div key={l.id} className="card col">
+                        <div className="row" style={{ justifyContent: 'space-between' }}>
+                          <h3 style={{ margin: 0 }}>{l.title}</h3>
+                          {done ? <span className="tag good">✓ {Math.round(done.bestScore * 100)}%</span> : <span className="tag">new</span>}
+                        </div>
+                        <div className="muted small">{l.structures.length} structures</div>
+                        <div className="bar">
+                          <div style={{ width: `${Math.round(m * 100)}%` }} />
+                        </div>
+                        <div className="row">
+                          <button
+                            className="primary"
+                            onClick={() => {
+                              setActive(l)
+                              setPhase(done ? 'review' : 'guided')
+                            }}
+                          >
+                            {done ? 'Review' : 'Start'}
+                          </button>
+                          {done && (
+                            <button
+                              title="Walk through the whole lesson again from the beginning"
+                              onClick={() => {
+                                setActive(l)
+                                setPhase('guided')
+                              }}
+                            >
+                              Relearn
+                            </button>
+                          )}
+                          <button
+                            onClick={() => {
+                              setActive(l)
+                              setPhase('drill')
+                            }}
+                          >
+                            Practice only
+                          </button>
+                          <button
+                            title="Name the outermost structure to peel it away, layer by layer"
+                            onClick={() => {
+                              setActive(l)
+                              setPhase('dissect')
+                            }}
+                          >
+                            Dissect
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
-              )
-            })}
-          </div>
-        </div>
-      ))}
+              </div>
+            ))}
+          </details>
+        )
+      })}
     </div>
   )
 }

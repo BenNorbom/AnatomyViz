@@ -16,6 +16,8 @@ interface AppState {
   completeLesson(lessonId: string, score: number): void
   setNote(structureId: string, note: string): void
   update(fn: (p: ProgressData) => ProgressData): void
+  /** Replace progress with a merged copy from sync (saved locally, does not count as a local change). */
+  applySynced(p: ProgressData): void
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | null = null
@@ -71,6 +73,11 @@ export const useApp = create<AppState>((set, get) => ({
   },
   update(fn) {
     set((s) => ({ progress: fn(s.progress) }))
+    scheduleSave(get)
+  },
+  applySynced(p) {
+    if (get().readOnly) return
+    set({ progress: p })
     scheduleSave(get)
   }
 }))

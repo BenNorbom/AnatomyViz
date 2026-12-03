@@ -28,6 +28,7 @@ test('completed lesson: Review skips the build-up and goes straight to the (shuf
   test.setTimeout(180000)
   const { app, page } = await launch(seed())
   await page.getByTestId('nav-lessons').click()
+  await page.getByTestId('category-bones').locator('summary').click()
   await page.locator('.card', { hasText: 'Carpal bones' }).getByRole('button', { name: 'Review' }).click()
   await page.waitForSelector('[data-testid="lesson-next"]', { timeout: 120000 })
   await expect(page.locator('.lesson-card')).toContainText('random order')

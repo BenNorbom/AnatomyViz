@@ -161,3 +161,64 @@ export const CURRICULUM: Unit[] = [
 
 export const ALL_LESSONS: Lesson[] = CURRICULUM.flatMap((u) => u.lessons)
 export const unitOfLesson = (lessonId: string) => CURRICULUM.find((u) => u.lessons.some((l) => l.id === lessonId))!
+
+// ---- Lesson categories (how the Lessons screen is grouped: category first, then body region) ----
+// A lesson's category is the kind of structure most of it teaches. Arteries and veins count together as
+// blood vessels; a tie goes to the earlier category in this list. CATEGORY_OVERRIDES fixes mixed lessons
+// where the count gives the wrong answer.
+export const CATEGORIES = [
+  { id: 'bones', title: 'Bones' },
+  { id: 'muscles', title: 'Muscles' },
+  { id: 'organs', title: 'Organs' },
+  { id: 'vessels', title: 'Blood vessels' },
+  { id: 'nerves', title: 'Nerves' },
+  { id: 'cns', title: 'Brain & spinal cord' },
+  { id: 'connective', title: 'Cartilage & connective tissue' }
+] as const
+export type CategoryId = (typeof CATEGORIES)[number]['id']
+
+const CATEGORY_OF_SYSTEM: Record<string, CategoryId> = {
+  bone: 'bones',
+  muscle: 'muscles',
+  organ: 'organs',
+  artery: 'vessels',
+  vein: 'vessels',
+  nerve: 'nerves',
+  cns: 'cns',
+  connective: 'connective'
+}
+
+const CATEGORY_OVERRIDES: Record<string, CategoryId> = {
+  'th.mediastinum': 'organs', // esophagus & thymus with the azygos veins
+  'pv.viscera_vessels': 'organs' // bladder & rectum with the iliac vessels
+}
+
+export function lessonCategory(lesson: Lesson): CategoryId {
+  const forced = CATEGORY_OVERRIDES[lesson.id]
+  if (forced) return forced
+  const counts = new Map<CategoryId, number>()
+  for (const s of lesson.structures) {
+    const c = CATEGORY_OF_SYSTEM[s.split('.')[0]]
+    if (c) counts.set(c, (counts.get(c) ?? 0) + 1)
+  }
+  let best: CategoryId = 'organs'
+  let bestN = -1
+  for (const { id } of CATEGORIES) {
+    const n = counts.get(id) ?? 0
+    if (n > bestN) [best, bestN] = [id, n]
+  }
+  return best
+}
+
+/** Region name for grouping inside a category ("Pelvis (bones & walls)" → "Pelvis"). */
+export const regionTitle = (unit: Unit) => unit.title.replace(/\s*\(.*\)\s*$/, '')
+
+/** Lessons grouped by category, then by region in curriculum order. Empty groups are left out. */
+export function lessonsByCategory() {
+  return CATEGORIES.map((c) => ({
+    ...c,
+    regions: CURRICULUM.map((u) => ({ id: u.id, title: regionTitle(u), lessons: u.lessons.filter((l) => lessonCategory(l) === c.id) })).filter(
+      (r) => r.lessons.length
+    )
+  })).filter((c) => c.regions.length)
+}

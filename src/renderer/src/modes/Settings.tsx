@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../state/store'
 import { ATTRIBUTION, STRUCTURE_LIST } from '../data/catalog'
 import { describeUpdate, installUpdate, useUpdateStatus } from '../ui/UpdateBanner'
+import { TOKEN_URL, connectSync, disconnectSync, syncNow, useSyncStatus } from '../state/sync'
 
 export function Settings() {
   const progress = useApp((s) => s.progress)
@@ -13,7 +14,7 @@ export function Settings() {
     window.anatomy?.appInfo().then(setInfo)
   }, [])
   const upd = useUpdateStatus()
-  const set = (k: keyof typeof progress.settings, v: any) => update((p) => ({ ...p, settings: { ...p.settings, [k]: v } }))
+  const set = (k: keyof typeof progress.settings, v: any) => update((p) => ({ ...p, settings: { ...p.settings, [k]: v }, settingsUpdatedAt: new Date().toISOString() }))
 
   return (
     <div className="page" style={{ maxWidth: 760 }}>
@@ -63,6 +64,8 @@ export function Settings() {
         {msg && <div className="small">{msg}</div>}
       </div>
 
+      <SyncCard />
+
       <div className="card col" style={{ marginTop: 14 }}>
         <h3>Updates</h3>
         <div className="small" data-testid="update-status">{describeUpdate(upd)}</div>
@@ -91,6 +94,102 @@ export function Settings() {
           included.
         </div>
       </div>
+    </div>
+  )
+}
+
+function ago(iso?: string): string {
+  if (!iso) return 'not yet'
+  const s = Math.round((Date.now() - Date.parse(iso)) / 1000)
+  if (s < 60) return 'just now'
+  if (s < 3600) return `${Math.round(s / 60)} min ago`
+  if (s < 86400) return `${Math.round(s / 3600)} h ago`
+  return new Date(iso).toLocaleDateString()
+}
+
+function SyncCard() {
+  const st = useSyncStatus()
+  const [token, setToken] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const [, tick] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => tick((n) => n + 1), 30_000)
+    return () => clearInterval(t)
+  }, [])
+
+  return (
+    <div className="card col" style={{ marginTop: 14 }} data-testid="sync-card">
+      <h3>Sync between devices</h3>
+      {st.connected ? (
+        <>
+          <div className="small">
+            {st.state === 'syncing' ? 'Syncing…' : `Last synced ${ago(st.lastSync)}.`}
+            {st.message && <span className={st.state === 'error' ? undefined : 'muted'} style={st.state === 'error' ? { color: 'var(--bad)' } : undefined}> {st.message}</span>}
+          </div>
+          <div className="row">
+            <button onClick={() => syncNow()} disabled={st.state === 'syncing'}>
+              Sync now
+            </button>
+            <button
+              onClick={() => {
+                if (confirm('Stop syncing on this device? Your progress here is kept.')) disconnectSync()
+              }}
+            >
+              Disconnect
+            </button>
+          </div>
+          <div className="small muted">
+            Syncs when the app opens, about 20 seconds after you study, when you switch away or come back, and every 5 minutes. Study from
+            either device is combined; nothing is overwritten.
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="muted small">
+            Keep your phone and computer in step through a private GitHub Gist. Do this once on each device, with the same GitHub account:
+          </p>
+          <ol className="small" style={{ margin: 0, paddingLeft: 20 }}>
+            <li>
+              <a href={TOKEN_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>
+                Create a GitHub token
+              </a>{' '}
+              (it is pre-set to the <b>gist</b> permission only; choose "No expiration" or a long expiry), then copy it.
+            </li>
+            <li>Paste it below and tap Connect. Your progress on this device is merged with the other one.</li>
+          </ol>
+          <div className="row">
+            <input
+              type="password"
+              autoComplete="off"
+              placeholder="ghp_…"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              style={{ flex: 1, minWidth: 0, maxWidth: 360 }}
+            />
+            <button
+              className="primary"
+              disabled={busy || !token.trim()}
+              onClick={async () => {
+                setBusy(true)
+                setErr(null)
+                try {
+                  await connectSync(token)
+                  setToken('')
+                } catch (e) {
+                  setErr(e instanceof TypeError ? 'Could not reach GitHub. Check your connection.' : (e as Error).message)
+                } finally {
+                  setBusy(false)
+                }
+              }}
+            >
+              {busy ? 'Connecting…' : 'Connect'}
+            </button>
+          </div>
+          {err && <div className="small" style={{ color: 'var(--bad)' }}>{err}</div>}
+          <div className="small muted">The token is stored only on this device. It can read and write your gists, nothing else.</div>
+        </>
+      )}
     </div>
   )
 }
