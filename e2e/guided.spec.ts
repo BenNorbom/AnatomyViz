@@ -57,7 +57,7 @@ async function playLesson(page: Page, prefix: string) {
 }
 
 test('guided muscle lesson: build-up, checks, contrast, dissection → completed', async () => {
-  test.setTimeout(300000)
+  test.setTimeout(600000) // 10 muscles since the pectoral and shoulder lessons were combined (v1.3.0)
   const { app, page, userData, errors } = await launch()
   await page.getByTestId('nav-lessons').click()
   await page.getByTestId('category-muscles').locator('summary').click()

@@ -31,6 +31,7 @@ async function clickStructure(page: Page, structureName: string) {
 }
 
 test('lesson: tour → find/name/pins drill → completion saved and survives restart', async () => {
+  test.setTimeout(600000) // the shoulder lesson grew to 10 muscles (v1.3.0): its drill is now 31 questions
   const first = await launch()
   const { page } = first
   await page.getByTestId('nav-lessons').click()
