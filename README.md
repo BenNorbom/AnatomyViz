@@ -73,7 +73,7 @@ For local development, copy `.env.example` to `.env.local` and fill in the same 
 - **Asymmetric structures keep their side.** Unpaired organs and vessels whose left and right versions are not mirror images (for example the lung lobes, renal veins and brachiocephalic veins) are taught as separately named structures, and typed answers must give the right side.
 - **Gap-fill structures are measured.** Muscles and the lung lobes missing from BodyParts3D 4.0 are imported from 3.0 and warped into the 4.0 body. The warp's error is measured with leave-one-out validation, and any structure above 12 mm local error is refused. In the app, these structures are labelled with their source.
 - **Exclusions are tested.** Tests confirm that nothing excluded ships and that every lesson structure exists.
-- **Progress is safe across updates.** Structure and lesson IDs never change; a test checks that every ID shipped in earlier versions still exists.
+- **Progress is safe across updates.** Structure and lesson IDs never change; a test checks that every ID shipped in earlier versions still exists. When small lessons were combined (v1.3.0, so that every lesson teaches at least 5 new structures), the combined lessons got new IDs and the old ones were kept as retired lessons: a combined lesson counts as complete if all of its earlier parts were completed, and structures from completed retired lessons stay in your reviews. Tests check that no structure was dropped and that a combined lesson teaches nothing its parts did not.
 
 ## Development
 

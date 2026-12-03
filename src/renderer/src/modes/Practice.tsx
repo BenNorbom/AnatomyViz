@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CURRICULUM, type View } from '@shared/curriculum'
+import { CURRICULUM, completedLessonStructures, type View } from '@shared/curriculum'
 import type { ProgressData } from '@shared/progress'
 import { STRUCTURES, sidesOf } from '../data/catalog'
 import { useApp } from '../state/store'
@@ -32,8 +32,7 @@ interface Stage {
 
 /** Every structure the learner has met: those in completed lessons plus anything they have answered questions on. */
 export function learnedIds(p: ProgressData): string[] {
-  const ids = new Set<string>()
-  for (const l of CURRICULUM.flatMap((u) => u.lessons)) if (p.lessons[l.id]) l.structures.forEach((id) => ids.add(id))
+  const ids = completedLessonStructures(p.lessons)
   for (const key of Object.keys(p.items)) ids.add(key.split(':')[0])
   return [...ids].filter((id) => STRUCTURES[id])
 }
@@ -77,13 +76,13 @@ export function Practice() {
   const [result, setResult] = useState<DrillResult | null>(null)
   const [multi, setMulti] = useState<{ stages: Stage[]; idx: number; acc: DrillResult } | null>(null)
   const due = countDue(progress)
-  const completedLessons = CURRICULUM.flatMap((u) => u.lessons).filter((l) => progress.lessons[l.id])
+  const lessonStructures = completedLessonStructures(progress.lessons)
 
   const startDaily = () => {
     const qs = dueQuestions(progress, 20)
     // top up with weakest structures from completed lessons
     if (qs.length < 12) {
-      const pool = [...new Set(completedLessons.flatMap((l) => l.structures))].filter((id) => STRUCTURES[id])
+      const pool = [...lessonStructures].filter((id) => STRUCTURES[id])
       const weakest = pool.sort((a, b) => mastery(progress, a) - mastery(progress, b)).slice(0, 12 - qs.length)
       qs.push(...buildQuestions(weakest, { count: weakest.length, pins: false }))
     }
@@ -141,10 +140,10 @@ export function Practice() {
         <h2>Daily review</h2>
         <p className="muted">
           Spaced repetition picks what you are about to forget. {due} item{due === 1 ? '' : 's'} due now
-          {completedLessons.length === 0 ? ' — complete a lesson first to fill your review queue.' : '.'}
+          {lessonStructures.size === 0 ? ' — complete a lesson first to fill your review queue.' : '.'}
         </p>
         <div>
-          <button className="primary" disabled={completedLessons.length === 0 && due === 0} onClick={startDaily}>
+          <button className="primary" disabled={lessonStructures.size === 0 && due === 0} onClick={startDaily}>
             Start daily review
           </button>
         </div>

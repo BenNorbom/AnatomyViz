@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CURRICULUM, lessonsByCategory, type Lesson } from '@shared/curriculum'
+import { CURRICULUM, lessonRecord, lessonsByCategory, type Lesson } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
 import { STRUCTURES, meshesOf, sidesOf, sourceNote, systemsOf } from '../data/catalog'
 import { useApp } from '../state/store'
@@ -97,7 +97,7 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
       </p>
       {GROUPS.map((c) => {
         const lessons = c.regions.flatMap((r) => r.lessons)
-        const doneCount = lessons.filter((l) => progress.lessons[l.id]).length
+        const doneCount = lessons.filter((l) => lessonRecord(progress.lessons, l)).length
         return (
           <details
             key={c.id}
@@ -120,7 +120,7 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
                 <h3 className="muted">{r.title}</h3>
                 <div className="grid2">
                   {r.lessons.map((l) => {
-                    const done = progress.lessons[l.id]
+                    const done = lessonRecord(progress.lessons, l)
                     const m = l.structures.reduce((a, id) => a + mastery(progress, id), 0) / l.structures.length
                     return (
                       <div key={l.id} className="card col">

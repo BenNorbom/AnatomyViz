@@ -37,7 +37,7 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
   await page.getByTestId('category-muscles').locator('summary').click()
   await page.screenshot({ path: path.join(SHOTS, '10-lessons.png') })
   // Rotator cuff lesson
-  const card = page.locator('.card', { hasText: 'Deltoid & rotator cuff' })
+  const card = page.locator('.card', { hasText: 'Pectoral region, deltoid & rotator cuff' })
   await card.getByRole('button', { name: 'Practice only' }).click()
   await waitFor3D(page)
 
@@ -87,7 +87,7 @@ test('lesson: tour → find/name/pins drill → completion saved and survives re
   await first.app.close()
 
   const saved = JSON.parse(fs.readFileSync(path.join(first.userData, 'progress.json'), 'utf8'))
-  expect(saved.lessons['ul.shoulder']).toBeTruthy()
+  expect(saved.lessons['ul.pectoral_shoulder']).toBeTruthy()
   expect(Object.keys(saved.items).length).toBeGreaterThan(5)
 
   // relaunch with the same data folder: progress must still be there (simulates an update)

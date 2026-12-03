@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { CURRICULUM, ALL_LESSONS } from '../src/shared/curriculum'
+import { CURRICULUM, ALL_LESSONS, RETIRED_LESSONS, completedLessonStructures, lessonRecord } from '../src/shared/curriculum'
 import { AnswerMatcher } from '../src/shared/answerMatch'
 import { EXCLUDED_KEYWORDS } from '../pipeline/catalog'
 import { SYSTEMS, SYSTEM_IDS } from '../src/shared/systems'
@@ -61,9 +61,12 @@ describe('progress survives updates (ids are forever)', () => {
   it('every structure id shipped in v0.4.0 still exists', () => {
     expect(v040.structures.filter((id: string) => !manifest.structures[id])).toEqual([])
   })
-  it('every v0.4.0 lesson still exists, in the same order', () => {
+  it('every v0.4.0 lesson still exists, in the same order, or was retired into a lesson that replaces it', () => {
     const now = ALL_LESSONS.map((l) => l.id)
-    expect(now.filter((id) => v040.lessons.includes(id))).toEqual(v040.lessons)
+    const kept = v040.lessons.filter((id: string) => now.includes(id))
+    expect(now.filter((id) => v040.lessons.includes(id))).toEqual(kept)
+    const retired = new Set(RETIRED_LESSONS.map((l) => l.id))
+    expect(v040.lessons.filter((id: string) => !now.includes(id) && !retired.has(id))).toEqual([])
   })
   it('structure ids are prefixed by their system', () => {
     for (const s of Object.values<any>(manifest.structures)) expect(s.id.startsWith(s.system + '.'), s.id).toBe(true)
@@ -122,5 +125,65 @@ describe('lesson categories', () => {
     const { ALL_LESSONS, lessonsByCategory } = await import('../src/shared/curriculum')
     const grouped = lessonsByCategory().flatMap((c) => c.regions.flatMap((r) => r.lessons.map((l) => l.id)))
     expect(grouped.sort()).toEqual(ALL_LESSONS.map((l) => l.id).sort())
+  })
+})
+
+describe('combined lessons (v1.3.0)', () => {
+  const v120: string[] = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/v1.2.0-lesson-ids.json'), 'utf8')).lessons
+  const current = new Map(ALL_LESSONS.map((l) => [l.id, l]))
+  const retired = new Map(RETIRED_LESSONS.map((l) => [l.id, l]))
+
+  it('every lesson id ever shipped is either current or retired, never both', () => {
+    expect(v120.filter((id) => !current.has(id) && !retired.has(id))).toEqual([])
+    expect([...retired.keys()].filter((id) => current.has(id))).toEqual([])
+    expect(new Set(RETIRED_LESSONS.map((l) => l.id)).size).toBe(RETIRED_LESSONS.length)
+  })
+
+  it('every retired lesson is replaced, and its structures are all still taught by the lessons that replace it', () => {
+    const problems: string[] = []
+    for (const r of RETIRED_LESSONS) {
+      const by = ALL_LESSONS.filter((l) => l.replaces?.includes(r.id))
+      if (!by.length) problems.push(`${r.id}: replaced by no lesson`)
+      for (const s of r.structures) if (!by.some((l) => l.structures.includes(s))) problems.push(`${r.id}: ${s} not taught by its replacements`)
+    }
+    expect(problems).toEqual([])
+  })
+
+  it('a combined lesson teaches only what its earlier parts taught (so completing the parts honestly completes it)', () => {
+    const problems: string[] = []
+    for (const l of ALL_LESSONS) {
+      if (!l.replaces) continue
+      for (const id of l.replaces) if (!retired.has(id)) problems.push(`${l.id}: replaces unknown lesson ${id}`)
+      const before = new Set(l.replaces.flatMap((id) => retired.get(id)?.structures ?? []))
+      for (const s of l.structures) if (!before.has(s)) problems.push(`${l.id}: ${s} is new`)
+    }
+    expect(problems).toEqual([])
+  })
+
+  it('every lesson teaches at least 5 structures not taught in an earlier lesson', () => {
+    const seen = new Set<string>()
+    const small: string[] = []
+    for (const l of ALL_LESSONS) {
+      const fresh = l.structures.filter((s) => !seen.has(s))
+      l.structures.forEach((s) => seen.add(s))
+      if (fresh.length < 5) small.push(`${l.id} (${fresh.length})`)
+    }
+    expect(small).toEqual([])
+  })
+
+  it('counts a combined lesson complete only when every earlier part was completed', () => {
+    const limbBones = current.get('ul.limb_bones')!
+    const rec = (score: number, at: string) => ({ completedAt: at, bestScore: score, attempts: 1 })
+    const some = { 'ul.girdle_arm_bones': rec(1, '2026-10-01T00:00:00Z'), 'ul.forearm_bones': rec(0.85, '2026-10-05T00:00:00Z') }
+    expect(lessonRecord(some, limbBones)).toBeUndefined() // ul.connective (interosseous membrane) not done
+    const all = { ...some, 'ul.connective': rec(0.9, '2026-10-03T00:00:00Z') }
+    expect(lessonRecord(all, limbBones)).toEqual({ completedAt: '2026-10-05T00:00:00Z', bestScore: 0.85, attempts: 1 })
+    expect(lessonRecord({ ...some, 'ul.limb_bones': rec(0.95, '2026-12-01T00:00:00Z') }, limbBones)?.bestScore).toBe(0.95)
+    expect(lessonRecord({ 'back.cervical': rec(1, '2026-10-01T00:00:00Z') }, current.get('back.cervical')!)?.bestScore).toBe(1)
+  })
+
+  it('structures from lessons completed before they were retired still count as learned', () => {
+    const learned = completedLessonStructures({ 'ul.forearm_bones': { completedAt: '2026-10-01T00:00:00Z', bestScore: 1, attempts: 1 } })
+    expect([...learned].sort()).toEqual(['bone.radius', 'bone.ulna'])
   })
 })
