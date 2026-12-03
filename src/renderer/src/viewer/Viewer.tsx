@@ -101,6 +101,16 @@ function baseColor(info: MeshInfo): THREE.Color {
   let c = BASE_COLOR.get(info.structureId)
   if (!c) {
     c = new THREE.Color(colorOf(info.system, STRUCTURES[info.structureId]?.name ?? ''))
+    // Neighbouring muscles (and bones) share one system colour, which hides where one ends and the next
+    // begins. A small fixed per-structure lightness shift makes boundaries visible without encoding anything.
+    const spread = info.system === 'muscle' ? 0.26 : info.system === 'bone' ? 0.1 : 0
+    if (spread) {
+      let h = 2166136261
+      for (let i = 0; i < info.structureId.length; i++) h = Math.imul(h ^ info.structureId.charCodeAt(i), 16777619)
+      const hsl = { h: 0, s: 0, l: 0 }
+      c.getHSL(hsl)
+      c.setHSL(hsl.h, hsl.s, Math.min(0.9, Math.max(0.1, hsl.l + (((h >>> 0) % 1000) / 999 - 0.5) * spread)))
+    }
     BASE_COLOR.set(info.structureId, c)
   }
   return c
@@ -165,7 +175,9 @@ function applyStyle(file: string, mesh: THREE.Mesh, mode: StyleMode, sh: Shared)
 
 /** One body-system GLB. Suspends while loading; styles only its own meshes. */
 function Bundle({ bundle, styleFn, styleKey, sh, onLoaded }: { bundle: string; styleFn: StyleFn; styleKey: string | number; sh: Shared; onLoaded: (b: string) => void }) {
-  const gltf = useGLTF(`./models/${bundle}.glb`, false, true)
+  // The phone build caches models offline; a content-hash query makes changed models new URLs.
+  const rev = import.meta.env.VITE_MODELS_REV
+  const gltf = useGLTF(`./models/${bundle}.glb${rev ? `?v=${rev}` : ''}`, false, true)
   const files = useMemo(() => {
     const out: [string, THREE.Mesh][] = []
     gltf.scene.traverse((o) => {
@@ -301,50 +313,121 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
     return Object.fromEntries(files.map((f, i) => [f, res[i]]))
   }
 
-  /** one visible anchor per group of meshes (first mesh of the group that has a free visible spot) */
-  const groupAnchors = (groups: string[][], minSep = 0.03, minPx = 30) => {
-      const out: { pos: V3; visible: boolean; file: string }[] = []
-      const chosen: THREE.Vector3[] = []
-      const chosenPx: THREE.Vector2[] = []
-      const toPx = (v: THREE.Vector3) => {
-        const c = v.clone().project(camera)
-        return new THREE.Vector2(((c.x + 1) / 2) * size.width, ((1 - c.y) / 2) * size.height)
-      }
-      const blockers = [...registry.current.values()].filter((m) => m.visible && m.userData.pickable)
-      const camPos = camera.getWorldPosition(new THREE.Vector3())
-      for (const group of groups) {
-        out.push({ pos: MESHES[group[0]].anchor, visible: false, file: group[0] })
-        for (const file of group) {
-        if (out[out.length - 1].visible) break
-        const info = MESHES[file]
+  /**
+   * One visible anchor per group of meshes, placed in the visual middle of what the learner sees:
+   *  1. sample every mesh's surface and keep the points directly visible from the camera (all part meshes
+   *     of a structure on one side count as one region);
+   *  2. place the smallest visible structures first (fewest good spots), larger ones adapt around them;
+   *     a paired structure goes on whichever side shows a fair share of surface and is least crowded;
+   *  3. candidates are ordered by distance from the 2D centre of the visible region on screen, and the
+   *     first that sits well inside the silhouette (rays through 8 surrounding pixels also hit this structure)
+   *     and keeps clear of earlier pins (>= minSep metres, >= minPx pixels) wins.
+   * Falls back to the most interior free candidate, then to any visible one, so a visible structure
+   * always gets a pin on its own surface. `quick` only tests visibility (used when choosing a view).
+   */
+  const groupAnchors = (groups: string[][], minSep = 0.03, minPx = 30, quick = false) => {
+    const out: { pos: V3; visible: boolean; file: string }[] = []
+    const chosen: THREE.Vector3[] = []
+    const chosenPx: THREE.Vector2[] = []
+    const toPx = (v: THREE.Vector3) => {
+      const c = v.clone().project(camera)
+      return new THREE.Vector2(((c.x + 1) / 2) * size.width, ((1 - c.y) / 2) * size.height)
+    }
+    const blockers = [...registry.current.values()].filter((m) => m.visible && m.userData.pickable)
+    const camPos = camera.getWorldPosition(new THREE.Vector3())
+    const ndc = new THREE.Vector2()
+    /** first pickable mesh under a screen pixel */
+    const atPixel = (px: number, py: number) => {
+      ndc.set((px / size.width) * 2 - 1, -(py / size.height) * 2 + 1)
+      raycaster.setFromCamera(ndc, camera)
+      return raycaster.intersectObjects(blockers, false)[0]?.object
+    }
+    type Pt = { p: THREE.Vector3; px: THREE.Vector2 }
+    // one unit per side: a structure split into part meshes (deltoid: clavicular/acromial/spinal) is centred as a whole
+    type Vis = { file: string; files: Set<string>; pts: Pt[] }
+    // 1. visible surface samples for every mesh of every group
+    const vis: Vis[][] = groups.map((group) => {
+      out.push({ pos: MESHES[group[0]].anchor, visible: false, file: group[0] })
+      const res: Vis[] = []
+      const unitOf = new Map<string, Vis>()
+      for (const file of group) {
         const mesh = registry.current.get(file)
-        if (!mesh) continue
+        if (!mesh || !mesh.visible) continue
         const pos = mesh.geometry.getAttribute('position')
         mesh.updateWorldMatrix(true, false)
-        const centroid = new THREE.Vector3(...info.centroid)
-        const cand: { v: THREE.Vector3; d: number }[] = []
-        const step = Math.max(1, Math.floor(pos.count / 250))
+        const step = Math.max(1, Math.floor(pos.count / 300))
+        const pts: Pt[] = []
         for (let i = 0; i < pos.count; i += step) {
           const v = new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mesh.matrixWorld)
-          cand.push({ v, d: v.distanceToSquared(centroid) })
-        }
-        cand.sort((a, b) => a.d - b.d)
-        for (const { v } of cand.slice(0, 150)) {
-          if (chosen.some((c) => c.distanceTo(v) < minSep)) continue
           raycaster.set(camPos, v.clone().sub(camPos).normalize())
           const hit = raycaster.intersectObjects(blockers, false)[0]
-          if (hit && hit.object === mesh) {
-            const px = toPx(hit.point)
-            if (chosenPx.some((c) => c.distanceTo(px) < minPx)) continue
-            chosenPx.push(px)
-            out[out.length - 1] = { pos: [hit.point.x, hit.point.y, hit.point.z], visible: true, file }
-            chosen.push(hit.point.clone())
-            break
-          }
+          if (!hit || hit.object !== mesh) continue
+          const px = toPx(hit.point)
+          if (px.x < 0 || px.y < 0 || px.x > size.width || px.y > size.height) continue
+          pts.push({ p: hit.point.clone(), px })
+          if (quick) break // visibility test only: the first visible point is enough
         }
-        }
+        const side = MESHES[file]?.side ?? 'mid'
+        let u = unitOf.get(side)
+        if (!u) { u = { file, files: new Set(), pts: [] }; unitOf.set(side, u) }
+        u.files.add(file)
+        if (pts.length > 0 && !u.pts.length) u.file = file
+        u.pts.push(...pts)
+        if (quick && pts.length) break
       }
+      for (const u of unitOf.values()) if (u.pts.length) res.push(u)
+      return res
+    })
+    if (quick) {
+      vis.forEach((res, gi) => {
+        if (res.length) out[gi] = { pos: [res[0].pts[0].p.x, res[0].pts[0].p.y, res[0].pts[0].p.z], visible: true, file: res[0].file }
+      })
       return out
+    }
+    const centreOf = (pts: Pt[]) => pts.reduce((c, q) => c.add(q.px), new THREE.Vector2()).divideScalar(pts.length)
+    const crowd = (px: THREE.Vector2) => (chosenPx.length ? Math.min(...chosenPx.map((c) => c.distanceTo(px))) : Infinity)
+    // 2. smallest visible structures first: they have the fewest good spots, big ones adapt around them
+    const order = vis.map((res, gi) => ({ gi, n: Math.max(0, ...res.map((r) => r.pts.length)) })).filter((x) => x.n > 0).sort((x, y) => x.n - y.n)
+    for (const { gi } of order) {
+      const res = vis[gi]
+      // a paired structure may be pinned on either side: among sides showing a fair share of surface,
+      // use the one whose visible centre is least crowded by pins already placed
+      const most = Math.max(...res.map((r) => r.pts.length))
+      const best = res
+        .filter((r) => r.pts.length >= 0.5 * most)
+        .map((r) => ({ r, room: crowd(centreOf(r.pts)) }))
+        .sort((x, y) => y.room - x.room || y.r.pts.length - x.r.pts.length)[0].r
+      // 3. candidates by distance from the 2D centre of the visible region; must be interior and clear of other pins
+      const centre = centreOf(best.pts)
+      let ext = 0
+      for (const q of best.pts) ext = Math.max(ext, q.px.distanceTo(centre))
+      const cand = best.pts.slice().sort((x, y) => x.px.distanceToSquared(centre) - y.px.distanceToSquared(centre))
+      const r = Math.max(4, Math.min(14, ext * 0.3))
+      const interior = (px: THREE.Vector2) => {
+        let n = 0
+        for (let k = 0; k < 8; k++) {
+          const t = (k * Math.PI) / 4
+          if (best.files.has(atPixel(px.x + r * Math.cos(t), px.y + r * Math.sin(t))?.userData.file)) n++
+        }
+        return n
+      }
+      const free = (q: Pt) => !chosen.some((c) => c.distanceTo(q.p) < minSep) && !chosenPx.some((c) => c.distanceTo(q.px) < minPx)
+      let pick: Pt | null = null
+      let fallback: { q: Pt; n: number } | null = null
+      for (const q of cand.slice(0, 60)) {
+        if (!free(q)) continue
+        const n = interior(q.px)
+        if (n === 8) { pick = q; break }
+        if (!fallback || n > fallback.n) fallback = { q, n }
+      }
+      pick ??= fallback?.q ?? cand.find(free) ?? null
+      if (!pick) continue
+      chosen.push(pick.p)
+      chosenPx.push(pick.px)
+      out[gi] = { pos: [pick.p.x, pick.p.y, pick.p.z], visible: true, file: best.file }
+    }
+    raycaster.far = Infinity
+    return out
   }
 
   /** first standard view (preferred first) from which some part of `files` is directly visible; null if none */
@@ -354,7 +437,7 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
     const bySize = files.slice().sort((a, b) => MESHES[b].nv - MESHES[a].nv)
     for (const v of order) {
       jumpTo(files, v, pad)
-      if (groupAnchors([anyPart ? bySize : bySize.slice(0, 1)])[0].visible) return v
+      if (groupAnchors([anyPart ? bySize : bySize.slice(0, 1)], 0.03, 30, true)[0].visible) return v
     }
     return null
   }
@@ -392,7 +475,7 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
       let best: { view: View; n: number } = { view: preferred, n: -1 }
       for (const v of [preferred, ...(['anterior', 'posterior', 'left', 'right'] as View[]).filter((x) => x !== preferred)]) {
         jumpTo(frame, v)
-        const n = groupAnchors(groups).filter((a) => a.visible).length
+        const n = groupAnchors(groups, 0.03, 30, true).filter((a) => a.visible).length
         if (n > best.n) best = { view: v, n }
         if (n === groups.length) break
       }

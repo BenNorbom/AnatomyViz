@@ -29,7 +29,8 @@ The wallpaper maker is at **https://bennorbom.github.io/AnatomyViz/wallpaper/**.
 | `anatomy-web.ts` | Provides `window.anatomy` (the API the desktop preload normally exposes) with on-device storage, the same migration / read-only rules as `src/main/progressStore.ts`, and share-sheet export / file-picker import |
 | `main.ts` | Loads the bridge, then the unchanged `src/renderer/src/main.tsx`; saves progress when the app is backgrounded |
 | `mobile.css` | Phone layout (bottom tab bar, model above panels, larger touch targets) applied only below 760 px wide |
-| `public/` | Home Screen manifest, icons, offline service worker |
+| `public/` | Home Screen manifest and icons |
+| `sw.js` | Offline service worker. The build stamps its cache name with the version and a hash of the models, and the app requests models with that hash, so a release with changed models always replaces the phone's cached copies |
 | `../.github/workflows/phone-app-pages.yml` | Builds this app and the wallpaper maker and publishes both to GitHub Pages |
 
 Updates publish automatically when `main` changes; the phone picks them up the next time the app is opened with a connection.

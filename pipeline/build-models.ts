@@ -72,9 +72,13 @@ function parseObj(file: string, warp?: RawMesh['warp']): Geo {
   const f: number[] = []
   for (const l of lines) {
     if (l.startsWith('v ')) {
-      const [, x, y, z] = l.split(/\s+/)
-      v.push(+x / 1000, +z / 1000, -+y / 1000)
+      const [, sx, sy, sz] = l.split(/\s+/)
+      // The warp works in raw BP3D mm coordinates, so apply it before the axis/unit conversion.
+      // (Until v1.2 it was accepted here but never applied: 3.0 imports shipped 8–20 mm off.)
+      const [x, y, z] = warp ? warp([+sx, +sy, +sz]) : [+sx, +sy, +sz]
+      v.push(x / 1000, z / 1000, -y / 1000)
     } else if (l.startsWith('vn ')) {
+      if (warp) continue // source normals no longer match warped positions: recomputed below
       const [, x, y, z] = l.split(/\s+/)
       vn.push(+x, +z, -+y)
     } else if (l.startsWith('f ')) {
@@ -87,6 +91,27 @@ function parseObj(file: string, warp?: RawMesh['warp']): Geo {
   let nrm = new Float32Array(vn)
   if (nrm.length !== pos.length) nrm = computeNormals(pos, f)
   return { pos, nrm, idx: new Uint32Array(f) }
+}
+
+/**
+ * Regression guard: an imported mesh must end up where its warp says (to within the warp's own
+ * non-linearity). Until v1.2 the warp was silently dropped and 3.0 imports shipped 8–20 mm off.
+ * `centroid` is the built mesh centroid in metres, Y-up, before recentring.
+ */
+function assertWarped(r: RawMesh, centroid: V3) {
+  if (!r.warp) return
+  // expected centroid = mean of the warped source vertices (exact, unlike warping the centroid)
+  const w: V3 = [0, 0, 0]
+  let n = 0
+  for (const l of fs.readFileSync(r.path, 'utf8').split(/\r?\n/)) {
+    if (!l.startsWith('v ')) continue
+    const p = l.split(/\s+/)
+    const q = r.warp([+p[1], +p[2], +p[3]])
+    w[0] += q[0]; w[1] += q[1]; w[2] += q[2]; n++
+  }
+  const expect: V3 = [w[0] / n / 1000, w[2] / n / 1000, -w[1] / n / 1000]
+  const off = Math.hypot(...expect.map((e, k) => (e - centroid[k]) * 1000))
+  if (off > 0.5) throw new Error(`Warp not applied to ${r.name}: built centroid is ${off.toFixed(1)} mm from the warped position.`)
 }
 
 function computeNormals(pos: Float32Array, f: number[]): Float32Array<ArrayBuffer> {
@@ -333,6 +358,7 @@ async function main() {
       continue
     }
     addMesh(r)
+    assertWarped(r, meshes[r.fileId].centroid)
   }
   report.push(...fill.report)
 
