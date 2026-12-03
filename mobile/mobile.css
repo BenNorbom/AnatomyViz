@@ -2,6 +2,7 @@
    so the Windows app is unaffected. Wider screens (iPad, landscape) keep the desktop layout. */
 
 html { -webkit-text-size-adjust: 100%; }
+html, body, #root { height: var(--app-h, 100%); }
 body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 button { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 .stage canvas { touch-action: none; }
@@ -16,7 +17,9 @@ button { -webkit-user-select: none; user-select: none; touch-action: manipulatio
   .app {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    height: 100dvh;
+    /* --app-h is set by main.ts when running from the Home Screen, where iOS reports 100dvh short by the
+       status bar height (black-translucent + viewport-fit=cover), leaving a gap under the tab bar. */
+    height: var(--app-h, 100dvh);
   }
   .app > main { order: 1; padding-top: env(safe-area-inset-top); }
   .nav {
