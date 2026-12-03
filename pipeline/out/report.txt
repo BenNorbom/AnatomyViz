@@ -274,21 +274,21 @@ Side-label corrections from geometry: 4
   FJ2754 "Left middle pharyngeal constrictor" at x=-19 mm -> side corrected to right
   FJ2742 "Right middle pharyngeal constrictor" at x=2 mm -> side corrected to left
 Laterality checked on 546 paired structures.
-bones: simplified 1540938 -> 589884 vertices (error bound 0.2% of each mesh radius)
+bones: simplified 1540938 -> 589836 vertices (error bound 0.2% of each mesh radius)
 bones.glb: 1.9 MB
-muscles: simplified 7969446 -> 1975800 vertices (error bound 0.2% of each mesh radius)
-muscles.glb: 8.5 MB
-organs: simplified 2577108 -> 910176 vertices (error bound 0.2% of each mesh radius)
+muscles: simplified 7969446 -> 2007480 vertices (error bound 0.2% of each mesh radius)
+muscles.glb: 8.6 MB
+organs: simplified 2577108 -> 913512 vertices (error bound 0.2% of each mesh radius)
 organs.glb: 3.4 MB
-arteries: simplified 2763714 -> 1618080 vertices (error bound 0.05% of each mesh radius)
+arteries: simplified 2763714 -> 1618026 vertices (error bound 0.05% of each mesh radius)
 arteries.glb: 4.9 MB
-veins: simplified 2708130 -> 1060110 vertices (error bound 0.05% of each mesh radius)
+veins: simplified 2708130 -> 1060164 vertices (error bound 0.05% of each mesh radius)
 veins.glb: 3.1 MB
-nerves: simplified 153000 -> 129402 vertices (error bound 0.05% of each mesh radius)
+nerves: simplified 153000 -> 129336 vertices (error bound 0.05% of each mesh radius)
 nerves.glb: 0.4 MB
-cns: simplified 1381470 -> 536652 vertices (error bound 0.2% of each mesh radius)
+cns: simplified 1381470 -> 536784 vertices (error bound 0.2% of each mesh radius)
 cns.glb: 1.6 MB
-connective: simplified 772170 -> 336018 vertices (error bound 0.2% of each mesh radius)
+connective: simplified 772170 -> 336006 vertices (error bound 0.2% of each mesh radius)
 connective.glb: 1.3 MB
 
 STRUCTURES:

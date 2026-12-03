@@ -10,10 +10,18 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createReadStream, existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { createHash } from 'node:crypto'
 
 const ROOT = resolve(__dirname, '..')
 const MODELS_DIR = resolve(ROOT, 'src/renderer/public/models')
 const VERSION = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')).version as string
+const MODEL_FILES = readdirSync(MODELS_DIR).filter((f) => f.endsWith('.glb')).sort()
+/** Content hash of the models: changes whenever any model changes, so phones never mix new data with cached old models. */
+const MODELS_REV = (() => {
+  const h = createHash('sha256')
+  for (const f of MODEL_FILES) h.update(f).update(readFileSync(resolve(MODELS_DIR, f)))
+  return h.digest('hex').slice(0, 12)
+})()
 
 /** Serves the desktop app's models at ./models/ in dev and copies them into the build. */
 function sharedModels(): Plugin {
@@ -29,9 +37,13 @@ function sharedModels(): Plugin {
       })
     },
     generateBundle() {
-      for (const f of readdirSync(MODELS_DIR).filter((f) => f.endsWith('.glb'))) {
+      for (const f of MODEL_FILES) {
         this.emitFile({ type: 'asset', fileName: `models/${f}`, source: readFileSync(resolve(MODELS_DIR, f)) })
       }
+      // Offline worker with a cache name tied to this version and these models (see mobile/sw.js).
+      const sw = readFileSync(resolve(__dirname, 'sw.js'), 'utf8').replace("'anatomyviz-app-__CACHE_REV__'", `'anatomyviz-app-${VERSION}-${MODELS_REV}'`)
+      if (!sw.includes(MODELS_REV)) throw new Error('mobile/sw.js: cache name placeholder not found, phones would keep stale models')
+      this.emitFile({ type: 'asset', fileName: 'sw.js', source: sw })
     }
   }
 }
@@ -41,7 +53,7 @@ export default defineConfig({
   base: './',
   publicDir: resolve(__dirname, 'public'),
   resolve: { alias: { '@shared': resolve(ROOT, 'src/shared') } },
-  define: { __APP_VERSION__: JSON.stringify(VERSION) },
+  define: { __APP_VERSION__: JSON.stringify(VERSION), 'import.meta.env.VITE_MODELS_REV': JSON.stringify(MODELS_REV) },
   plugins: [react(), sharedModels()],
   build: {
     outDir: resolve(ROOT, 'dist/mobile'),
