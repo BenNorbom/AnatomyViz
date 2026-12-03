@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../state/store'
 import { ATTRIBUTION, STRUCTURE_LIST } from '../data/catalog'
 import { describeUpdate, installUpdate, useUpdateStatus } from '../ui/UpdateBanner'
-import { TOKEN_URL, connectSync, disconnectSync, syncNow, useSyncStatus } from '../state/sync'
+import { TOKEN_URL, accountsAvailable, connectSync, disconnectSync, syncNow, useSyncStatus } from '../state/sync'
+import { AccountCard, ago } from '../ui/AccountCard'
 
 export function Settings() {
   const progress = useApp((s) => s.progress)
@@ -19,7 +20,8 @@ export function Settings() {
   return (
     <div className="page" style={{ maxWidth: 760 }}>
       <h1>Settings</h1>
-      <div className="card col">
+      <AccountCard />
+      <div className="card col" style={accountsAvailable ? { marginTop: 14 } : undefined}>
         <h3>Study plan</h3>
         <label className="col">
           <span className="muted small">Med school start date</span>
@@ -98,15 +100,6 @@ export function Settings() {
   )
 }
 
-function ago(iso?: string): string {
-  if (!iso) return 'not yet'
-  const s = Math.round((Date.now() - Date.parse(iso)) / 1000)
-  if (s < 60) return 'just now'
-  if (s < 3600) return `${Math.round(s / 60)} min ago`
-  if (s < 86400) return `${Math.round(s / 3600)} h ago`
-  return new Date(iso).toLocaleDateString()
-}
-
 function SyncCard() {
   const st = useSyncStatus()
   const [token, setToken] = useState('')
@@ -118,10 +111,11 @@ function SyncCard() {
     return () => clearInterval(t)
   }, [])
 
-  return (
+  if (st.via === 'account') return null // the account syncs this device
+  const card = (
     <div className="card col" style={{ marginTop: 14 }} data-testid="sync-card">
-      <h3>Sync between devices</h3>
-      {st.connected ? (
+      <h3>{accountsAvailable ? 'Sync with a GitHub token' : 'Sync between devices'}</h3>
+      {st.via === 'gist' ? (
         <>
           <div className="small">
             {st.state === 'syncing' ? 'Syncing…' : `Last synced ${ago(st.lastSync)}.`}
@@ -191,5 +185,13 @@ function SyncCard() {
         </>
       )}
     </div>
+  )
+  if (!accountsAvailable || st.via === 'gist') return card
+  // With accounts on, the token method is for people who already use it (or prefer not to make an account).
+  return (
+    <details style={{ marginTop: 14 }}>
+      <summary className="small muted" style={{ cursor: 'pointer' }}>Other ways to sync: a GitHub token</summary>
+      {card}
+    </details>
   )
 }

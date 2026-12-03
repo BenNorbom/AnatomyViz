@@ -40,6 +40,7 @@ export default defineConfig({
   root: __dirname,
   base: './',
   publicDir: resolve(__dirname, 'public'),
+  envDir: ROOT, // VITE_SUPABASE_URL etc. come from the repo root's .env files, as for the desktop app
   resolve: { alias: { '@shared': resolve(ROOT, 'src/shared') } },
   define: { __APP_VERSION__: JSON.stringify(VERSION) },
   plugins: [react(), sharedModels()],

@@ -19,7 +19,8 @@ The wallpaper maker is at **https://bennorbom.github.io/AnatomyViz/wallpaper/**.
 ## Progress
 
 - Saved automatically on the phone, with a daily backup kept for 7 days and a backup before any import.
-- It is separate from the Windows app's progress. To move progress either way, use **Settings → Export progress** on one device and **Import progress** on the other (same JSON file; on iPhone export opens the share sheet, so you can save to Files or AirDrop it).
+- **Settings → Account:** sign in with the same account as on the Windows app and progress stays in step automatically (see the main README's **Accounts**).
+- Without an account it is separate from the Windows app's progress. To move progress either way, use **Settings → Export progress** on one device and **Import progress** on the other (same JSON file; on iPhone export opens the share sheet, so you can save to Files or AirDrop it).
 - Removing the Home Screen icon can delete the phone's saved progress, so export first.
 
 ## How it works
