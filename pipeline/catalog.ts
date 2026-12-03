@@ -10,8 +10,8 @@ export interface RawMesh {
   concept: string // FMA id
   name: string // FMA English name, as in the OBJ header
   path: string
-  source: 'bp3d-4.0' | 'bp3d-3.0'
-  /** optional vertex warp applied in raw BP3D mm coordinates (3.0 -> 4.0 body alignment) */
+  source: 'bp3d-4.0' | 'bp3d-3.0' | 'z-anatomy'
+  /** optional vertex warp into raw BP3D 4.0 mm coordinates (3.0 -> 4.0, or Z-Anatomy -> 4.0 alignment) */
   warp?: (p: [number, number, number]) => [number, number, number]
 }
 

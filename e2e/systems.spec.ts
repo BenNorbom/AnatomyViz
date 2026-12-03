@@ -68,7 +68,11 @@ test('every body system loads on demand, renders in the right place, without err
     ['liver', '21-liver'],
     ['arch of aorta', '22-aortic-arch'],
     ['cerebellum', '23-cerebellum'],
-    ['upper lobe of right lung', '24-right-upper-lobe']
+    ['upper lobe of right lung', '24-right-upper-lobe'],
+    // nerves from Z-Anatomy (v1.3)
+    ['median nerve', '25-median-nerve'],
+    ['sciatic nerve', '26-sciatic-nerve'],
+    ['superior trunk of brachial plexus', '27-brachial-plexus']
   ]) {
     await page.getByPlaceholder('Search structures…').fill(q)
     await page.getByRole('button', { name: new RegExp(q, 'i') }).first().click()

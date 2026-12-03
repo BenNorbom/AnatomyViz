@@ -101,7 +101,14 @@ export const TAUGHT_IDS = [...new Set(ALL_LESSONS.flatMap((l) => l.structures))]
 export function sourceNote(s: Structure): string | null {
   if (s.source.includes('bp3d-3.0'))
     return 'Model from BodyParts3D 3.0, warped into the 4.0 body (measured alignment error ≈ 3–10 mm).'
+  if (s.source.includes('z-anatomy'))
+    return 'Model from Z-Anatomy (CC BY-SA 4.0), warped into this body (measured alignment error typically 2–7 mm, under 12 mm along its whole length).'
   return null
+}
+
+/** Foundational Model of Anatomy ids of a structure (Z-Anatomy imports have none). */
+export function fmaIds(s: Structure): string[] {
+  return s.concepts.filter((c) => /^FMA\d+$/.test(c))
 }
 
 // e2e/debug hooks (read-only)

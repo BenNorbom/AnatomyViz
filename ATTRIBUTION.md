@@ -19,6 +19,19 @@
   - the five lung lobes
 - Changes made: each of these meshes was warped into the 4.0 body by a measured, locally weighted displacement field (see `pipeline/v3fill.ts` and `pipeline/out/report.txt`). Organs use a separate field in which reference pairs that disagree between the two releases (leave-one-out error over 15 mm) are dropped; the musculoskeletal field is unchanged. The derived meshes are shared under the same license.
 
+**Z-Anatomy**: nerves and spinal cord. "Z-Anatomy" models by Gauthier Kervyn and contributors, from the Z-Anatomy app by Lluís Vinent Juanico, licensed under CC Attribution-ShareAlike 4.0 International.
+- Source: https://github.com/LluisV/Z-Anatomy (FBX models in `Resources/Models/FBX`, branch `PC-Version`)
+- License: https://creativecommons.org/licenses/by-sa/4.0/
+- It applies to these structures, which neither BodyParts3D release models:
+  - the brachial and lumbosacral plexuses and their branches
+  - the intercostal, iliohypogastric and ilio-inguinal nerves
+  - cranial nerves I–XII (except the optic nerve, trochlear nerve and orbital branches, which come from BodyParts3D)
+  - the sympathetic trunk, cauda equina, spinal nerve roots and the spinal cord
+- Changes made: exported from FBX with Blender (`pipeline/zanatomy/export.py`), then warped into the BodyParts3D 4.0 body by a uniform scale and translation plus a measured, locally weighted displacement field built from matching bones (see `pipeline/zanatomy.ts` and `pipeline/out/report.txt`).
+  - Each nerve's local error is checked along its whole length. Nerves over 12 mm are not imported.
+  - The build also checks textbook nerve relations: for example, the ulnar nerve medial to the median nerve in the forearm, and the sciatic nerve posterior to the femur.
+  - These derived meshes are shared under the same license.
+
 ### Changes made to all models
 
 - Converted from OBJ (mm, Z-up) to glTF (m, Y-up).

@@ -105,7 +105,48 @@ export const STRUCTURE_REVIEW: Record<string, string> = {
     ['cns.lateral_ventricle', 'cns.interventricular_foramen', 'cns.third_ventricle', 'cns.cerebral_aqueduct', 'cns.fourth_ventricle', 'cns.choroid_plexus_of_cerebral_hemisphere', 'cns.central_canal_of_spinal_cord'],
     `${MOORE}: CSF pathway from the lateral ventricles to the subarachnoid space.`
   ),
-  ...group(['cns.midbrain', 'cns.medulla_oblongata', 'cns.superior_colliculus', 'cns.inferior_colliculus'], `${MOORE}: brainstem levels, cranial nerve nuclei and arterial supply.`)
+  ...group(['cns.midbrain', 'cns.medulla_oblongata', 'cns.superior_colliculus', 'cns.inferior_colliculus'], `${MOORE}: brainstem levels, cranial nerve nuclei and arterial supply.`),
+
+  // ================= Nerves from Z-Anatomy (v1.3) =================
+  // ---- automated MISMATCH, resolved (same anatomy, different level of description) ----
+  'nerve.superior_trunk_of_brachial_plexus': 'Source: "ventral rami of C5 and C6". The roots of the brachial plexus are those anterior (ventral) rami, so this is the same origin.',
+  'nerve.dorsal_scapular_nerve': 'Source: "C5 of brachial plexus" = the C5 root (same).',
+  'nerve.long_thoracic_nerve': 'Source: "brachial plexus (C5–C7)" = the C5–C7 roots (same).',
+  ...group(
+    ['nerve.ilio_inguinal_nerve', 'nerve.genitofemoral_nerve', 'nerve.lateral_femoral_cutaneous_nerve'],
+    'Source names the lumbar plexus; ours gives the anterior rami that form this branch of it (ilio-inguinal L1, genitofemoral L1–L2, lateral femoral cutaneous L2–L3, per Moore). Same origin, stated more specifically.'
+  ),
+  'nerve.femoral_nerve': 'Source infobox lists only "L2" (the first of its segments); ours: lumbar plexus, L2–L4 (Moore). Same.',
+  'nerve.sural_nerve': 'Source: union of the medial sural cutaneous nerve (a branch of the tibial nerve) and the sural communicating branch (of the common fibular nerve). Ours names the two parent nerves: same anatomy.',
+  ...group(
+    ['nerve.oculomotor_nerve', 'nerve.abducens_nerve', 'nerve.facial_nerve'],
+    'Source names the brainstem nucleus; ours names where the nerve leaves the brainstem (oculomotor: midbrain, interpeduncular fossa; abducens and facial: pontomedullary junction), as cranial nerve exits are taught. Consistent: the nuclei lie in those parts of the brainstem.'
+  ),
+  ...group(
+    ['nerve.anterior_division_of_mandibular_nerve', 'nerve.posterior_division_of_mandibular_nerve'],
+    'Source describes the mandibular nerve itself (a division of the trigeminal nerve). Its anterior and posterior divisions arise from the mandibular nerve in the infratemporal fossa (Moore).'
+  ),
+  // ---- no comparable infobox value or page: reviewed by hand ----
+  ...group(
+    [
+      'nerve.roots_of_brachial_plexus',
+      'nerve.middle_trunk_of_brachial_plexus',
+      'nerve.inferior_trunk_of_brachial_plexus',
+      'nerve.anterior_division_of_superior_trunk_of_brachial_plexus',
+      'nerve.anterior_division_of_middle_trunk_of_brachial_plexus',
+      'nerve.anterior_division_of_inferior_trunk_of_brachial_plexus',
+      'nerve.posterior_division_of_inferior_trunk_of_brachial_plexus'
+    ],
+    `${MOORE}: roots = anterior rami of C5–T1; trunks superior C5–C6, middle C7, inferior C8–T1 (on the first rib behind the subclavian artery); anterior divisions of the superior and middle trunks form the lateral cord, the anterior division of the inferior trunk the medial cord, and all posterior divisions the posterior cord.`
+  ),
+  ...group(
+    ['nerve.trigeminal_nerve', 'nerve.vestibulocochlear_nerve', 'nerve.glossopharyngeal_nerve', 'nerve.right_vagus_nerve', 'nerve.left_vagus_nerve', 'nerve.accessory_nerve', 'nerve.hypoglossal_nerve'],
+    `${MOORE}: where each cranial nerve leaves the brainstem or spinal cord, its foramen, and its targets; the right recurrent laryngeal nerve hooks under the right subclavian artery and the left under the aortic arch.`
+  ),
+  ...group(
+    ['nerve.cauda_equina', 'nerve.anterior_root_of_spinal_nerve', 'nerve.posterior_root_of_spinal_nerve', 'nerve.sympathetic_trunk'],
+    `${MOORE}: conus medullaris at about L1–L2; anterior roots motor (plus preganglionic sympathetic at T1–L2), posterior roots sensory with the spinal ganglion; sympathetic outflow T1–L2 with grey rami to every spinal nerve.`
+  )
 }
 
 export function structureReviewNote(id: string): string {

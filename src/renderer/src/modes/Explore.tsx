@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CURRICULUM } from '@shared/curriculum'
 import { Viewer, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
-import { MESHES, STRUCTURES, STRUCTURE_LIST, meshesOf, sourceNote } from '../data/catalog'
+import { MESHES, STRUCTURES, STRUCTURE_LIST, fmaIds, meshesOf, sourceNote } from '../data/catalog'
 import { useApp } from '../state/store'
 import { NOT_MODELLED, SYSTEMS, SYSTEM_BY_ID, type System } from '@shared/systems'
 import { FactsCard } from '../ui/FactsCard'
@@ -117,7 +117,8 @@ export function Explore() {
           <div className="card col">
             <h3 style={{ margin: 0 }}>{s.name}</h3>
             <div className="muted small">
-              {SYSTEM_BY_ID[s.system].singular} · FMA {s.concepts.join(', ')}
+              {SYSTEM_BY_ID[s.system].singular}
+              {fmaIds(s).length > 0 && ` · FMA ${fmaIds(s).join(', ')}`}
             </div>
             {s.parts.length > 0 && <div className="small">Parts in this model: {s.parts.join(', ')}</div>}
             {s.synonyms.length > 0 && <div className="small muted">Also called: {s.synonyms.join(', ')}</div>}
@@ -134,7 +135,7 @@ export function Explore() {
               onClick={() =>
                 window.anatomy?.reportError(
                   `Accuracy: ${s.name}`,
-                  `Structure: ${s.name} (${s.id})\nFMA: ${s.concepts.join(', ')}\n\nWhat looks wrong:\n`
+                  `Structure: ${s.name} (${s.id})\nSource: ${s.source.join(', ')}\nFMA: ${fmaIds(s).join(', ') || 'none'}\n\nWhat looks wrong:\n`
                 )
               }
             >

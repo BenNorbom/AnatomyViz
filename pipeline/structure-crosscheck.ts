@@ -71,7 +71,35 @@ const TITLE: Record<string, string> = {
   'cns.insula': 'Insular cortex',
   'cns.precentral_gyrus': 'Precentral gyrus',
   'cns.interventricular_foramen': 'Interventricular foramina (neuroanatomy)',
-  'organ.pineal_body': 'Pineal gland'
+  'organ.pineal_body': 'Pineal gland',
+  // Z-Anatomy nerves (v1.3)
+  'nerve.roots_of_brachial_plexus': 'Brachial plexus',
+  'nerve.superior_trunk_of_brachial_plexus': 'Upper trunk',
+  'nerve.middle_trunk_of_brachial_plexus': 'Middle trunk',
+  'nerve.inferior_trunk_of_brachial_plexus': 'Lower trunk',
+  'nerve.anterior_division_of_superior_trunk_of_brachial_plexus': 'Brachial plexus',
+  'nerve.anterior_division_of_middle_trunk_of_brachial_plexus': 'Brachial plexus',
+  'nerve.anterior_division_of_inferior_trunk_of_brachial_plexus': 'Brachial plexus',
+  'nerve.posterior_division_of_inferior_trunk_of_brachial_plexus': 'Brachial plexus',
+  'nerve.posterior_cord_of_brachial_plexus': 'Posterior cord',
+  'nerve.subclavian_nerve': 'Nerve to the subclavius',
+  'nerve.superior_subscapular_nerve': 'Upper subscapular nerve',
+  'nerve.inferior_subscapular_nerve': 'Lower subscapular nerve',
+  'nerve.medial_brachial_cutaneous_nerve': 'Medial cutaneous nerve of arm',
+  'nerve.medial_antebrachial_cutaneous_nerve': 'Medial cutaneous nerve of forearm',
+  'nerve.ilio_inguinal_nerve': 'Ilioinguinal nerve',
+  'nerve.lateral_femoral_cutaneous_nerve': 'Lateral cutaneous nerve of thigh',
+  'nerve.posterior_femoral_cutaneous_nerve': 'Posterior cutaneous nerve of thigh',
+  'nerve.nerve_to_piriformis_muscle': 'Nerve to piriformis',
+  'nerve.nerve_to_quadratus_femoris_muscle': 'Nerve to quadratus femoris',
+  'nerve.right_vagus_nerve': 'Vagus nerve',
+  'nerve.left_vagus_nerve': 'Vagus nerve',
+  'nerve.anterior_division_of_mandibular_nerve': 'Mandibular nerve',
+  'nerve.posterior_division_of_mandibular_nerve': 'Mandibular nerve',
+  'nerve.nerve_to_mylohyoid_muscle': 'Nerve to the mylohyoid',
+  'nerve.anterior_root_of_spinal_nerve': 'Ventral root of spinal nerve',
+  'nerve.posterior_root_of_spinal_nerve': 'Dorsal root of spinal nerve',
+  'cns.spinal_cord': 'Spinal cord'
 }
 
 const STOP = new Set(['the', 'of', 'and', 'or', 'a', 'an', 'to', 'its', 'via', 'in', 'from', 'artery', 'arteries', 'vein', 'veins', 'nerve', 'nerves', 'branch', 'branches', 'right', 'left', 'part', 'mainly', 'usually', 'sometimes', 'both'])

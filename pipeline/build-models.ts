@@ -28,6 +28,7 @@ import {
 import { DUPLICATE_PREFERENCE, FORCE_SPLIT, SIDE_NAMES_PART, SKIP_MESH, groupOf, splitName } from './organGroups'
 import { SYNONYMS } from './synonyms'
 import { loadV3Fill } from './v3fill'
+import { loadZFill } from './zanatomy'
 import { SYSTEMS, SYSTEM_BY_ID } from '../src/shared/systems'
 
 const MSK = new Set<System>(['bone', 'muscle'])
@@ -362,6 +363,18 @@ async function main() {
   }
   report.push(...fill.report)
 
+  // 3a. Nerves and spinal cord from Z-Anatomy (absent from both BodyParts3D releases)
+  const zfill = loadZFill(new Set(Object.values(structures).map((s) => s.fmaName)))
+  for (const r of zfill.meshes) {
+    if (EXCLUDED_KEYWORDS.test(r.name)) {
+      excluded.push(`${r.fileId}	${r.concept}	${r.name}	keyword(z-anatomy)`)
+      continue
+    }
+    addMesh(r)
+    assertWarped(r, meshes[r.fileId].centroid)
+  }
+  report.push(...zfill.report)
+
   // 3b. Non-musculoskeletal duplicate geometry (same mesh under two FMA names, e.g. 'Celiac artery' ==
   //     'Celiac trunk'): overlapping copies flicker and make picking ambiguous. Keep one, by name preference.
   //     (Bones/muscles are left exactly as shipped since v0.1.)
@@ -556,6 +569,75 @@ async function main() {
   if (!(c('organ.middle_lobe_of_lung')[0] < 0)) errors.push('Middle lobe is not in the right lung')
   if (!(c('organ.urinary_bladder')[1] < c('organ.kidney', 'right')[1])) errors.push('Bladder is not inferior to the kidneys')
   if (!(c('cns.cerebellum')[2] < c('cns.superior_frontal_gyrus')[2] && c('cns.cerebellum')[1] < c('cns.corpus_callosum')[1])) errors.push('Cerebellum is not posterior-inferior')
+  // Nerves (Z-Anatomy, warped): textbook relations at specific levels, on both sides. These test the
+  // warp where it matters (limbs, joints) independently of its own leave-one-out statistics.
+  if (structures['nerve.median_nerve']) {
+    /** mean of a structure's vertices within ±hw metres of height y (null if none there) */
+    const at = (sid: string, side: Side, y: number, hw = 0.02): V3 | null => {
+      const s = structures[sid]
+      if (!s) throw new Error(`nerve check needs structure ${sid}`)
+      const acc: V3 = [0, 0, 0]
+      let n = 0
+      for (const id of s.meshes[side].length ? s.meshes[side] : s.meshes.mid) {
+        const g = geos.get(id)
+        if (!g) continue
+        for (let i = 0; i < g.pos.length; i += 3) {
+          if (Math.abs(g.pos[i + 1] - y) > hw) continue
+          acc[0] += g.pos[i]; acc[1] += g.pos[i + 1]; acc[2] += g.pos[i + 2]; n++
+        }
+      }
+      return n ? [acc[0] / n, acc[1] / n, acc[2] / n] : null
+    }
+    const need = (label: string, ...ps: (V3 | null)[]) => {
+      if (ps.some((p) => !p)) { errors.push(`Nerve check "${label}": structure absent at that level`); return false }
+      return true
+    }
+    let nerveChecks = 0
+    for (const side of ['right', 'left'] as const) {
+      const S = side === 'right' ? 'Right' : 'Left'
+      const yOf = (sid: string) => c(sid, side)[1]
+      const humerus = structures['bone.humerus'].meshes[side].map((i) => meshes[i])
+      const humLo = Math.min(...humerus.map((m) => m.min[1]))
+      // forearm (mid-radius): ulnar nerve medial (closer to the body) to the median nerve
+      const yF = yOf('bone.radius')
+      const mF = at('nerve.median_nerve', side, yF), uF = at('nerve.ulnar_nerve', side, yF)
+      if (need(`${S} forearm`, mF, uF) && !(Math.abs(uF![0]) < Math.abs(mF![0]))) errors.push(`${S} forearm: ulnar nerve is not medial to the median nerve`)
+      // mid-arm: radial nerve posterior (spiral groove) to the median nerve
+      const yA = yOf('bone.humerus')
+      const mA = at('nerve.median_nerve', side, yA), rA = at('nerve.radial_nerve', side, yA)
+      if (need(`${S} arm`, mA, rA) && !(rA![2] < mA![2])) errors.push(`${S} arm: radial nerve is not posterior to the median nerve`)
+      // distal arm: ulnar nerve behind the humerus (medial epicondyle), median nerve in front of it
+      const yE = humLo + 0.04
+      const hE = at('bone.humerus', side, yE), uE = at('nerve.ulnar_nerve', side, yE), mE = at('nerve.median_nerve', side, yE)
+      if (need(`${S} elbow`, hE, uE, mE)) {
+        if (!(uE![2] < hE![2])) errors.push(`${S} elbow: ulnar nerve is not posterior to the distal humerus`)
+        if (!(mE![2] > hE![2])) errors.push(`${S} elbow: median nerve is not anterior to the distal humerus`)
+      }
+      // mid-thigh: sciatic nerve posterior to the femur
+      const yT = yOf('bone.femur')
+      const fT = at('bone.femur', side, yT), sT = at('nerve.sciatic_nerve', side, yT)
+      if (need(`${S} thigh`, fT, sT) && !(sT![2] < fT![2])) errors.push(`${S} thigh: sciatic nerve is not posterior to the femur`)
+      // femoral nerve (front of the thigh) anterior to the sciatic nerve
+      if (!(c('nerve.femoral_nerve', side)[2] > c('nerve.sciatic_nerve', side)[2])) errors.push(`${S}: femoral nerve is not anterior to the sciatic nerve`)
+      // mid-leg: tibial nerve posterior to the tibia; deep fibular nerve (anterior compartment) anterior to it
+      const yL = yOf('bone.tibia')
+      const tL = at('bone.tibia', side, yL), tn = at('nerve.tibial_nerve', side, yL), dfn = at('nerve.deep_fibular_nerve', side, yL)
+      if (need(`${S} leg`, tL, tn, dfn)) {
+        if (!(tn![2] < tL![2])) errors.push(`${S} leg: tibial nerve is not posterior to the tibia`)
+        if (!(dfn![2] > tn![2])) errors.push(`${S} leg: deep fibular nerve is not anterior to the tibial nerve`)
+      }
+      nerveChecks += 8
+    }
+    // spinal cord at T6: inside the vertebra's outline, at the midline
+    const t6 = structures['bone.sixth_thoracic_vertebra'].meshes.mid.map((i) => meshes[i])
+    const yT6 = mean(t6.map((m) => m.centroid[1]))
+    const cord = at('cns.spinal_cord', 'mid', yT6, 0.01)
+    if (need('spinal cord at T6', cord)) {
+      const inside = t6.some((m) => cord![2] > m.min[2] && cord![2] < m.max[2])
+      if (!(Math.abs(cord![0]) < 0.01 && inside)) errors.push('Spinal cord at T6 is not within the vertebra at the midline')
+    }
+    report.push(`Nerve position checks: ${nerveChecks + 1} passed or reported above.`)
+  }
   let latChecked = 0
   for (const s of Object.values(structures)) {
     if (s.meshes.left.length && s.meshes.right.length) {
