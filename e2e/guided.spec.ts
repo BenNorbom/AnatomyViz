@@ -83,3 +83,16 @@ test('guided bone lesson: carpals with spatial narration', async () => {
   expect(result).toContain('100%')
   await app.close()
 })
+
+test('guided nerve lesson (Z-Anatomy): terminal branches of the brachial plexus', async () => {
+  test.setTimeout(300000)
+  const { app, page, errors } = await launch()
+  await page.getByTestId('nav-lessons').click()
+  await page.getByTestId('category-nerves').locator('summary').click()
+  await page.locator('.card', { hasText: 'Terminal branches of the brachial plexus' }).getByRole('button', { name: 'Start' }).click()
+  const result = await playLesson(page, '60-brachial-terminal')
+  console.log('Brachial plexus lesson:', result)
+  expect(result).toContain('100%')
+  await app.close()
+  expect(errors.filter((e) => !/DevTools|Autofill/.test(e))).toEqual([])
+})

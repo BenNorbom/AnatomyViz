@@ -30,3 +30,5 @@ FJ3593	FMA20818	Right dorsal artery of penis	keyword
 FJ3617	FMA14759	Right testicular artery	keyword
 FJ3618	FMA14341	Right testicular vein	keyword
 FJ3637	FMA21385	Right superficial dorsal vein of penis	keyword
+ZA_nervous_z00637	ZA:Right genital branch of genitofemoral nerve	Right genital branch of genitofemoral nerve	keyword(z-anatomy)
+ZA_nervous_z00640	ZA:Left genital branch of genitofemoral nerve	Left genital branch of genitofemoral nerve	keyword(z-anatomy)

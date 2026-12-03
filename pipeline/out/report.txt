@@ -1,4 +1,4 @@
-Meshes: 2224 | structures: Bones 119, Muscles 211, Organs 73, Arteries 282, Veins 160, Nerves 20, Brain & CNS 59, Cartilage & ligaments 40 | excluded meshes: 32
+Meshes: 2460 | structures: Bones 119, Muscles 211, Organs 73, Arteries 282, Veins 160, Nerves 143, Brain & CNS 60, Cartilage & ligaments 40 | excluded meshes: 34
 Skipped cavity/space mesh (duplicates a wall mesh): FJ1301 Left lacrimal lake
 Skipped cavity/space mesh (duplicates a wall mesh): FJ1352 Right lacrimal lake
 Skipped cavity/space mesh (duplicates a wall mesh): FJ1763 Interpeduncular fossa
@@ -83,7 +83,17 @@ Added by part-of-muscle name rule: FJ1521M Descending part of left trapezius
   import lower lobe of left lung: local warp error ≈ 6.2 mm (p90 of 8 nearest refs)
   import middle lobe of lung: local warp error ≈ 7.6 mm (p90 of 8 nearest refs)
 BP3D 3.0 gap fill: imported 58 meshes (27 structures).
-Duplicate meshes removed: 10
+Z-Anatomy → BP3D 4.0 global fit: scale 1002.8, translation (-0.3, -98.3, -71.7) mm, from 107 matched bones.
+Z-Anatomy → BP3D 4.0 warp: 198 references; leave-one-out error median 2.7 mm, p90 7.1 mm, max 12.3 mm
+  worst references: right tibia (94%) 12.3 mm, right tibia (80%) 11.9 mm, xiphoid process 11.5 mm, right fibula (20%) 10.2 mm, left tibia (80%) 9.5 mm, left fibula (20%) 9.0 mm, right calcaneus 8.6 mm, left tibia (94%) 8.2 mm
+Z-Anatomy import: 240 meshes (123 structures); skipped 6:
+  Right optic nerve: already modelled by BodyParts3D
+  Left optic nerve: already modelled by BodyParts3D
+  Right ophthalmic nerve: already modelled by BodyParts3D
+  Left ophthalmic nerve: already modelled by BodyParts3D
+  Right trochlear nerve: already modelled by BodyParts3D
+  Left trochlear nerve: already modelled by BodyParts3D
+Duplicate meshes removed: 12
   FJ2552 "Tendinous arch of levator ani" duplicates FJ1465M "Tendinous arch of levator ani" -> dropped
   FJ1812 "Lamina terminalis" duplicates FJ1764 "Lamina terminalis" -> dropped
   FJ2013 "Celiac artery" duplicates FJ1846 "Celiac artery" -> dropped
@@ -94,9 +104,11 @@ Duplicate meshes removed: 10
   FJ2025 "Marginal colic artery" duplicates FJ3534 "Marginal artery of colon" -> dropped
   FJ2769 "Cricoid cartilage" duplicates FJ2440 "Cricoid cartilage" -> dropped
   FJ3094 "Left duct of caudate lobe of liver" duplicates FJ1883 "Caudate lobe tributary of left hepatic biliary tree" -> dropped
+  ZA_nervous_z00698 "Right ganglia of sympathetic trunk" duplicates ZA_nervous_z00699 "Right sympathetic trunk" -> dropped
+  ZA_nervous_z00701 "Left ganglia of sympathetic trunk" duplicates ZA_nervous_z00702 "Left sympathetic trunk" -> dropped
 Skipped 17 unnamed 4.0 meshes (no FMA id in file): FJ1450.obj, FJ1451.obj, FJ1454.obj, FJ1455.obj, FJ1465.obj, FJ1525.obj, FJ1543.obj, FJ1547.obj, FJ1548.obj, FJ1549.obj, FJ1550.obj, FJ1552.obj, FJ1553.obj, FJ1656.obj, FJ1664.obj, FJ1665.obj, FJ1719.obj
 Convention: spleen x=85 mm (+ = patient left), right kidney x=-59 mm.
-Non-mirrored left/right splits: 171
+Non-mirrored left/right splits: 179
   connective.tendon_of_levator_palpebrae_superioris [right] -> connective.right_tendon_of_levator_palpebrae_superioris
   connective.intermediate_tendon [right] -> connective.right_intermediate_tendon
   artery.precuneal_branch_of_pericallosal_artery [left] -> artery.left_precuneal_branch_of_pericallosal_artery
@@ -268,27 +280,36 @@ Non-mirrored left/right splits: 171
   organ.upper_lobe_of_lung [right] -> organ.upper_lobe_of_right_lung (forced)
   organ.lower_lobe_of_lung [left] -> organ.lower_lobe_of_left_lung
   organ.lower_lobe_of_lung [right] -> organ.lower_lobe_of_right_lung
+  nerve.olfactory_nerve [left] -> nerve.left_olfactory_nerve
+  nerve.olfactory_nerve [right] -> nerve.right_olfactory_nerve
+  nerve.cochlear_nerve [left] -> nerve.left_cochlear_nerve
+  nerve.vagus_nerve [left] -> nerve.left_vagus_nerve
+  nerve.vagus_nerve [right] -> nerve.right_vagus_nerve
+  nerve.iliohypogastric_nerve [left] -> nerve.left_iliohypogastric_nerve (forced)
+  nerve.iliohypogastric_nerve [right] -> nerve.right_iliohypogastric_nerve (forced)
+  nerve.common_plantar_digital_branches_of_medial_plantar_nerve [left] -> nerve.left_common_plantar_digital_branches_of_medial_plantar_nerve
 Side-label corrections from geometry: 4
   FJ1469 "Left flexor pollicis brevis" at x=-280 mm -> side corrected to right
   FJ1469M "Right flexor pollicis brevis" at x=264 mm -> side corrected to left
   FJ2754 "Left middle pharyngeal constrictor" at x=-19 mm -> side corrected to right
   FJ2742 "Right middle pharyngeal constrictor" at x=2 mm -> side corrected to left
-Laterality checked on 546 paired structures.
-bones: simplified 1540938 -> 589884 vertices (error bound 0.2% of each mesh radius)
+Nerve position checks: 17 passed or reported above.
+Laterality checked on 658 paired structures.
+bones: simplified 1540938 -> 589836 vertices (error bound 0.2% of each mesh radius)
 bones.glb: 1.9 MB
-muscles: simplified 7969446 -> 1975800 vertices (error bound 0.2% of each mesh radius)
-muscles.glb: 8.5 MB
-organs: simplified 2577108 -> 910176 vertices (error bound 0.2% of each mesh radius)
+muscles: simplified 7969446 -> 2007480 vertices (error bound 0.2% of each mesh radius)
+muscles.glb: 8.6 MB
+organs: simplified 2577108 -> 913512 vertices (error bound 0.2% of each mesh radius)
 organs.glb: 3.4 MB
-arteries: simplified 2763714 -> 1618080 vertices (error bound 0.05% of each mesh radius)
+arteries: simplified 2763714 -> 1618026 vertices (error bound 0.05% of each mesh radius)
 arteries.glb: 4.9 MB
-veins: simplified 2708130 -> 1060110 vertices (error bound 0.05% of each mesh radius)
+veins: simplified 2708130 -> 1060164 vertices (error bound 0.05% of each mesh radius)
 veins.glb: 3.1 MB
-nerves: simplified 153000 -> 129402 vertices (error bound 0.05% of each mesh radius)
-nerves.glb: 0.4 MB
-cns: simplified 1381470 -> 536652 vertices (error bound 0.2% of each mesh radius)
+nerves: simplified 3385518 -> 876930 vertices (error bound 0.05% of each mesh radius)
+nerves.glb: 2.4 MB
+cns: simplified 1428132 -> 538335 vertices (error bound 0.2% of each mesh radius)
 cns.glb: 1.6 MB
-connective: simplified 772170 -> 336018 vertices (error bound 0.2% of each mesh radius)
+connective: simplified 772170 -> 336006 vertices (error bound 0.2% of each mesh radius)
 connective.glb: 1.3 MB
 
 STRUCTURES:
@@ -1087,6 +1108,122 @@ muscle.lateral_pterygoid	Lateral pterygoid	L2 R2 M0	lower head, upper head	bp3d-
 muscle.nasalis	Nasalis	L1 R1 M0		bp3d-3.0
 muscle.procerus	Procerus	L1 R1 M0		bp3d-3.0
 organ.middle_lobe_of_lung	Middle lobe of right lung	L0 R0 M1		bp3d-3.0
+cns.spinal_cord	Spinal cord	L0 R0 M1		z-anatomy
+nerve.oculomotor_nerve	Oculomotor nerve	L1 R1 M0		z-anatomy
+nerve.sensory_root_of_trigeminal_nerve	Sensory root of trigeminal nerve	L1 R1 M0		z-anatomy
+nerve.meningeal_branch_of_maxillary_nerve	Meningeal branch of maxillary nerve	L1 R1 M0		z-anatomy
+nerve.maxillary_nerve	Maxillary nerve	L1 R1 M0		z-anatomy
+nerve.motor_root_of_trigeminal_nerve	Motor root of trigeminal nerve	L1 R1 M0		z-anatomy
+nerve.mental_nerve	Mental nerve	L1 R1 M0		z-anatomy
+nerve.nerve_to_mylohyoid_muscle	Nerve to mylohyoid muscle	L1 R1 M0		z-anatomy
+nerve.inferior_alveolar_nerve	Inferior alveolar nerve	L1 R1 M0		z-anatomy
+nerve.lingual_nerve	Lingual nerve	L1 R1 M0		z-anatomy
+nerve.posterior_division_of_mandibular_nerve	Posterior division of mandibular nerve	L1 R1 M0		z-anatomy
+nerve.buccal_nerve	Buccal nerve	L1 R1 M0		z-anatomy
+nerve.anterior_division_of_mandibular_nerve	Anterior division of mandibular nerve	L1 R1 M0		z-anatomy
+nerve.trigeminal_nerve	Trigeminal nerve	L1 R1 M0		z-anatomy
+nerve.chorda_tympani	Chorda tympani	L1 R1 M0		z-anatomy
+nerve.facial_nerve	Facial nerve	L1 R1 M0		z-anatomy
+nerve.vestibular_nerve	Vestibular nerve	L1 R1 M0		z-anatomy
+nerve.cochlear_nerve	Cochlear nerve	L0 R0 M1		z-anatomy
+nerve.vestibulocochlear_nerve	Vestibulocochlear nerve	L1 R1 M0		z-anatomy
+nerve.glossopharyngeal_nerve	Glossopharyngeal nerve	L1 R1 M0		z-anatomy
+nerve.hypoglossal_nerve	Hypoglossal nerve	L1 R1 M0		z-anatomy
+nerve.abducens_nerve	Abducens nerve	L1 R1 M0		z-anatomy
+nerve.posterior_root_of_spinal_nerve	Posterior root of spinal nerve	L1 R1 M0		z-anatomy
+nerve.anterior_root_of_spinal_nerve	Anterior root of spinal nerve	L1 R1 M0		z-anatomy
+nerve.accessory_nerve	Accessory nerve	L1 R1 M0		z-anatomy
+nerve.proper_palmar_digital_branches_of_median_nerve	Proper palmar digital branches of median nerve	L1 R1 M0		z-anatomy
+nerve.common_palmar_digital_branches_of_median_nerve	Common palmar digital branches of median nerve	L1 R1 M0		z-anatomy
+nerve.anterior_interosseous_nerve_of_forearm	Anterior interosseous nerve of forearm	L1 R1 M0		z-anatomy
+nerve.palmar_branch_of_median_nerve	Palmar branch of median nerve	L1 R1 M0		z-anatomy
+nerve.muscular_branches_of_median_nerve	Muscular branches of median nerve	L1 R1 M0		z-anatomy
+nerve.median_nerve	Median nerve	L1 R1 M0		z-anatomy
+nerve.anterior_division_of_superior_trunk_of_brachial_plexus	Anterior division of superior trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.superior_trunk_of_brachial_plexus	Superior trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.anterior_division_of_middle_trunk_of_brachial_plexus	Anterior division of middle trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.middle_trunk_of_brachial_plexus	Middle trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.anterior_division_of_inferior_trunk_of_brachial_plexus	Anterior division of inferior trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.posterior_division_of_inferior_trunk_of_brachial_plexus	Posterior division of inferior trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.inferior_trunk_of_brachial_plexus	Inferior trunk of brachial plexus	L1 R1 M0		z-anatomy
+nerve.roots_of_brachial_plexus	Roots of brachial plexus	L1 R1 M0		z-anatomy
+nerve.posterior_cord_of_brachial_plexus	Posterior cord of brachial plexus	L1 R1 M0		z-anatomy
+nerve.lateral_pectoral_nerve	Lateral pectoral nerve	L1 R1 M0		z-anatomy
+nerve.lateral_antebrachial_cutaneous_nerve	Lateral antebrachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.musculocutaneous_nerve	Musculocutaneous nerve	L1 R1 M0		z-anatomy
+nerve.superior_lateral_brachial_cutaneous_nerve	Superior lateral brachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.muscular_branches_of_axillary_nerve	Muscular branches of axillary nerve	L1 R1 M0		z-anatomy
+nerve.axillary_nerve	Axillary nerve	L1 R1 M0		z-anatomy
+nerve.posterior_interosseous_nerve_of_forearm	Posterior interosseous nerve of forearm	L1 R1 M0		z-anatomy
+nerve.deep_branch_of_radial_nerve	Deep branch of radial nerve	L1 R1 M0		z-anatomy
+nerve.dorsal_digital_branches_of_radial_nerve	Dorsal digital branches of radial nerve	L1 R1 M0		z-anatomy
+nerve.superficial_branch_of_radial_nerve	Superficial branch of radial nerve	L1 R1 M0		z-anatomy
+nerve.posterior_antebrachial_cutaneous_nerve	Posterior antebrachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.inferior_lateral_brachial_cutaneous_nerve	Inferior lateral brachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.muscular_branches_of_radial_nerve	Muscular branches of radial nerve	L1 R1 M0		z-anatomy
+nerve.radial_nerve	Radial nerve	L1 R1 M0		z-anatomy
+nerve.inferior_subscapular_nerve	Inferior subscapular nerve	L1 R1 M0		z-anatomy
+nerve.thoracodorsal_nerve	Thoracodorsal nerve	L1 R1 M0		z-anatomy
+nerve.superior_subscapular_nerve	Superior subscapular nerve	L1 R1 M0		z-anatomy
+nerve.anterior_branch_of_medial_antebrachial_cutaneous_nerve	Anterior branch of medial antebrachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.posterior_branch_of_medial_antebrachial_cutaneous_nerve	Posterior branch of medial antebrachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.medial_antebrachial_cutaneous_nerve	Medial antebrachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.dorsal_digital_branches_of_ulnar_nerve	Dorsal digital branches of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.dorsal_branch_of_ulnar_nerve	Dorsal branch of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.proper_palmar_digital_branches_of_ulnar_nerve	Proper palmar digital branches of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.common_palmar_digital_branches_of_ulnar_nerve	Common palmar digital branches of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.superficial_branch_of_ulnar_nerve	Superficial branch of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.palmar_branch_of_ulnar_nerve	Palmar branch of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.deep_branch_of_ulnar_nerve	Deep branch of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.muscular_branches_of_ulnar_nerve	Muscular branches of ulnar nerve	L1 R1 M0		z-anatomy
+nerve.ulnar_nerve	Ulnar nerve	L1 R1 M0		z-anatomy
+nerve.medial_brachial_cutaneous_nerve	Medial brachial cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.medial_pectoral_nerve	Medial pectoral nerve	L1 R1 M0		z-anatomy
+nerve.dorsal_scapular_nerve	Dorsal scapular nerve	L1 R1 M0		z-anatomy
+nerve.long_thoracic_nerve	Long thoracic nerve	L1 R1 M0		z-anatomy
+nerve.suprascapular_nerve	Suprascapular nerve	L1 R1 M0		z-anatomy
+nerve.subclavian_nerve	Subclavian nerve	L1 R1 M0		z-anatomy
+nerve.intercostal_nerves	Intercostal nerves	L1 R1 M0		z-anatomy
+nerve.ilio_inguinal_nerve	Ilio-inguinal nerve	L1 R1 M0		z-anatomy
+nerve.infrapatellar_branch_of_saphenous_nerve	Infrapatellar branch of saphenous nerve	L1 R1 M0		z-anatomy
+nerve.medial_crural_cutaneous_branches_of_saphenous_nerve	Medial crural cutaneous branches of saphenous nerve	L1 R1 M0		z-anatomy
+nerve.saphenous_nerve	Saphenous nerve	L1 R1 M0		z-anatomy
+nerve.anterior_cutaneous_branches_of_femoral_nerve	Anterior cutaneous branches of femoral nerve	L1 R1 M0		z-anatomy
+nerve.femoral_nerve	Femoral nerve	L1 R1 M0		z-anatomy
+nerve.lateral_femoral_cutaneous_nerve	Lateral femoral cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.posterior_branch_of_obturator_nerve	Posterior branch of obturator nerve	L1 R1 M0		z-anatomy
+nerve.anterior_branch_of_obturator_nerve	Anterior branch of obturator nerve	L1 R1 M0		z-anatomy
+nerve.obturator_nerve	Obturator nerve	L1 R1 M0		z-anatomy
+nerve.femoral_branch_of_genitofemoral_nerve	Femoral branch of genitofemoral nerve	L1 R1 M0		z-anatomy
+nerve.genitofemoral_nerve	Genitofemoral nerve	L1 R1 M0		z-anatomy
+nerve.sural_nerve	Sural nerve	L1 R1 M0		z-anatomy
+nerve.medial_sural_cutaneous_nerve	Medial sural cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.proper_plantar_digital_branches_of_lateral_plantar_nerve	Proper plantar digital branches of lateral plantar nerve	L1 R1 M0		z-anatomy
+nerve.common_plantar_digital_branches_of_lateral_plantar_nerve	Common plantar digital branches of lateral plantar nerve	L1 R1 M0		z-anatomy
+nerve.lateral_plantar_nerve	Lateral plantar nerve	L1 R1 M0		z-anatomy
+nerve.proper_plantar_digital_branches_of_medial_plantar_nerve	Proper plantar digital branches of medial plantar nerve	L1 R1 M0		z-anatomy
+nerve.common_plantar_digital_branches_of_medial_plantar_nerve	Common plantar digital branches of medial plantar nerve	L0 R0 M1		z-anatomy
+nerve.medial_plantar_nerve	Medial plantar nerve	L1 R1 M0		z-anatomy
+nerve.tibial_nerve	Tibial nerve	L1 R1 M0		z-anatomy
+nerve.sural_communicating_branch_of_common_fibular_nerve	Sural communicating branch of common fibular nerve	L1 R1 M0		z-anatomy
+nerve.dorsal_digital_branches_of_superficial_fibular_nerve	Dorsal digital branches of superficial fibular nerve	L1 R1 M0		z-anatomy
+nerve.medial_dorsal_cutaneous_nerve_of_foot	Medial dorsal cutaneous nerve of foot	L1 R1 M0		z-anatomy
+nerve.intermediate_dorsal_cutaneous_nerve_of_foot	Intermediate dorsal cutaneous nerve of foot	L1 R1 M0		z-anatomy
+nerve.superficial_fibular_nerve	Superficial fibular nerve	L1 R1 M0		z-anatomy
+nerve.dorsal_digital_branches_of_deep_fibular_nerve	Dorsal digital branches of deep fibular nerve	L1 R1 M0		z-anatomy
+nerve.muscular_branches_of_deep_fibular_nerve	Muscular branches of deep fibular nerve	L1 R1 M0		z-anatomy
+nerve.deep_fibular_nerve	Deep fibular nerve	L1 R1 M0		z-anatomy
+nerve.common_fibular_nerve	Common fibular nerve	L1 R1 M0		z-anatomy
+nerve.sciatic_nerve	Sciatic nerve	L1 R1 M0		z-anatomy
+nerve.superior_gluteal_nerve	Superior gluteal nerve	L1 R1 M0		z-anatomy
+nerve.nerve_to_piriformis_muscle	Nerve to piriformis muscle	L1 R1 M0		z-anatomy
+nerve.nerve_to_quadratus_femoris_muscle	Nerve to quadratus femoris muscle	L1 R1 M0		z-anatomy
+nerve.posterior_femoral_cutaneous_nerve	Posterior femoral cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.anterior_root_of_posterior_femoral_cutaneous_nerve	Anterior root of posterior femoral cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.posterior_root_of_posterior_femoral_cutaneous_nerve	Posterior root of posterior femoral cutaneous nerve	L1 R1 M0		z-anatomy
+nerve.pudendal_nerve	Pudendal nerve	L1 R1 M0		z-anatomy
+nerve.sympathetic_trunk	Sympathetic trunk	L1 R1 M0		z-anatomy
+nerve.cauda_equina	Cauda equina	L0 R0 M1		z-anatomy
 connective.right_tendon_of_levator_palpebrae_superioris	Right tendon of levator palpebrae superioris	L0 R0 M1		bp3d-4.0
 connective.right_intermediate_tendon	Right intermediate tendon	L0 R0 M1		bp3d-4.0
 artery.left_precuneal_branch_of_pericallosal_artery	Left precuneal branch of pericallosal artery	L0 R0 M1		bp3d-4.0
@@ -1256,3 +1393,11 @@ organ.upper_lobe_of_left_lung	Upper lobe of left lung	L0 R0 M1		bp3d-3.0
 organ.upper_lobe_of_right_lung	Upper lobe of right lung	L0 R0 M1		bp3d-3.0
 organ.lower_lobe_of_left_lung	Lower lobe of left lung	L0 R0 M1		bp3d-3.0
 organ.lower_lobe_of_right_lung	Lower lobe of right lung	L0 R0 M1		bp3d-3.0
+nerve.left_olfactory_nerve	Left olfactory nerve	L0 R0 M1		z-anatomy
+nerve.right_olfactory_nerve	Right olfactory nerve	L0 R0 M1		z-anatomy
+nerve.left_cochlear_nerve	Left cochlear nerve	L0 R0 M1		z-anatomy
+nerve.left_vagus_nerve	Left vagus nerve	L0 R0 M1		z-anatomy
+nerve.right_vagus_nerve	Right vagus nerve	L0 R0 M1		z-anatomy
+nerve.left_iliohypogastric_nerve	Left iliohypogastric nerve	L0 R0 M1		z-anatomy
+nerve.right_iliohypogastric_nerve	Right iliohypogastric nerve	L0 R0 M1		z-anatomy
+nerve.left_common_plantar_digital_branches_of_medial_plantar_nerve	Left common plantar digital branches of medial plantar nerve	L0 R0 M1		z-anatomy

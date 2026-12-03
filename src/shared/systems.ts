@@ -67,12 +67,12 @@ export function colorOf(system: System, structureName: string): string {
 export const SYSTEM_IDS = SYSTEMS.map((s) => s.id)
 export const SYSTEM_BY_ID: Record<System, SystemInfo> = Object.fromEntries(SYSTEMS.map((s) => [s.id, s])) as Record<System, SystemInfo>
 
-/** Structures BodyParts3D does not model; shown honestly in the app instead of being faked. */
+/** Structures no source models; shown honestly in the app instead of being faked. */
 export const NOT_MODELLED: { system: System; names: string[]; note: string }[] = [
   {
     system: 'nerve',
-    names: ['Spinal cord', 'Brachial plexus', 'Median nerve', 'Ulnar nerve', 'Radial nerve', 'Musculocutaneous nerve', 'Axillary nerve', 'Femoral nerve', 'Obturator nerve', 'Sciatic nerve', 'Tibial nerve', 'Common fibular nerve', 'Vagus nerve', 'Phrenic nerve', 'Facial nerve', 'Most cranial nerves (except optic and orbital branches)'],
-    note: 'BodyParts3D only models the optic nerve and the small nerves of the orbit. Peripheral nerves and the spinal cord are not yet modelled; their names still appear in muscle innervation facts.'
+    names: ['Phrenic nerve', 'Cervical plexus branches'],
+    note: 'Not present in BodyParts3D or Z-Anatomy. The brachial and lumbosacral plexuses, limb nerves, cranial nerves, sympathetic trunk and spinal cord come from Z-Anatomy.'
   },
   { system: 'organ', names: ['Pleura', 'Pericardium', 'Peritoneum (except mesenteries)', 'Thyroid gland', 'Lymph nodes'], note: 'Not present in BodyParts3D.' }
 ]

@@ -2,10 +2,10 @@
 
 A Windows desktop app for learning gross anatomy by **seeing and labeling it in 3D**, not by flashcards.
 
-It covers bones, muscles, organs, arteries, veins, the brain and ventricles, cartilage and ligaments, and the nerves BodyParts3D models (see **Known gaps**).
+It covers bones, muscles, organs, arteries, veins, the brain, ventricles and spinal cord, cartilage and ligaments, and the peripheral and cranial nerves (see **Known gaps**).
 
 - **Explore:** rotate the whole body and switch body systems on and off (bones and muscles load at start; the other systems load the first time you show them). Click any structure to identify it, then hide it, isolate it or use X-ray to peel layers. You can add your own notes, and a "Report an error" button opens a GitHub issue.
-- **Guided lessons** follow a typical gross anatomy course (back, upper limb, thorax, abdomen, pelvis, lower limb, head & neck, then neuroanatomy). Organ, vessel and brain lessons show the skeleton see-through for context:
+- **Guided lessons** follow a typical gross anatomy course (back, upper limb, thorax, abdomen, pelvis, lower limb, head & neck, then neuroanatomy), and can also be browsed by kind of structure. Nerve lessons cover the brachial plexus (roots, trunks, divisions, the posterior cord and every major branch), the lumbar and sacral plexuses, the nerves of the leg and foot, cranial nerves III–XII with the trigeminal branches, and the spinal cord, nerve roots and sympathetic trunk. Organ, vessel and brain lessons show the skeleton see-through for context:
   - **Build-up:** the region is assembled on the skeleton one structure at a time, deepest muscle first (depth is measured from the 3D model). As each muscle fades in, its origin bones glow green and its insertion bones purple. Bones are described relative to their neighbours ("the scaphoid lies lateral to the lunate"), computed from the model in anatomical position.
   - **Quick checks** every couple of structures (find it, name it, which nerve, origin, insertion), sometimes reaching back to earlier structures for spaced retrieval.
   - **Look-alike contrasts** (teres major/minor, ECRL/ECRB, scaphoid/lunate…) side by side, then a discrimination check.
@@ -20,9 +20,10 @@ Skin, hair and genital or sexual organs are intentionally not included. The blad
 
 ## Known gaps
 
-These are not in either BodyParts3D release, so they are not modelled (nothing is hand-drawn). The app says so where relevant:
+These are not in BodyParts3D or Z-Anatomy (or could not be placed accurately), so they are not modelled; nothing is hand-drawn. The app says so where relevant:
 
-- Spinal cord, brachial plexus and the peripheral nerves of the limbs and trunk (median, ulnar, radial, sciatic, femoral…), and the vagus. Only the optic nerve and the nerves of the orbit are modelled. Their names still appear in muscle innervation facts.
+- The phrenic nerve and the branches of the cervical plexus.
+- The lateral and medial cords of the brachial plexus as separate structures. Z-Anatomy also draws the posterior divisions of the superior and middle trunks on top of each other, so those two are left out.
 - Pleura, pericardium, peritoneum (other than the mesenteries), thyroid gland, lymph nodes and lymphatics.
 - Some vessels and bowel segments that BodyParts3D does not separate (for example the external carotid artery, deep femoral artery, cecum and sigmoid colon).
 
@@ -71,7 +72,12 @@ For local development, copy `.env.example` to `.env.local` and fill in the same 
   - Skull, sternum, patella and heel are in their expected positions.
 - **Source errors are fixed and logged.** Four left/right labels in the source data were corrected from geometry. Each is listed in `pipeline/out/report.txt`.
 - **Asymmetric structures keep their side.** Unpaired organs and vessels whose left and right versions are not mirror images (for example the lung lobes, renal veins and brachiocephalic veins) are taught as separately named structures, and typed answers must give the right side.
-- **Gap-fill structures are measured.** Muscles and the lung lobes missing from BodyParts3D 4.0 are imported from 3.0 and warped into the 4.0 body. The warp's error is measured with leave-one-out validation, and any structure above 12 mm local error is refused. In the app, these structures are labelled with their source.
+- **Gap-fill structures are measured.** Muscles and the lung lobes missing from BodyParts3D 4.0 are imported from 3.0 and warped into the 4.0 body. The warp's error is measured with leave-one-out validation, and any structure above 12 mm local error is refused. A build check confirms each imported mesh actually lands at its warped position. In the app, these structures are labelled with their source.
+- **Nerves are measured and checked against textbook relations.** Nerves and the spinal cord come from Z-Anatomy and are warped into the body using matching bones:
+  - Validation: leave-one-out error has a median of about 3 mm.
+  - Each nerve's error is checked along its whole length, and any nerve over 12 mm is refused.
+  - The build fails unless these relations hold on both sides: the ulnar nerve is medial to the median nerve in the forearm, the radial nerve is posterior to it in the arm, the ulnar nerve is behind the distal humerus and the median nerve in front of it, the sciatic nerve is posterior to the femur, the femoral nerve is anterior to the sciatic nerve, the tibial nerve is posterior to the tibia, and the deep fibular nerve is anterior to the tibial nerve.
+  - The spinal cord must lie inside the T6 vertebra at the midline.
 - **Exclusions are tested.** Tests confirm that nothing excluded ships and that every lesson structure exists.
 - **Progress is safe across updates.** Structure and lesson IDs never change; a test checks that every ID shipped in earlier versions still exists. When small lessons were combined (v1.3.0, so that every lesson teaches at least 5 new structures), the combined lessons got new IDs and the old ones were kept as retired lessons: a combined lesson counts as complete if all of its earlier parts were completed, and structures from completed retired lessons stay in your reviews. Tests check that no structure was dropped and that a combined lesson teaches nothing its parts did not.
 
