@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>AnatomyViz Wallpapers</title>
+    <meta name="description" content="Make iPhone wallpapers from the AnatomyViz 3D anatomy models." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Anatomy WP" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icon-192.png" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="frame">
+        <canvas id="bg" aria-hidden="true"></canvas>
+        <canvas id="view" aria-label="Wallpaper preview. Drag to rotate, pinch to zoom."></canvas>
+        <div id="clock" aria-hidden="true">
+          <div class="date">Wednesday, December 2</div>
+          <div class="time">9:41</div>
+        </div>
+        <div id="loading">Loading models…</div>
+      </div>
+    </main>
+
+    <section id="panel">
+      <div class="row tabs" role="tablist">
+        <button class="tab active" data-tab="body" role="tab">Body</button>
+        <button class="tab" data-tab="look" role="tab">Look</button>
+        <button class="tab" data-tab="frame" role="tab">Frame</button>
+      </div>
+
+      <div class="pane" data-pane="body">
+        <div class="chips" id="systems"></div>
+        <div class="chips" id="views"></div>
+      </div>
+
+      <div class="pane hidden" data-pane="look">
+        <div class="chips" id="styles"></div>
+        <div class="chips" id="backgrounds"></div>
+        <div class="chips" id="accents"></div>
+      </div>
+
+      <div class="pane hidden" data-pane="frame">
+        <div class="chips" id="regions"></div>
+        <label class="slider">Rotate <input type="range" id="yaw" min="-180" max="180" step="1" /></label>
+        <label class="slider">Zoom <input type="range" id="zoom" min="0.6" max="3" step="0.01" /></label>
+        <label class="toggle"><input type="checkbox" id="clockSpace" /> Leave room for the clock</label>
+        <label class="select">Size
+          <select id="device"></select>
+        </label>
+      </div>
+
+      <div class="row actions">
+        <button id="surprise" class="secondary">Surprise me</button>
+        <button id="make" class="primary">Create wallpaper</button>
+      </div>
+      <p class="credit" id="credit"></p>
+    </section>
+
+    <div id="result" class="hidden" role="dialog" aria-label="Your wallpaper">
+      <img id="resultImg" alt="Your wallpaper" />
+      <p class="hint" id="resultHint"></p>
+      <div class="row actions">
+        <button id="close" class="secondary">Back</button>
+        <button id="save" class="primary">Save to Photos</button>
+      </div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

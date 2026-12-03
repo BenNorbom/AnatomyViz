@@ -1,0 +1,54 @@
+# Publishes the iPhone wallpaper web app (wallpaper/) to GitHub Pages.
+# One-time setup: repo Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# Then it is live at https://bennorbom.github.io/AnatomyViz/
+name: Wallpaper app (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wallpaper/**'
+      - 'src/renderer/public/models/**'
+      - 'src/renderer/src/data/manifest.json'
+      - 'src/shared/systems.ts'
+      - '.github/workflows/wallpaper-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: wallpaper-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # npm install (not ci) because the lockfile is generated on Windows; Electron's binary is not needed here.
+      - run: npm install --no-audit --no-fund --ignore-scripts
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - run: npx vite build --config wallpaper/vite.config.ts
+        env:
+          VITE_CONFIG_NATIVE_IGNORE_WARNING: 'true'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/wallpaper
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
