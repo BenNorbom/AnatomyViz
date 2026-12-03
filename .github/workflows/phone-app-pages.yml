@@ -1,0 +1,62 @@
+# Publishes the iPhone version of AnatomyViz to GitHub Pages:
+#   https://bennorbom.github.io/AnatomyViz/            the learning app (mobile/)
+#   https://bennorbom.github.io/AnatomyViz/wallpaper/  the wallpaper maker (wallpaper/)
+# Requires repo Settings → Pages → Source: "GitHub Actions" (already set).
+name: iPhone app (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'mobile/**'
+      - 'wallpaper/**'
+      - 'src/renderer/**'
+      - 'src/shared/**'
+      - 'package.json'
+      - '.github/workflows/phone-app-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VITE_CONFIG_NATIVE_IGNORE_WARNING: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # npm install (not ci) because the lockfile is generated on Windows; Electron's binary is not needed here.
+      - run: npm install --no-audit --no-fund --ignore-scripts
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - run: npx vite build --config mobile/vite.config.ts
+      - run: npx vite build --config wallpaper/vite.config.ts
+      - name: Combine into one site
+        run: |
+          mkdir -p dist/pages
+          cp -r dist/mobile/. dist/pages/
+          cp -r dist/wallpaper dist/pages/wallpaper
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/pages
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
