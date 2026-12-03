@@ -10,6 +10,23 @@ document.addEventListener('visibilitychange', () => {
 })
 window.addEventListener('pagehide', () => flushProgress())
 
+// Home Screen app: iOS makes 100dvh (and innerHeight) shorter than the screen by the status bar height,
+// so the tab bar floats above the bottom edge. There is no browser chrome in standalone mode, so the
+// screen's own height for the current orientation is the true app height.
+const standalone =
+  (navigator as Navigator & { standalone?: boolean }).standalone === true ||
+  window.matchMedia('(display-mode: standalone)').matches
+if (standalone) {
+  const fitHeight = (): void => {
+    const portrait = window.innerHeight >= window.innerWidth
+    const screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)
+    document.documentElement.style.setProperty('--app-h', `${Math.max(screenH, window.innerHeight)}px`)
+  }
+  fitHeight()
+  window.addEventListener('resize', fitHeight)
+  window.addEventListener('orientationchange', () => setTimeout(fitHeight, 300))
+}
+
 // Explore on a phone: when a structure is tapped, scroll the panel up to its details card (mobile.css puts it first).
 new MutationObserver((records) => {
   for (const r of records) {
