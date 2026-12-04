@@ -13,7 +13,7 @@ import { launch, waitFor3D, SHOTS } from './helpers'
  * Lessons whose structures are all too thin to mark unmistakably from any one view (fine nerve branches in a
  * dense bundle): their pin round says so and is skipped rather than showing ambiguous pins.
  */
-const NO_PIN_ROUND = new Set<string>(['ll.lumbar_plexus', 'll.leg_nerves', 'neuro.spinal_nerves'])
+const NO_PIN_ROUND = new Set<string>(['ul.plexus_collateral', 'll.lumbar_plexus', 'll.sacral_plexus', 'll.leg_nerves', 'neuro.spinal_nerves'])
 
 test('every lesson: pins sit unmistakably on their structures', async () => {
   test.setTimeout(1_800_000)
@@ -66,7 +66,7 @@ test('every lesson: pins sit unmistakably on their structures', async () => {
       })
       for (const s of shown) {
         const onTarget = s.badge[0] === 0 && s.badge[1] === 0
-        const ring = onTarget ? 17 : 4
+        const ring = onTarget ? 17 : 7 // leader dots: 3 px of the structure shows all round the 4 px dot
         let miss = 0
         for (let k = 0; k < 24; k++) for (const rr of [ring / 2, ring]) {
           const f = hitFile(s.x + rr * Math.cos((k * Math.PI) / 12), s.y + rr * Math.sin((k * Math.PI) / 12))

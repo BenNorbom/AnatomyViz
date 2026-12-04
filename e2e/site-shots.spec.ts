@@ -6,7 +6,7 @@ import { waitFor3D, SHOTS } from './helpers'
 
 /**
  * Screenshots for the website's Prosect page (run with SITE_SHOTS=1; SITE_SHOTS_ONLY=hero,pins to pick some).
- * The app is laid out in a 1000x625 window and rendered at 2.5x: the page shows the shots about 1150-1200 px
+ * The app is laid out in a 1000x625 window and rendered at 3x: the page shows the shots about 1150-1200 px
  * wide, so the app's own text appears a little larger than in the real app and stays sharp on dense screens.
  */
 test.skip(!process.env.SITE_SHOTS, 'set SITE_SHOTS=1 to capture website screenshots')
@@ -35,11 +35,12 @@ test('website screenshots', async () => {
   test.setTimeout(900_000)
   fs.mkdirSync(dir, { recursive: true })
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'prosect-shots-'))
-  const app = await electron.launch({ args: [path.join(__dirname, '..')], env: { ...process.env, ANATOMYVIZ_USER_DATA: userData } })
+  const app = await electron.launch({ args: ['--force-device-scale-factor=3', path.join(__dirname, '..')], env: { ...process.env, ANATOMYVIZ_USER_DATA: userData } })
   const page = await app.firstWindow()
-  // Playwright's own viewport sizing resets the scale factor to 1: set the metrics over CDP instead
+  // the pixel density comes from --force-device-scale-factor; Playwright's own viewport sizing would reset it to 1,
+  // so the window size is set over CDP
   const cdp = await page.context().newCDPSession(page)
-  await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 2.5, mobile: false })
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 3, mobile: false })
   await page.waitForTimeout(500)
   const full = (name: string) => page.screenshot({ path: path.join(dir, name + '.png') })
   const feature = (name: string) => page.screenshot({ path: path.join(dir, name + '.png'), clip: { x: NAV, y: 0, width: W - NAV, height: H } })
