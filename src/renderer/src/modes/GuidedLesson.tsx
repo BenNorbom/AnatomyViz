@@ -63,6 +63,12 @@ export function GuidedLesson({
   const [steps, setSteps] = useState<Step[] | null>(null)
   const [exposure, setExposure] = useState<Exposure>({})
   const [si, setSi] = useState(0)
+  // each step starts at the top of the card (Continue sits at the bottom of a long step, and the next step
+  // would otherwise open scrolled past its heading)
+  const card = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (card.current) card.current.scrollTop = 0
+  }, [si])
   const [feedback, setFeedback] = useState<Feedback>(null)
   const [typed, setTyped] = useState('')
   const [score, setScore] = useState({ correct: 0, total: 0 })
@@ -121,15 +127,6 @@ export function GuidedLesson({
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- 2. styling per step ----------
-  const styleFn: StyleFn = useCallback(
-    (file, info) => {
-      const m = baseStyle(file, info)
-      if (see.si !== si || !see.ids.has(info.structureId) || m === 'hidden' || m === 'exit' || m === 'good' || m === 'bad') return m
-      // attachment bones keep their colour, see-through
-      return m === 'origin' ? 'origin-see' : m === 'insertion' ? 'insertion-see' : 'ghost'
-    },
-    [see, si] // eslint-disable-line react-hooks/exhaustive-deps
-  )
   const baseStyle: StyleFn = useCallback(
     (file, info) => {
       const sid = info.structureId
@@ -169,6 +166,16 @@ export function GuidedLesson({
       return 'normal'
     },
     [step, ids, isBones, introduced, removed, target, feedback, filesOf] // eslint-disable-line react-hooks/exhaustive-deps
+  )
+  const styleFn: StyleFn = useCallback(
+    (file, info) => {
+      const m = baseStyle(file, info)
+      if (see.si !== si || !see.ids.has(info.structureId) || m === 'hidden' || m === 'exit' || m === 'good' || m === 'bad') return m
+      // attachment bones keep their colour, see-through
+      return m === 'origin' ? 'origin-see' : m === 'insertion' ? 'insertion-see' : 'ghost'
+    },
+    // baseStyle too: it carries the answer (green/red), which a stale copy would never show
+    [see, si, baseStyle]
   )
   const styleKey = `${si}|${removed.size}|${target}|${feedback ? 1 : 0}|${steps ? 1 : 0}|${see.si}:${see.ids.size}`
 
@@ -265,7 +272,9 @@ export function GuidedLesson({
           ? `Correct (check spelling): ${nm(id)}.`
           : `Correct — ${nm(id)}.`
         : `This is the ${lower(id)}.${r.matchedOtherId ? ` (“${text}” is the ${lower(r.matchedOtherId)}.)` : ''}`,
-      good: r.correct ? filesOf(id) : undefined
+      // right or wrong, the answer is shown in green; a name that belongs to another structure shows that one in red
+      good: meshesOf(id),
+      bad: !r.correct && r.matchedOtherId && r.matchedOtherId !== id ? meshesOf(r.matchedOtherId) : undefined
     })
     onDone?.()
   }
@@ -406,7 +415,7 @@ export function GuidedLesson({
         {!steps && <div className="loading">Preparing lesson…</div>}
       </div>
 
-      <aside className="lesson-card" data-testid="lesson-card">
+      <aside className="lesson-card" data-testid="lesson-card" ref={card}>
         {step?.kind === 'overview' && (
           <>
             <div className="eyebrow">{reviewMode ? 'Review' : 'Lesson'}</div>

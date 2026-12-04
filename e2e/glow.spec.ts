@@ -33,7 +33,7 @@ async function cameraAtRest(page: Page) {
  * "Find it" checks must show the target in its normal colour (it is what the learner has to find).
  */
 test('every lesson: the structure being taught glows and can be seen', async () => {
-  test.setTimeout(3_600_000)
+  test.setTimeout(7_200_000) // about an hour for all 76 lessons; slower when the machine is busy
   const { app, page, errors } = await launch()
   await page.getByTestId('nav-lessons').click()
   const ids: string[] = await page.evaluate(() => (window as any).__lessonIds())
@@ -108,7 +108,11 @@ test('every lesson: the structure being taught glows and can be seen', async () 
         else if (!partlyOverlapped && area * (seen / 900) < minArea) out.push(`only ~${Math.round(area * (seen / 900))} px² visible`)
         return { out, seen }
       }, s)
-      for (const p of r.out) problems.push(`${id} step ${i + 1} (${s.kind}${s.type ? ' ' + s.type : ''} ${s.id}): ${p}`)
+      for (const p of r.out) {
+        const line = `${id} step ${i + 1} (${s.kind}${s.type ? ' ' + s.type : ''} ${s.id}): ${p}`
+        problems.push(line)
+        console.log('PROBLEM ' + line) // printed as found, so a run that times out still shows them
+      }
       if (r.out.length || (s.kind === 'introduce' && shot < 2)) {
         await page.screenshot({ path: path.join(dir, `${id}-${i + 1}${r.out.length ? '-PROBLEM' : ''}.png`) })
         shot++
