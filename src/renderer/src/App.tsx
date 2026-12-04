@@ -6,6 +6,8 @@ import { Lessons } from './modes/Lessons'
 import { Practice } from './modes/Practice'
 import { Settings } from './modes/Settings'
 import { UpdateBanner } from './ui/UpdateBanner'
+import { SignInScreen } from './ui/SignInScreen'
+import { accountsAvailable, useSyncStatus } from './state/sync'
 
 const ICONS: Record<Mode, ReactElement> = {
   home: <path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
@@ -19,10 +21,14 @@ const LABEL: Record<Mode, string> = { home: 'Home', explore: 'Explore', lessons:
 export function App() {
   const { loaded, load, mode, setMode, warning, readOnly } = useApp()
   const [startLesson, setStartLesson] = useState<string | null>(null)
+  const sync = useSyncStatus()
   useEffect(() => {
     load()
   }, [load])
   if (!loaded) return <div className="loading">Loading…</div>
+  // Everyone signs in (or creates a free account) before using the app. Builds without accounts set up
+  // (local development and the automated tests) open straight away.
+  if (accountsAvailable && sync.via !== 'account') return <SignInScreen />
 
   return (
     <div className="app">

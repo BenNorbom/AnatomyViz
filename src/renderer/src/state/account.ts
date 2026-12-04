@@ -1,4 +1,4 @@
-// AnatomyViz accounts: email + password sign-in and per-user progress storage on Supabase.
+// Prosect accounts: email + password sign-in and per-user progress storage on Supabase.
 // Talks to Supabase Auth (GoTrue) and the `progress` table (PostgREST, see supabase/schema.sql) with plain fetch.
 // The project URL and its public "anon" key are baked in at build time (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY);
 // without them the app runs exactly as before and the account card says accounts are not set up.
@@ -8,7 +8,7 @@ import type { ProgressData } from '@shared/progress'
 const BASE = String(import.meta.env.VITE_SUPABASE_URL ?? '').trim().replace(/\/+$/, '')
 const ANON_KEY = String(import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim()
 /** Where links in sign-up and password-reset emails land: the web app, which finishes the step in any browser. */
-export const AUTH_REDIRECT_URL = String(import.meta.env.VITE_AUTH_REDIRECT_URL || 'https://bennorbom.github.io/AnatomyViz/')
+export const AUTH_REDIRECT_URL = String(import.meta.env.VITE_AUTH_REDIRECT_URL || 'https://bennorbom.github.io/Prosect/')
 export const accountsAvailable = !!(BASE && ANON_KEY)
 
 export const MIN_PASSWORD = 8
@@ -42,7 +42,7 @@ interface Reply {
 }
 
 async function call(path: string, init: RequestInit & { token?: string; prefer?: string } = {}): Promise<Reply> {
-  if (!accountsAvailable) throw new Error('Accounts are not set up in this build of AnatomyViz.')
+  if (!accountsAvailable) throw new Error('Accounts are not set up in this build of Prosect.')
   const { token, prefer, ...rest } = init
   const res = await fetch(BASE + path, {
     ...rest,
@@ -192,7 +192,7 @@ export async function readProgress(s: Session): Promise<RemoteProgress> {
   const row = Array.isArray(r.body) ? r.body[0] : null
   if (!row) return { data: null, rev: null }
   const d = row.data
-  if (!d || typeof d !== 'object' || !d.items) throw new Error('The progress saved in your account is not valid AnatomyViz progress.')
+  if (!d || typeof d !== 'object' || !d.items) throw new Error('The progress saved in your account is not valid Prosect progress.')
   return { data: d as ProgressData, rev: Number(row.rev) }
 }
 

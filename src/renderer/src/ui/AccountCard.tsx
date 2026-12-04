@@ -1,4 +1,5 @@
 // Settings → Account: create an account, sign in / out, reset or change the password, delete the account.
+// Also the sign-in screen (welcome): the app asks everyone who isn't signed in to sign in or create an account.
 // Progress then follows the user to any device they sign in on (see state/sync.ts).
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import {
@@ -32,9 +33,24 @@ export function ago(iso?: string): string {
 }
 
 const errStyle = { color: 'var(--bad)' }
+
+/** The last email used on this device, so someone coming back lands on "Sign in" with it filled in. */
+const LAST_EMAIL_KEY = 'anatomyviz.lastEmail'
+const lastEmail = () => {
+  try {
+    return localStorage.getItem(LAST_EMAIL_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+const rememberEmail = (email: string) => {
+  try {
+    localStorage.setItem(LAST_EMAIL_KEY, email.trim())
+  } catch { /* storage unavailable */ }
+}
 const fieldStyle = { maxWidth: 320, width: '100%' }
 
-export function AccountCard() {
+export function AccountCard({ welcome = false }: { welcome?: boolean } = {}) {
   const st = useSyncStatus()
   const [, tick] = useState(0)
   useEffect(() => {
@@ -55,7 +71,7 @@ export function AccountCard() {
   let view
   if (st.recoveryEmail) view = <ResetPassword email={st.recoveryEmail} askGuest={askGuest} />
   else if (st.via === 'account') view = <SignedIn />
-  else view = <SignedOut askGuest={askGuest} />
+  else view = <SignedOut askGuest={askGuest} welcome={welcome} />
   // The form stays mounted (hidden) during the choice so it can show what happens next.
   const body = (
     <>
@@ -67,8 +83,8 @@ export function AccountCard() {
   )
 
   return (
-    <div className="card col" style={{ marginTop: 14 }} data-testid="account-card">
-      <h3>Account</h3>
+    <div className={welcome ? 'card col welcome-card' : 'card col'} style={welcome ? undefined : { marginTop: 14 }} data-testid="account-card">
+      {!welcome && <h3>Account</h3>}
       {st.notice && (
         <div className="small" style={{ color: 'var(--good)' }}>
           {st.notice}
@@ -101,11 +117,12 @@ function GuestChoicePanel({ email, choose }: { email: string; choose: (c: GuestC
   )
 }
 
-function SignedOut({ askGuest }: { askGuest: (email: string) => Promise<GuestChoice | null> }) {
+function SignedOut({ askGuest, welcome }: { askGuest: (email: string) => Promise<GuestChoice | null>; welcome: boolean }) {
   const st = useSyncStatus()
   const owner = deviceOwner()
-  const [tab, setTab] = useState<'in' | 'up'>('in')
-  const [email, setEmail] = useState(owner?.email ?? '')
+  const remembered = owner?.email ?? lastEmail()
+  const [tab, setTab] = useState<'in' | 'up'>(welcome && !remembered ? 'up' : 'in')
+  const [email, setEmail] = useState(remembered)
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -130,6 +147,7 @@ function SignedOut({ askGuest }: { askGuest: (email: string) => Promise<GuestCho
   const submit = (e: FormEvent) => {
     e.preventDefault()
     run(async () => {
+      rememberEmail(email)
       if (tab === 'in') await signIn(email, password, askGuest)
       else if ((await createAccount(email, password, askGuest)) === 'confirm-email') {
         setInfo(`Almost done: we sent a link to ${email.trim()}. Open it to confirm your email, then sign in here.`)
@@ -144,7 +162,9 @@ function SignedOut({ askGuest }: { askGuest: (email: string) => Promise<GuestCho
   return (
     <>
       <p className="muted small" style={{ margin: 0 }}>
-        Sign in to save your progress to your account and pick up where you left off on any computer or phone.
+        {welcome
+          ? 'Sign in to start learning. Your progress is saved to your account, so you can pick up where you left off on any computer or phone.'
+          : 'Sign in to save your progress to your account and pick up where you left off on any computer or phone.'}
       </p>
       {owner && st.message && <div className="small" style={errStyle}>{st.message}</div>}
       <div className="row">
@@ -154,6 +174,9 @@ function SignedOut({ askGuest }: { askGuest: (email: string) => Promise<GuestCho
         <button className={tab === 'up' ? 'active' : ''} onClick={() => (setTab('up'), setErr(null))} data-testid="tab-sign-up">
           Create account
         </button>
+        <span className="free-badge" data-testid="free-badge">
+          It's free!
+        </span>
       </div>
       <form className="col" onSubmit={submit} style={{ gap: 8 }}>
         <input
@@ -183,7 +206,7 @@ function SignedOut({ askGuest }: { askGuest: (email: string) => Promise<GuestCho
         )}
         <div className="row" style={{ flexWrap: 'wrap' }}>
           <button className="primary" type="submit" disabled={busy || !email.trim() || !password} data-testid="account-submit">
-            {busy ? 'Please wait…' : tab === 'in' ? 'Sign in' : 'Create account'}
+            {busy ? 'Please wait…' : tab === 'in' ? 'Sign in' : 'Create my free account'}
           </button>
           {tab === 'in' && (
             <button

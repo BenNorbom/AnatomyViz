@@ -1,4 +1,5 @@
-// Offline support for the AnatomyViz Home Screen app.
+// Offline support for the Prosect Home Screen app.
+// The cache names keep the old name (anatomyviz-) so this worker also deletes the caches of the app's old address.
 // Pages: network first, so a new version arrives on the next launch with a connection; cached copy offline.
 // Scripts, styles, icons and 3D models: cached on first use (models are large, so they download once).
 // Only this app's own scope is handled; the wallpaper app under ./wallpaper/ has its own worker.

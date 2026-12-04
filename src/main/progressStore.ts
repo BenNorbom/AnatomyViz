@@ -10,7 +10,7 @@ import {
 
 /**
  * Durable progress storage.
- *  - Lives in Electron's userData dir (%APPDATA%\AnatomyViz) which installers never touch.
+ *  - Lives in Electron's userData dir (%APPDATA%\AnatomyViz, named for the app's old name) which installers never touch.
  *  - Atomic writes (tmp file + rename) so a crash mid-write can't corrupt progress.
  *  - Rolling daily backups + a backup before every schema migration.
  *  - Files from a NEWER schema are opened read-only and never overwritten.
@@ -78,7 +78,7 @@ export class ProgressStore {
         readOnly: true,
         path: this.file,
         warning:
-          'Your progress was saved by a newer version of AnatomyViz. This older version will not overwrite it — please install the latest version.'
+          'Your progress was saved by a newer version of Prosect. This older version will not overwrite it — please install the latest version.'
       }
     }
     if (v < CURRENT_SCHEMA_VERSION) {
@@ -111,10 +111,10 @@ export class ProgressStore {
   importFrom(src: string): LoadResult {
     const raw = JSON.parse(fs.readFileSync(src, 'utf8'))
     if (typeof raw !== 'object' || raw === null || typeof raw.items !== 'object') {
-      throw new Error('That file does not look like an AnatomyViz progress export.')
+      throw new Error('That file does not look like a Prosect progress export.')
     }
     if ((raw.schemaVersion ?? 0) > CURRENT_SCHEMA_VERSION) {
-      throw new Error('That export came from a newer version of AnatomyViz. Update the app first.')
+      throw new Error('That export came from a newer version of Prosect. Update the app first.')
     }
     this.backup('pre-import')
     this.readOnly = false

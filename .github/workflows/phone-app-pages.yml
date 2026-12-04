@@ -1,6 +1,7 @@
-# Publishes the iPhone version of AnatomyViz to GitHub Pages:
-#   https://bennorbom.github.io/AnatomyViz/            the learning app (mobile/)
-#   https://bennorbom.github.io/AnatomyViz/wallpaper/  the wallpaper maker (wallpaper/)
+# Publishes the iPhone version of Prosect to GitHub Pages (this is the only workflow that deploys Pages:
+# the wallpaper maker is built into the same site below, so the two can never overwrite each other):
+#   https://bennorbom.github.io/Prosect/            the learning app (mobile/)
+#   https://bennorbom.github.io/Prosect/wallpaper/  the wallpaper maker (wallpaper/)
 # Requires repo Settings → Pages → Source: "GitHub Actions" (already set).
 name: iPhone app (GitHub Pages)
 

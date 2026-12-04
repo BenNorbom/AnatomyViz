@@ -35,7 +35,8 @@ export interface LessonProgress {
 }
 
 export interface Settings {
-  medSchoolStart: string // YYYY-MM-DD
+  /** Optional goal date (YYYY-MM-DD, '' = none) shown as a countdown on Home. Named for its first use; kept so saved progress stays valid. */
+  medSchoolStart: string
   nameItMode: 'typed' | 'choice'
   newPerDay: number
 }
@@ -56,7 +57,7 @@ export interface ProgressData {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  medSchoolStart: '2027-07-26',
+  medSchoolStart: '',
   nameItMode: 'typed',
   newPerDay: 15
 }

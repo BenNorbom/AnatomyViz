@@ -24,8 +24,11 @@ export function Settings() {
       <div className="card col" style={accountsAvailable ? { marginTop: 14 } : undefined}>
         <h3>Study plan</h3>
         <label className="col">
-          <span className="muted small">Med school start date</span>
-          <input type="date" value={progress.settings.medSchoolStart} onChange={(e) => set('medSchoolStart', e.target.value)} style={{ maxWidth: 220 }} />
+          <span className="muted small">Goal date (optional: an exam, a course start…)</span>
+          <div className="row">
+            <input type="date" value={progress.settings.medSchoolStart} onChange={(e) => set('medSchoolStart', e.target.value)} style={{ maxWidth: 220 }} />
+            {progress.settings.medSchoolStart && <button onClick={() => set('medSchoolStart', '')}>Clear</button>}
+          </div>
         </label>
         <label className="col">
           <span className="muted small">"Name it" questions</span>
@@ -80,13 +83,18 @@ export function Settings() {
               Restart to update
             </button>
           )}
+          {upd.state === 'manual' && (
+            <button className="primary" onClick={installUpdate}>
+              Download {upd.version}
+            </button>
+          )}
         </div>
         <div className="small muted">New versions download in the background. Your progress folder is never touched by updates.</div>
       </div>
 
       <div className="card col" style={{ marginTop: 14 }}>
         <h3>About</h3>
-        <div className="small">AnatomyViz {info?.version ?? ''} · {STRUCTURE_LIST.length} structures</div>
+        <div className="small">Prosect {info?.version ?? ''} · {STRUCTURE_LIST.length} structures</div>
         <div className="small muted">
           3D models: {ATTRIBUTION}. Some muscles absent from BodyParts3D 4.0 (e.g. latissimus dorsi, rectus abdominis, muscles of mastication and
           facial expression) and the lung lobes come from BodyParts3D 3.0 (© DBCLS, CC BY-SA 2.1 Japan) and were aligned to the 4.0 body with a measured warp.

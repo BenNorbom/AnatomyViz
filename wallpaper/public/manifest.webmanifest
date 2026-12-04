@@ -1,7 +1,7 @@
 {
-  "name": "AnatomyViz Wallpapers",
+  "name": "Prosect Wallpapers",
   "short_name": "Anatomy WP",
-  "description": "Make iPhone wallpapers from the AnatomyViz 3D anatomy models.",
+  "description": "Make iPhone wallpapers from the Prosect 3D anatomy models.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

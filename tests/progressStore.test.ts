@@ -45,7 +45,7 @@ describe('ProgressStore', () => {
     const r = new ProgressStore(dir).load()
     expect(r.data.schemaVersion).toBe(CURRENT_SCHEMA_VERSION)
     expect((r.data.items['bone.humerus:identify'] as any).seen).toBe(3)
-    expect(r.data.settings.medSchoolStart).toBeTruthy()
+    expect(r.data.settings.medSchoolStart).toBe('') // default settings filled in (no goal date)
     const backups = fs.readdirSync(path.join(dir, 'backups'))
     expect(backups.some((f) => f.includes('pre-migration-v0'))).toBe(true)
   })

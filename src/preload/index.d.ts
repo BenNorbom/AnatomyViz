@@ -4,6 +4,8 @@ export type UpdateStatus =
   | { state: 'idle' | 'checking' | 'none' | 'disabled' }
   | { state: 'available' | 'downloading'; version?: string; percent?: number }
   | { state: 'ready'; version: string }
+  /** Mac: a new version is out; the unsigned app can't replace itself, so the user downloads it. */
+  | { state: 'manual'; version: string }
   | { state: 'error'; message: string }
 
 declare global {
