@@ -1,12 +1,18 @@
 # Prosect for iPhone
 
-The full Prosect learning app (Home, Explore, guided Lessons, Dissect, Practice with spaced repetition, Settings) as an iPhone Home Screen app. It is the same React code as the Windows app, built for the browser; nothing in the desktop app is modified.
+The full Prosect learning app (Home, Explore, guided Lessons, Dissect, Practice with spaced repetition, Settings) as an iPhone and iPad Home Screen app. It is the same React code as the Windows app, built for the browser; nothing in the desktop app is modified.
 
 ## Install
 
-1. On your iPhone, open **https://bennorbom.github.io/Prosect/** in **Safari**.
-2. Tap **Share → Add to Home Screen → Add**.
-3. Open it from the new icon. It runs full screen and works offline once each body system has loaded once.
+1. On your iPhone or iPad, open **https://bennorbom.github.io/Prosect/** in **Safari**. It shows the install steps, not the app.
+2. Tap **Share → Add to Home Screen**. If **Open as Web App** is shown, leave it on. Tap **Add**.
+3. Open Prosect from the new icon and sign in. It runs full screen and works offline once each body system has loaded once.
+
+On iPhone and iPad the app runs only from the Home Screen (`install.ts`). These still open in Safari:
+- password-reset links from email (the new password is set in Safari);
+- **Open here once**, offered when this Safari has study saved from before the Home Screen app existed. iOS keeps a Home Screen app's storage separate from Safari's, so this lets you sign in and save that study to your account first.
+
+Desktop browsers run the app as before.
 
 The wallpaper maker is at **https://bennorbom.github.io/Prosect/wallpaper/**.
 
@@ -28,7 +34,8 @@ The wallpaper maker is at **https://bennorbom.github.io/Prosect/wallpaper/**.
 | File | Purpose |
 | --- | --- |
 | `anatomy-web.ts` | Provides `window.anatomy` (the API the desktop preload normally exposes) with on-device storage, the same migration / read-only rules as `src/main/progressStore.ts`, and share-sheet export / file-picker import |
-| `main.ts` | Loads the bridge, then the unchanged `src/renderer/src/main.tsx`; saves progress when the app is backgrounded |
+| `install.ts`, `install.css` | On iPhone/iPad in the browser: the Add to Home Screen screen instead of the app (exceptions above) |
+| `main.ts` | Decides between the install screen and the app; for the app, loads the bridge, then the unchanged `src/renderer/src/main.tsx`, then `mobile.css`; saves progress when the app is backgrounded |
 | `mobile.css` | Phone layout (bottom tab bar, model above panels, larger touch targets) applied only below 760 px wide |
 | `public/` | Home Screen manifest and icons |
 | `sw.js` | Offline service worker. The build stamps its cache name with the version and a hash of the models, and the app requests models with that hash, so a release with changed models always replaces the phone's cached copies |

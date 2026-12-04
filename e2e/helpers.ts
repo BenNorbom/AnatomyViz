@@ -60,7 +60,7 @@ export async function clickFiles(page: Page, files: string[]) {
     const fileSet = new Set(files)
     const ray = new THREE.Raycaster()
     /** A point well inside the target's silhouette in the current view: the click pixel and 4 neighbours
-     *  (±4 px, relaxed to ±2 and 0 for thin structures) must all raycast to a target mesh. An edge point can land on an overlapping neighbour
+     *  (±4 px, relaxed to ±2, ±1 and 0 for thin structures) must all raycast to a target mesh. An edge point can land on an overlapping neighbour
      *  (e.g. the pisiform in front of the triquetrum). */
     const inner = () => {
       cam.updateMatrixWorld()
@@ -71,7 +71,9 @@ export async function clickFiles(page: Page, files: string[]) {
         return !!h && fileSet.has(h.object.userData.file)
       }
       // thin structures (nerves are ~2 px wide) cannot satisfy a wide margin: relax it step by step
-      for (const m of [4, 2, 0]) {
+      // (whole pixels: the mouse event lands on one, and a sub-pixel point at a 2 px nerve's outline can round
+      // off the nerve, where the app snaps to the nearest thin structure: a neighbouring nerve)
+      for (const m of [4, 2, 1, 0]) {
         for (const f of big.slice(0, 3)) {
           const mesh = w.__av.registry.get(f)
           const pos = mesh.geometry.getAttribute('position')
@@ -80,8 +82,8 @@ export async function clickFiles(page: Page, files: string[]) {
           for (let i = 0; i < pos.count; i += step) {
             const c = new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mesh.matrixWorld).project(cam)
             if (Math.abs(c.x) > 0.95 || Math.abs(c.y) > 0.95 || c.z > 1) continue
-            const x = r0.left + ((c.x + 1) / 2) * r0.width
-            const y = r0.top + ((1 - c.y) / 2) * r0.height
+            const x = Math.round(r0.left + ((c.x + 1) / 2) * r0.width)
+            const y = Math.round(r0.top + ((1 - c.y) / 2) * r0.height)
             if ([[0, 0], [m, 0], [-m, 0], [0, m], [0, -m]].every(([dx, dy]) => hits(x + dx, y + dy))) return { x, y, cam: cam.position.toArray().join() }
           }
         }

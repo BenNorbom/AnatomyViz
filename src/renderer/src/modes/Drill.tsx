@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Viewer, type Pin, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
+import { Viewer, type Pin, type ScreenRect, type StyleFn, type ViewerHandle } from '../viewer/Viewer'
 import { MESHES, STRUCTURES, matcher, meshesOf, sidesOf, systemsOf, type Side } from '../data/catalog'
 import { useApp } from '../state/store'
 import type { View } from '@shared/curriculum'
@@ -16,6 +16,8 @@ export interface DrillResult {
   correct: number
   total: number
 }
+
+const CAN_HOVER = typeof matchMedia === 'function' && matchMedia('(hover: hover)').matches
 
 const shuffle = <T,>(a: T[]) => {
   const b = a.slice()
@@ -56,7 +58,9 @@ export function buildQuestions(ids: string[], opts: { perStructure?: boolean; co
   }
   const out = shuffle(qs)
   if (opts.pins !== false && pool.length >= 3) {
-    out.push({ type: 'pins', items: shuffle(pool).slice(0, Math.min(6, pool.length)).map((id) => ({ id, side: pickSide(id) })) })
+    // every structure is a candidate, in random order; the round pins up to 6 of them that can be marked
+    // unambiguously from one camera (Viewer.pinLayout), choosing the side itself
+    out.push({ type: 'pins', items: shuffle(pool).map((id) => ({ id, side: pickSide(id) })) })
   }
   return out
 }
@@ -82,7 +86,10 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   const [score, setScore] = useState<DrillResult>({ correct: 0, total: 0 })
   const [feedback, setFeedback] = useState<Feedback>(null)
   const [typed, setTyped] = useState('')
-  const [pins, setPins] = useState<Pin[]>([])
+  const [pins, setPins] = useState<(Pin & { badge: [number, number] })[]>([])
+  const [hoverPin, setHoverPin] = useState<string | null>(null)
+  const [laidOut, setLaidOut] = useState(false)
+  const stage = useRef<HTMLDivElement>(null)
   const [pinItems, setPinItems] = useState<{ id: string; side: Side }[]>([])
   const [placed, setPlaced] = useState<Record<string, string>>({}) // pinKey -> structureId
   const [picked, setPicked] = useState<string | null>(null)
@@ -110,13 +117,18 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
         const item = pinItems.find((it) => meshesOf(it.id, it.side).includes(file))
         if (item) return placed[`${item.id}:${item.side}`] === item.id ? 'good' : 'bad'
       }
+      // hovering a pin shows exactly which structure it marks (not its name)
+      if (q?.type === 'pins' && hoverPin) {
+        const item = pinItems.find((it) => `${it.id}:${it.side}` === hoverPin)
+        if (item && meshesOf(item.id, item.side).includes(file)) return 'select'
+      }
       if (shown.has(info.structureId)) return 'normal'
       if (info.system === 'bone') return isBoneDrill ? 'dim' : isSoftDrill ? 'ghost' : 'normal'
       return 'hidden'
     },
-    [feedback, targetFiles, q, checked, placed, shown, isBoneDrill, isSoftDrill]
+    [feedback, targetFiles, q, checked, placed, shown, isBoneDrill, isSoftDrill, hoverPin, pinItems]
   )
-  const styleKey = `${qi}:${feedback ? 1 : 0}:${checked ? 1 : 0}:${Object.keys(placed).length}`
+  const styleKey = `${qi}:${feedback ? 1 : 0}:${checked ? 1 : 0}:${Object.keys(placed).length}:${hoverPin ?? ''}`
 
   // camera + pins per question
   useEffect(() => {
@@ -129,30 +141,37 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
     setPicked(null)
     setPins([])
     setPinItems([])
+    setHoverPin(null)
+    setLaidOut(false)
     const all = [...shown].flatMap((id) => meshesOf(id))
+    let alive = true
     const run = async () => {
       // allow the style pass to apply before raycasting
       await new Promise((r) => setTimeout(r, 60))
+      // the 3D canvas mounts asynchronously (separate reconciler): wait for its handle, or the round shows no pins
+      for (let i = 0; i < 400 && !viewer.current && alive; i++) await new Promise((r) => setTimeout(r, 25))
       const v = viewer.current
-      if (!v) return
+      if (!v || !alive) return
       await v.whenReady()
+      if (!alive) return
       if (q.type === 'name' || q.type === 'nerve') {
         const best = v.bestView(targetFiles, view)
         await v.focus(targetFiles, best, true, 2.2)
       } else if (q.type === 'pins') {
-        // use the view that shows the most pinned structures; a structure hidden from it gets no pin
-        // (a pin must sit on visible surface of the structure it names)
-        const groups = q.items.map((it) => meshesOf(it.id, it.side).slice().sort((a, b) => MESHES[b].nv - MESHES[a].nv))
-        const { anchors: a } = v.pinAnchors(all, groups, view)
-        const nVisible = a.filter((x) => x.visible).length
-        const keep = nVisible >= 2 ? q.items.filter((_, i) => a[i].visible) : q.items
-        setPinItems(keep)
-        setPins(keep.map((it) => ({ id: `${it.id}:${it.side}`, position: a[q.items.indexOf(it)].pos, content: null })))
+        // only structures that can be marked unambiguously get a pin (see Viewer.pinLayout)
+        const { spots: found } = v.pinLayout(all, q.items.map((it) => it.id), view, 6, overlays())
+        const spots = found.length >= 2 ? found : [] // a single pin is not a labelling question
+        setPinItems(spots.map((s) => ({ id: s.id, side: s.side })))
+        setPins(spots.map((s) => ({ id: `${s.id}:${s.side}`, position: s.pos, badge: s.badge, content: null })))
+        setLaidOut(true)
       } else {
         await v.focus(all, view)
       }
     }
     run()
+    return () => {
+      alive = false
+    }
   }, [qi]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // e2e hooks (read-only)
@@ -162,6 +181,21 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
     w.__nerveAnswer = () => (q?.type === 'nerve' ? nerveLabel(q.id) : '')
     w.__pinOrder = () => (q?.type === 'pins' ? pinItems.map((it) => STRUCTURES[it.id].name) : [])
   }, [q, pinItems])
+
+  /** canvas areas covered by the toolbar, the question panel (at its tallest) and the orientation note */
+  const overlays = (): ScreenRect[] => {
+    const box = stage.current?.getBoundingClientRect()
+    if (!box) return []
+    const out: ScreenRect[] = []
+    const add = (r: DOMRect | undefined, pad = 6) =>
+      r && r.width && out.push({ x: r.left - box.left - pad, y: r.top - box.top - pad, w: r.width + 2 * pad, h: r.height + 2 * pad })
+    add(stage.current!.querySelector('.toolbar')?.getBoundingClientRect())
+    add(document.getElementById('orient')?.getBoundingClientRect())
+    const quiz = stage.current!.querySelector('.quiz')?.getBoundingClientRect()
+    // the panel grows once the names are in it: keep its tallest size (prompt, two rows of names, button) clear
+    if (quiz) add(new DOMRect(quiz.left, quiz.bottom - 190, quiz.width, 190))
+    return out
+  }
 
   const elapsed = () => Date.now() - started.current
   const finishQuestion = (ok: boolean, n = 1, nCorrect = ok ? 1 : 0) => setScore((s) => ({ correct: s.correct + nCorrect, total: s.total + n }))
@@ -245,44 +279,57 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
           const item = pinItems[i]
           const placedId = placed[p.id]
           const status = checked ? (placedId === item.id ? 'good' : 'bad') : placedId ? 'drop' : ''
+          const [dx, dy] = p.badge
+          const leader = dx !== 0 || dy !== 0
+          const drop = (id: string) =>
+            setPlaced((pl) => {
+              const n = { ...pl }
+              for (const k of Object.keys(n)) if (n[k] === id) delete n[k]
+              n[p.id] = id
+              return n
+            })
           return {
             ...p,
             content: (
-              <div
-                className={`pin ${status}`}
-                onClick={() => {
-                  if (checked) return
-                  if (picked) {
-                    setPlaced((pl) => {
-                      const n = { ...pl }
-                      for (const k of Object.keys(n)) if (n[k] === picked) delete n[k]
-                      n[p.id] = picked
-                      return n
-                    })
-                    setPicked(null)
-                  } else if (placedId) {
-                    setPlaced((pl) => {
-                      const n = { ...pl }
-                      delete n[p.id]
-                      return n
-                    })
-                  }
-                }}
-                onDragOver={(e) => e.preventDefault()}
-                onDrop={(e) => {
-                  const id = e.dataTransfer.getData('text/plain')
-                  if (!id || checked) return
-                  setPlaced((pl) => {
-                    const n = { ...pl }
-                    for (const k of Object.keys(n)) if (n[k] === id) delete n[k]
-                    n[p.id] = id
-                    return n
-                  })
-                }}
-              >
-                <div className="dot">{i + 1}</div>
-                {placedId && <div className="lbl">{STRUCTURES[placedId].name}</div>}
-                {checked && placedId !== item.id && <div className="lbl" style={{ top: 24, color: 'var(--good)' }}>{STRUCTURES[item.id].name}</div>}
+              <div className="pin-anchor">
+                {leader && (
+                  <>
+                    <svg className="pin-leader" aria-hidden="true">
+                      <line x1={0} y1={0} x2={dx} y2={dy} className="under" />
+                      <line x1={0} y1={0} x2={dx} y2={dy} />
+                    </svg>
+                    <div className={`pin-mark ${status}`} />
+                  </>
+                )}
+                <div
+                  className={`pin ${status}`}
+                  style={{ left: dx, top: dy }}
+                  data-pin={i + 1}
+                  onMouseEnter={() => setHoverPin(p.id)}
+                  onMouseLeave={() => setHoverPin((h) => (h === p.id ? null : h))}
+                  onClick={() => {
+                    if (checked) return
+                    if (picked) {
+                      drop(picked)
+                      setPicked(null)
+                    } else if (placedId) {
+                      setPlaced((pl) => {
+                        const n = { ...pl }
+                        delete n[p.id]
+                        return n
+                      })
+                    }
+                  }}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    const id = e.dataTransfer.getData('text/plain')
+                    if (id && !checked) drop(id)
+                  }}
+                >
+                  <div className="dot">{i + 1}</div>
+                  {placedId && <div className="lbl">{STRUCTURES[placedId].name}</div>}
+                  {checked && placedId !== item.id && <div className="lbl" style={{ top: 24, color: 'var(--good)' }}>{STRUCTURES[item.id].name}</div>}
+                </div>
               </div>
             )
           }
@@ -292,7 +339,7 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
   if (!q) return null
   return (
     <div className="workspace full">
-      <div className="stage">
+      <div className="stage" ref={stage}>
         <Viewer ref={viewer} systems={systems} styleFn={styleFn} styleKey={styleKey} onPick={q.type === 'find' ? onPick : undefined} pins={pinNodes} />
         <div className="toolbar">
           <button onClick={onExit}>← Exit</button>
@@ -359,6 +406,10 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
           {q.type === 'pins' && (
             <>
               <div className="prompt">Label the numbered pins — click a name, then click its pin (or drag it).</div>
+              {laidOut && pinItems.length < 2 && (
+                <p className="muted small">None of these structures can be pinned clearly from one view, so this round is skipped.</p>
+              )}
+              {pinItems.length >= 1 && CAN_HOVER && <p className="muted small" style={{ marginTop: -4, marginBottom: 8 }}>Point at a pin to see the structure it marks.</p>}
               <div className="wordbank">
                 {shuffleStable(pinItems.map((it) => it.id), qi).map((id) => (
                   <span
@@ -374,9 +425,15 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
               </div>
               <div className="row" style={{ marginTop: 10 }}>
                 {!checked ? (
-                  <button className="primary" disabled={Object.keys(placed).length < pinItems.length} onClick={checkPins}>
-                    Check labels
-                  </button>
+                  pinItems.length ? (
+                    <button className="primary" disabled={Object.keys(placed).length < pinItems.length} onClick={checkPins}>
+                      Check labels
+                    </button>
+                  ) : laidOut ? (
+                    <button className="primary" onClick={next}>
+                      {qi + 1 >= questions.length ? 'Finish' : 'Next →'}
+                    </button>
+                  ) : null
                 ) : (
                   <span className="feedback">
                     {pinItems.filter((it) => placed[`${it.id}:${it.side}`] === it.id).length} / {pinItems.length} correct

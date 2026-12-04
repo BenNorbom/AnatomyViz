@@ -8,7 +8,7 @@ import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from 'three-
 ;(THREE.BufferGeometry.prototype as any).computeBoundsTree = computeBoundsTree
 ;(THREE.BufferGeometry.prototype as any).disposeBoundsTree = disposeBoundsTree
 THREE.Mesh.prototype.raycast = acceleratedRaycast
-import { BOUNDS, MESHES, STRUCTURES, bboxOf, type MeshInfo, type V3 } from '../data/catalog'
+import { BOUNDS, MESHES, STRUCTURES, bboxOf, type MeshInfo, type Side, type V3 } from '../data/catalog'
 import type { View } from '@shared/curriculum'
 import { SYSTEMS, SYSTEM_BY_ID, colorOf, type System } from '@shared/systems'
 
@@ -19,7 +19,8 @@ const THIN = new Set<System | undefined>(['nerve', 'artery', 'vein'])
 /**
  * normal/dim/ghost/hidden: visibility styles. highlight: static yellow; pulse: breathing yellow;
  * enter: fades in (then pulses); exit: fades out then hides (dissection); select: blue;
- * origin/insertion: green/purple bone tints for attachments; good/bad: answer feedback.
+ * origin/insertion: green/purple bone tints for attachments (-see: the same, see-through, when the bone covers the
+ * structure being taught); good/bad: answer feedback.
  */
 export type StyleMode =
   | 'normal'
@@ -32,6 +33,8 @@ export type StyleMode =
   | 'select'
   | 'origin'
   | 'insertion'
+  | 'origin-see'
+  | 'insertion-see'
   | 'good'
   | 'bad'
   | 'hidden'
@@ -41,6 +44,29 @@ export interface Pin {
   id: string
   position: V3
   content: ReactNode
+}
+
+/** A screen rectangle (canvas pixels) covered by interface: no pin or pin label goes there. */
+export interface ScreenRect {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/**
+ * Where one pin goes. `pos` is the marked point on the structure's visible surface. `badge` is the
+ * numbered badge's offset from it in screen pixels: [0, 0] when the structure is big enough on screen
+ * for the badge to sit on it with the structure visible all round; otherwise the badge sits off to
+ * the side on a leader line ending in a small dot on the structure.
+ */
+export interface PinSpot {
+  id: string
+  side: Side
+  pos: V3
+  badge: [number, number]
+  /** px from the marked point to the nearest edge of the structure's visible region */
+  clearance: number
 }
 
 export interface ViewerHandle {
@@ -57,8 +83,14 @@ export interface ViewerHandle {
   /** for pin questions: picks the standard view (framing `frame`) where most groups have a visible,
    *  non-overlapping spot; leaves the camera there. One anchor per group, in order. */
   pinAnchors(frame: string[], groups: string[][], preferred: View): { view: View; anchors: { pos: V3; visible: boolean; file: string }[] }
+  /** for pin-labelling rounds: chooses the camera and up to `max` of `ids` (in order of preference)
+   *  that can each be marked unambiguously, and where; leaves the camera there. */
+  pinLayout(frame: string[], ids: string[], preferred: View, max: number, avoid: ScreenRect[]): { view: View; spots: PinSpot[] }
   /** fraction of each group's surface visible from the camera, and what hides the rest */
   exposure(groups: Record<string, string[]>, samples?: number): Record<string, { exposed: number; occluder?: string; occludedBy: number }>
+  /** structures to make see-through so that `files` can be seen from the current camera: whatever hides at
+   *  least `minShare` of their surface, peeling up to `layers` layers (a muscle under two others needs both) */
+  seeThrough(files: string[], minShare?: number, layers?: number): string[]
 }
 
 interface Props {
@@ -127,10 +159,11 @@ function applyStyle(file: string, mesh: THREE.Mesh, mode: StyleMode, sh: Shared)
   const wasShown = prev !== undefined && prev !== 'hidden' && prev !== 'exit'
   sh.pulses.current.delete(file)
   mesh.visible = mode !== 'hidden' && !(mode === 'exit' && !wasShown && !sh.anims.current.has(file))
-  mesh.userData.pickable = mode !== 'hidden' && mode !== 'ghost' && mode !== 'exit'
-  mat.transparent = mode === 'ghost'
-  mat.opacity = mode === 'ghost' ? 0.1 : 1
-  mat.depthWrite = mode !== 'ghost'
+  const see = mode === 'ghost' || mode === 'origin-see' || mode === 'insertion-see'
+  mesh.userData.pickable = mode !== 'hidden' && mode !== 'exit' && !see
+  mat.transparent = see
+  mat.opacity = mode === 'ghost' ? 0.1 : see ? 0.4 : 1
+  mat.depthWrite = !see
   mat.emissive.setRGB(0, 0, 0)
   switch (mode) {
     case 'dim':
@@ -148,10 +181,12 @@ function applyStyle(file: string, mesh: THREE.Mesh, mode: StyleMode, sh: Shared)
       mat.emissive.copy(COLORS.select).multiplyScalar(0.2)
       break
     case 'origin':
+    case 'origin-see':
       mat.color.copy(COLORS.origin)
       mat.emissive.copy(COLORS.origin).multiplyScalar(0.15)
       break
     case 'insertion':
+    case 'insertion-see':
       mat.color.copy(COLORS.insertion)
       mat.emissive.copy(COLORS.insertion).multiplyScalar(0.15)
       break
@@ -330,17 +365,278 @@ function Models({ styleFn, styleKey, onPick, onHover, registry, bundles, onLoade
   )
 }
 
+// ---- pin layout ---------------------------------------------------------------------------------
+/** Badge radius (px, from styles.css .pin .dot) and the clearances a marked point needs. */
+const BADGE_R = 13
+/** the badge sits on the structure when the structure surrounds it by at least this much (6 px all round) */
+const ON_TARGET_CLEAR = BADGE_R + 6
+/** the leader line's end dot (radius 4 incl. outline) must sit fully inside the structure, with a margin */
+const MIN_CLEAR = 5
+/** marks keep this far (px) inside the canvas: a dot at the very edge has no surroundings to read it by */
+const EDGE_MARGIN = 36
+const BADGE_GAP = 2 * BADGE_R + 8
+
+/**
+ * Distance (px) from every pixel to the nearest pixel showing something else (another structure,
+ * background, interface or the canvas edge): the chamfer distance transform of the label image.
+ */
+function clearanceMap(label: Int32Array, w: number, h: number): Float32Array {
+  const d = new Float32Array(w * h)
+  const D = Math.SQRT2
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x
+      const l = label[i]
+      const edge =
+        l <= 0 || x === 0 || y === 0 || x === w - 1 || y === h - 1 || label[i - 1] !== l || label[i + 1] !== l || label[i - w] !== l || label[i + w] !== l
+      d[i] = edge ? 0.5 : 1e9
+    }
+  for (let y = 1; y < h; y++)
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x
+      if (d[i] < 1) continue
+      d[i] = Math.min(d[i], d[i - 1] + 1, d[i - w] + 1, d[i - w - 1] + D, d[i - w + 1] + D)
+    }
+  for (let y = h - 2; y >= 0; y--)
+    for (let x = w - 2; x >= 1; x--) {
+      const i = y * w + x
+      if (d[i] < 1) continue
+      d[i] = Math.min(d[i], d[i + 1] + 1, d[i + w] + 1, d[i + w + 1] + D, d[i + w - 1] + D)
+    }
+  return d
+}
+
 function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHandle>; registry: React.MutableRefObject<Map<string, THREE.Mesh>>; pending: React.MutableRefObject<() => boolean> }) {
   const controls = useRef<CameraControls>(null)
-  const { camera, scene, size } = useThree()
+  const { camera, scene, size, gl } = useThree()
+
+  /**
+   * What the learner sees at every pixel, exactly: renders each selectable structure (one id per
+   * structure and side, part meshes together) in a flat id colour off screen and reads it back.
+   * See-through and hidden meshes are left out, as they can't be clicked or pinned.
+   */
+  const idImage = (unitOf: (file: string) => number) => {
+    const w = Math.max(1, Math.floor(size.width))
+    const h = Math.max(1, Math.floor(size.height))
+    const rt = new THREE.WebGLRenderTarget(w, h, { samples: 0, depthBuffer: true })
+    const swapped: [THREE.Mesh, THREE.Material | THREE.Material[]][] = []
+    const hidden: THREE.Mesh[] = []
+    const mats = new Map<number, THREE.MeshBasicMaterial>()
+    for (const [file, mesh] of registry.current) {
+      if (!mesh.visible) continue
+      if (!mesh.userData.pickable) {
+        mesh.visible = false
+        hidden.push(mesh)
+        continue
+      }
+      const id = unitOf(file)
+      let m = mats.get(id)
+      if (!m) {
+        m = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false })
+        m.color.setRGB(((id >> 16) & 255) / 255, ((id >> 8) & 255) / 255, (id & 255) / 255, THREE.LinearSRGBColorSpace)
+        mats.set(id, m)
+      }
+      swapped.push([mesh, mesh.material])
+      mesh.material = m
+    }
+    const background = scene.background
+    const clear = gl.getClearColor(new THREE.Color())
+    const alpha = gl.getClearAlpha()
+    const target = gl.getRenderTarget()
+    const buf = new Uint8Array(w * h * 4)
+    try {
+      scene.background = null
+      gl.setClearColor(0x000000, 0)
+      gl.setRenderTarget(rt)
+      gl.clear()
+      gl.render(scene, camera)
+      gl.readRenderTargetPixels(rt, 0, 0, w, h, buf)
+    } finally {
+      gl.setRenderTarget(target)
+      gl.setClearColor(clear, alpha)
+      scene.background = background
+      for (const [mesh, mat] of swapped) mesh.material = mat
+      for (const mesh of hidden) mesh.visible = true
+      rt.dispose()
+      mats.forEach((m) => m.dispose())
+    }
+    const label = new Int32Array(w * h)
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const i = ((h - 1 - y) * w + x) * 4 // read back bottom-up
+        label[y * w + x] = (buf[i] << 16) | (buf[i + 1] << 8) | buf[i + 2]
+      }
+    return { w, h, label }
+  }
+
+  /**
+   * Pins for `ids` (preference order) from the current camera. Every pinned structure is marked at the
+   * point of its visible region farthest from any edge, so the mark is unmistakably inside it:
+   *  - big enough (>= ON_TARGET_CLEAR px all round): the numbered badge sits right there;
+   *  - narrower (>= MIN_CLEAR px): a small dot marks it and the badge sits off to the side on a leader
+   *    line, over empty space where possible, never over another pin, its mark or the interface;
+   *  - otherwise (hidden, or a sliver): not pinned from this camera.
+   * A paired structure is marked on whichever side shows it best.
+   */
+  const layoutPins = (ids: string[], max: number, avoid: ScreenRect[], unitOf: (file: string) => number, unitStructure: string[], unitSide: Side[]) => {
+    const { w, h, label } = idImage(unitOf)
+    for (const r of avoid)
+      for (let y = Math.max(0, Math.floor(r.y)); y < Math.min(h, Math.ceil(r.y + r.h)); y++)
+        for (let x = Math.max(0, Math.floor(r.x)); x < Math.min(w, Math.ceil(r.x + r.w)); x++) label[y * w + x] = -1
+    const d = clearanceMap(label, w, h)
+    const ndc = new THREE.Vector2()
+    const blockers = [...registry.current.values()].filter((m) => m.visible && m.userData.pickable)
+    const castAt = (x: number, y: number) => {
+      ndc.set((x / w) * 2 - 1, -(y / h) * 2 + 1)
+      raycaster.setFromCamera(ndc, camera)
+      return raycaster.intersectObjects(blockers, false)[0]
+    }
+    /**
+     * Seen through a gap: most of what surrounds the visible patch lies well in front of it (pectoralis
+     * major between the ribs from behind, subscapularis past the ribcage from the front). The patch can be
+     * clicked, but it isn't a recognisable view of the structure, so it gets no pin.
+     */
+    const throughGap = (x: number, y: number, clear: number) => {
+      const own = castAt(x, y)
+      if (!own) return true
+      // a direction counts if, at any of three distances, something lies well in front: a long gap between two
+      // ribs is closed off along its length too (by the spine, the scapula), not just above and below
+      let nearer = 0
+      for (let k = 0; k < 16; k++) {
+        const t = (k * Math.PI) / 8
+        for (const r of [clear + 6, clear + 20, clear + 40]) {
+          const hit = castAt(x + r * Math.cos(t), y + r * Math.sin(t))
+          if (hit && own.distance - hit.distance > 0.02) {
+            nearer++
+            break
+          }
+        }
+      }
+      return nearer >= 12
+    }
+    // candidate marks per structure: ridge points of the clearance map (local maxima), most interior first
+    const want = new Set(ids)
+    const ridges = new Map<string, { i: number; d: number; unit: number }[]>()
+    for (let y = EDGE_MARGIN; y < h - EDGE_MARGIN; y++)
+      for (let x = EDGE_MARGIN; x < w - EDGE_MARGIN; x++) {
+        const i = y * w + x
+        const u = label[i]
+        const di = d[i]
+        if (u <= 0 || di < MIN_CLEAR) continue
+        const sid = unitStructure[u]
+        if (!sid || !want.has(sid)) continue
+        if (di < d[i - 1] || di < d[i + 1] || di < d[i - w] || di < d[i + w] || di < d[i - w - 1] || di < d[i - w + 1] || di < d[i + w - 1] || di < d[i + w + 1]) continue
+        let list = ridges.get(sid)
+        if (!list) ridges.set(sid, (list = []))
+        list.push({ i, d: di, unit: u })
+      }
+    // the most interior mark of every structure (best side) that isn't a glimpse through a gap
+    const best = new Map<string, { i: number; d: number; unit: number }>()
+    for (const [sid, list] of ridges) {
+      list.sort((a, b) => b.d - a.d)
+      const tried: { x: number; y: number; d: number }[] = []
+      for (const c of list) {
+        if (tried.length >= 6) break
+        const x = (c.i % w) + 0.5
+        const y = Math.floor(c.i / w) + 0.5
+        // try separate patches, not neighbouring pixels of the same one
+        if (tried.some((t) => Math.hypot(t.x - x, t.y - y) < t.d + c.d)) continue
+        tried.push({ x, y, d: c.d })
+        if (!throughGap(x, y, c.d)) {
+          best.set(sid, c)
+          break
+        }
+      }
+    }
+    const chosen = ids.filter((id) => best.has(id)).slice(0, max)
+    const pinnedUnits = new Set(chosen.map((id) => best.get(id)!.unit))
+    const blockedAt = (x: number, y: number) => x < 0 || y < 0 || x >= w || y >= h || label[Math.floor(y) * w + Math.floor(x)] === -1
+    const labelAt = (x: number, y: number) => label[Math.floor(y) * w + Math.floor(x)]
+    const spots: (PinSpot & { px: [number, number] })[] = []
+    // big structures first (badge on the structure), then the leader-line ones around them
+    const order = chosen.slice().sort((a, b) => best.get(b)!.d - best.get(a)!.d)
+    const badges: [number, number][] = []
+    const marks: [number, number][] = []
+    const placements: { id: string; x: number; y: number; bx: number; by: number; b: { i: number; d: number; unit: number } }[] = []
+    for (const id of order) {
+      const b = best.get(id)!
+      const x = (b.i % w) + 0.5
+      const y = Math.floor(b.i / w) + 0.5
+      if (b.d >= ON_TARGET_CLEAR) {
+        placements.push({ id, x, y, bx: x, by: y, b })
+        badges.push([x, y])
+        marks.push([x, y])
+        continue
+      }
+      // two dots close together (at a branching) leave it unclear which branch each one means
+      if (marks.some(([mx, my]) => Math.hypot(mx - x, my - y) < 40)) continue
+      // leader line: try badge spots around the mark, nearer and over empty space preferred
+      let pick: { bx: number; by: number; score: number } | null = null
+      for (const dist of [46, 62, 80, 100])
+        for (let k = 0; k < 16; k++) {
+          const t = (k * Math.PI) / 8
+          const bx = x + dist * Math.cos(t)
+          const by = y + dist * Math.sin(t)
+          if (bx < BADGE_R + 4 || by < BADGE_R + 4 || bx > w - BADGE_R - 4 || by > h - BADGE_R - 4) continue
+          if (badges.some(([ox, oy]) => Math.hypot(ox - bx, oy - by) < BADGE_GAP)) continue
+          if ([...marks, [x, y]].some(([mx, my]) => Math.hypot(mx - bx, my - by) < BADGE_R + 10)) continue
+          // the line must not run under another badge
+          let lineClear = true
+          for (let s = 0.15; s <= 0.85 && lineClear; s += 0.1) {
+            const lx = x + (bx - x) * s
+            const ly = y + (by - y) * s
+            if (badges.some(([ox, oy]) => Math.hypot(ox - lx, oy - ly) < BADGE_R + 3)) lineClear = false
+          }
+          if (!lineClear) continue
+          let score = -dist / 30
+          let ok = true
+          for (let r = 0; r <= BADGE_R + 2 && ok; r += (BADGE_R + 2) / 2)
+            for (let a = 0; a < (r ? 8 : 1); a++) {
+              const sx = bx + r * Math.cos((a * Math.PI) / 4)
+              const sy = by + r * Math.sin((a * Math.PI) / 4)
+              if (blockedAt(sx, sy)) {
+                ok = false
+                break
+              }
+              const l = labelAt(sx, sy)
+              score += l === 0 ? 2 : pinnedUnits.has(l) ? -3 : 0.5
+            }
+          if (ok && (!pick || score > pick.score)) pick = { bx, by, score }
+        }
+      if (!pick) continue
+      placements.push({ id, x, y, bx: pick.bx, by: pick.by, b })
+      badges.push([pick.bx, pick.by])
+      marks.push([x, y])
+    }
+    for (const p of placements) {
+      const hit = castAt(p.x, p.y)
+      const file = hit?.object.userData.file as string | undefined
+      if (!hit || !file || unitOf(file) !== p.b.unit) continue // can't happen: the id image and the ray agree
+      spots.push({
+        id: p.id,
+        side: unitSide[p.b.unit],
+        pos: [hit.point.x, hit.point.y, hit.point.z],
+        badge: [Math.round(p.bx - p.x), Math.round(p.by - p.y)],
+        clearance: Math.round(p.b.d * 10) / 10,
+        px: [p.bx, p.by],
+      })
+    }
+    // number the pins in reading order: rows top to bottom, left to right within a row
+    spots.sort((a, b) => (Math.abs(a.px[1] - b.px[1]) < 40 ? a.px[0] - b.px[0] : a.px[1] - b.px[1]))
+    return spots.map(({ px: _px, ...s }) => s)
+  }
   const raycaster = useMemo(() => new THREE.Raycaster(), [])
 
   const focus = async (files: string[], view: View = 'anterior', animate = true, pad = 1.08) => {
-    const c = controls.current
-    if (!c || files.length === 0) return
+    if (files.length === 0) return
     const { center, radius } = bboxOf(files)
+    await focusBox(center, radius, view, animate, pad)
+  }
+  const focusBox = async (center: V3, radius: number, view: View, animate: boolean, pad: number) => {
+    const c = controls.current
+    if (!c) return
     const fov = ((camera as THREE.PerspectiveCamera).fov * Math.PI) / 180
-    const dist = Math.max(0.18, (radius / Math.sin(fov / 2)) * pad)
+    const dist = Math.max(0.07, (radius / Math.sin(fov / 2)) * pad) // close enough for a 2 cm muscle (vocalis) to fill the view
     const d = new THREE.Vector3(...VIEW_DIR[view]).normalize()
     await c.setLookAt(center[0] + d.x * dist, center[1] + d.y * dist, center[2] + d.z * dist, center[0], center[1], center[2], animate)
   }
@@ -525,6 +821,76 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
       jumpTo(frame, best.view)
       return { view: best.view, anchors: groupAnchors(groups) }
     },
+    pinLayout(frame, ids, preferred, max, avoid) {
+      // one id per structure and side, so part meshes of one structure count together
+      const unitStructure: string[] = ['']
+      const unitSide: Side[] = ['mid']
+      const index = new Map<string, number>()
+      const unitOf = (file: string) => {
+        const m = MESHES[file]
+        const key = `${m.structureId}|${m.side}`
+        let u = index.get(key)
+        if (u === undefined) {
+          u = unitStructure.length
+          unitStructure.push(m.structureId)
+          unitSide.push(m.side)
+          index.set(key, u)
+        }
+        return u
+      }
+      // cameras: the standard views of the whole region, then of each side alone (twice the size on screen,
+      // which lets narrow structures be marked); the first that pins the most structures wins, preferring
+      // badges sitting on their structures over leader lines
+      // If that still leaves structures without a pin (long thin vessels and nerves), each of those halved, then
+      // quartered, each at twice the size again.
+      type Box = { min: V3; max: V3; center: V3; radius: number }
+      const boxOf = (min: V3, max: V3): Box => ({
+        min,
+        max,
+        center: [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2],
+        radius: Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2
+      })
+      // halve along the box's longest axis (a limb's length, the plexus's spread from neck to arm)
+      const split = (b: Box): Box[] => {
+        const ext = [0, 1, 2].map((k) => b.max[k] - b.min[k])
+        const k = ext.indexOf(Math.max(...ext))
+        const mid = (b.min[k] + b.max[k]) / 2
+        const loMax = [...b.max] as V3
+        const hiMin = [...b.min] as V3
+        loMax[k] = mid
+        hiMin[k] = mid
+        return [boxOf(hiMin, b.max), boxOf(b.min, loMax)]
+      }
+      const sides = [frame, frame.filter((f) => MESHES[f].side === 'right'), frame.filter((f) => MESHES[f].side === 'left')]
+        .filter((f, i) => i === 0 || (f.length > 0 && f.length < frame.length))
+        .map((f) => { const b = bboxOf(f); return boxOf(b.min, b.max) })
+      const halves = sides.flatMap(split)
+      const quarters = halves.flatMap(split)
+      const jumpToBox = (b: Box, v: View) => {
+        void focusBox(b.center, b.radius, v, false, 1.08)
+        controls.current?.update(0)
+        camera.updateMatrixWorld()
+      }
+      const views = [preferred, ...(['anterior', 'posterior', 'left', 'right'] as View[]).filter((v) => v !== preferred)]
+      const target = Math.min(max, ids.length)
+      let bestPick: { framing: Box; view: View; spots: PinSpot[]; score: number } | null = null
+      const tryFramings = (boxes: Box[]): boolean => {
+        for (const framing of boxes)
+          for (const view of views) {
+            jumpToBox(framing, view)
+            const spots = layoutPins(ids, max, avoid, unitOf, unitStructure, unitSide)
+            const onTarget = spots.filter((s) => s.badge[0] === 0 && s.badge[1] === 0).length
+            const score = spots.length * 100 + onTarget
+            if (!bestPick || score > bestPick.score) bestPick = { framing, view, spots, score }
+            if (spots.length === target && onTarget === target) return true
+          }
+        return false
+      }
+      if (!tryFramings(sides) && bestPick!.spots.length < target && !tryFramings(halves) && bestPick!.spots.length < Math.min(target, 3)) tryFramings(quarters)
+      jumpToBox(bestPick!.framing, bestPick!.view)
+      ;(window as any).__pinLayout = { view: bestPick!.view, spots: bestPick!.spots, avoid }
+      return { view: bestPick!.view, spots: bestPick!.spots }
+    },
     exposure(groups, samples = 48) {
       // From the current camera: what fraction of each group's surface samples are directly visible,
       // and which structure hides the most of the rest. Purely geometric, from the model itself.
@@ -568,6 +934,41 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
       }
       return out
     },
+    seeThrough(files, minShare = 0.1, layers = 4) {
+      scene.updateMatrixWorld(true)
+      camera.updateMatrixWorld()
+      const own = new Set(files.map((f) => MESHES[f]?.structureId))
+      const camPos = camera.getWorldPosition(new THREE.Vector3())
+      const points: THREE.Vector3[] = []
+      for (const f of files) {
+        const mesh = registry.current.get(f)
+        if (!mesh) continue
+        mesh.updateWorldMatrix(true, false)
+        const pos = mesh.geometry.getAttribute('position')
+        const step = Math.max(1, Math.floor((pos.count * files.length) / 96))
+        for (let i = 0; i < pos.count; i += step) points.push(new THREE.Vector3(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(mesh.matrixWorld))
+      }
+      const peeled = new Set<string>()
+      for (let layer = 0; layer < layers && points.length; layer++) {
+        const blockers = [...registry.current.values()].filter(
+          (m) => m.visible && m.userData.pickable && !peeled.has(MESHES[m.userData.file]?.structureId) && !own.has(MESHES[m.userData.file]?.structureId)
+        )
+        const count = new Map<string, number>()
+        for (const p of points) {
+          const dir = p.clone().sub(camPos)
+          raycaster.set(camPos, dir.clone().normalize())
+          raycaster.far = dir.length() - 0.0002 // touching layers count: the ciliary body lies right under the choroid
+          const hit = raycaster.intersectObjects(blockers, false)[0]
+          const sid = hit && MESHES[hit.object.userData.file]?.structureId
+          if (sid) count.set(sid, (count.get(sid) ?? 0) + 1)
+        }
+        raycaster.far = Infinity
+        const add = [...count].filter(([, n]) => n / points.length >= minShare).map(([sid]) => sid)
+        if (!add.length) break
+        add.forEach((sid) => peeled.add(sid))
+      }
+      return [...peeled]
+    },
     reset: async (animate = true) => {
       const h = BOUNDS.max[1]
       await controls.current?.setLookAt(0, h * 0.5, (h * 0.56) / Math.tan((15 * Math.PI) / 180), 0, h * 0.5, 0, animate)
@@ -583,7 +984,6 @@ function Rig({ handleRef, registry, pending }: { handleRef: React.Ref<ViewerHand
   // Wheel/touchpad zoom. camera-controls' built-in handler is tuned for mouse wheels: a touchpad pinch
   // (ctrlKey wheel events with tiny deltas) becomes a weak FOV zoom and two-finger scrolls barely move.
   // We handle it ourselves with an exponential dolly; a mouse notch (deltaY≈100) feels exactly as before.
-  const { gl } = useThree()
   useEffect(() => {
     const c = controls.current
     const el = gl.domElement

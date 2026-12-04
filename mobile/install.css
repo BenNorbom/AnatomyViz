@@ -1,0 +1,15 @@
+/* Install screen (iPhone/iPad in the browser): Prosect runs from the Home Screen */
+html:has(.install), html:has(.install) body { margin: 0; background: #101216; }
+.install { min-height: 100dvh; box-sizing: border-box; max-width: 460px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 48px) 24px calc(env(safe-area-inset-bottom) + 32px);
+  display: flex; flex-direction: column; align-items: center; text-align: center; color: #e8eaee; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+.install-icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+.install h1 { font-size: 26px; line-height: 1.2; margin: 22px 0 10px; letter-spacing: -0.01em; }
+.install-lead { margin: 0; color: #a3a9b4; font-size: 16px; line-height: 1.5; }
+.install-steps { list-style: none; padding: 0; margin: 28px 0 0; width: 100%; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.install-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: #1b1e24; border: 1px solid #2a2e36; font-size: 15px; line-height: 1.45; }
+.install-n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #5aa9ff; color: #0b1320; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.install-glyph { display: inline-flex; vertical-align: -4px; color: #5aa9ff; }
+.install-note { margin-top: 20px; width: 100%; box-sizing: border-box; padding: 14px; border-radius: 14px; background: #241f12; border: 1px solid #4a3d1a; color: #e9d9a8; font-size: 14px; line-height: 1.45; text-align: left; }
+.install-note p { margin: 0 0 10px; }
+.install-note.good { background: #12261c; border-color: #1f4a33; color: #b6ecd0; }
+.install-note button { font: inherit; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid #5a4a20; background: #2f2814; color: #f3e3b3; }

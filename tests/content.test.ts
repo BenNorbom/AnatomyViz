@@ -141,8 +141,11 @@ describe('combined lessons (v1.3.0)', () => {
 
   it('every retired lesson is replaced, and its structures are all still taught by the lessons that replace it', () => {
     const problems: string[] = []
+    // a current lesson replaces a retired one directly, or through retired lessons that replaced it in turn
+    const replacesChain = (l: { replaces?: string[] }, id: string): boolean =>
+      !!l.replaces?.some((p) => p === id || (retired.has(p) && replacesChain(retired.get(p)!, id)))
     for (const r of RETIRED_LESSONS) {
-      const by = ALL_LESSONS.filter((l) => l.replaces?.includes(r.id))
+      const by = ALL_LESSONS.filter((l) => replacesChain(l, r.id))
       if (!by.length) problems.push(`${r.id}: replaced by no lesson`)
       for (const s of r.structures) if (!by.some((l) => l.structures.includes(s))) problems.push(`${r.id}: ${s} not taught by its replacements`)
     }
@@ -160,19 +163,53 @@ describe('combined lessons (v1.3.0)', () => {
     expect(problems).toEqual([])
   })
 
-  it('every lesson teaches at least 5 structures not taught in an earlier lesson', () => {
+  it('lessons aim for at least 5 new structures; the smaller ones are known (one kind per lesson comes first)', () => {
+    // A goal, not a rule: keeping each lesson to one kind of structure (v1.4.0) leaves some regions with only
+    // a few structures of a kind. This list makes any new small lesson a deliberate choice.
+    const KNOWN_SMALL = ['ul.connective_tissue', 'th.trunk_connective', 'th.esophagus_thymus', 'th.azygos_internal_thoracic', 'ab.kidneys_ureters', 'ab.renal_vessels', 'pv.bladder_rectum', 'pv.iliac_vessels', 'll.connective_tissue', 'hn.carotid_jugular']
     const seen = new Set<string>()
     const small: string[] = []
     for (const l of ALL_LESSONS) {
       const fresh = l.structures.filter((s) => !seen.has(s))
       l.structures.forEach((s) => seen.add(s))
-      if (fresh.length < 5) small.push(`${l.id} (${fresh.length})`)
+      if (fresh.length < 5) small.push(l.id)
     }
-    expect(small).toEqual([])
+    expect(small.sort()).toEqual(KNOWN_SMALL.sort())
+  })
+
+  it('every lesson teaches one kind of structure (bones, muscles, organs, blood vessels, nerves, brain, connective tissue)', () => {
+    const kind = (id: string) => ({ artery: 'vessel', vein: 'vessel' })[id.split('.')[0]] ?? id.split('.')[0]
+    // Anatomical groupings where the model's system label differs: the pituitary and pineal glands are taught with
+    // the brain they hang from; the epiglottis is a laryngeal cartilage (BodyParts3D files it under organs).
+    const ALLOWED: Record<string, string[]> = { 'neuro.brainstem_cord': ['organ.pituitary_gland', 'organ.pineal_body'], 'hn.larynx_skeleton': ['organ.epiglottis'] }
+    const mixed: string[] = []
+    for (const l of ALL_LESSONS) {
+      const kinds = new Set(l.structures.filter((s) => !ALLOWED[l.id]?.includes(s)).map(kind))
+      if (kinds.size > 1) mixed.push(`${l.id}: ${[...kinds].join(', ')}`)
+    }
+    expect(mixed).toEqual([])
+  })
+
+  it('a lesson split by kind (v1.4.0) is complete for anyone who completed the lesson it came from, or that lesson’s own parts', () => {
+    const rec = (score: number, at: string) => ({ completedAt: at, bestScore: score, attempts: 1 })
+    const bones = current.get('ul.arm_forearm_bones')!
+    const tissue = current.get('ul.connective_tissue')!
+    // v1.3.x: completed the mixed bones + interosseous membrane lesson
+    const v13 = { 'ul.limb_bones': rec(0.9, '2026-11-01T00:00:00Z') }
+    expect(lessonRecord(v13, bones)?.bestScore).toBe(0.9)
+    expect(lessonRecord(v13, tissue)).toBeUndefined() // the flexor retinaculum was in the hand lesson, not done
+    expect(lessonRecord({ ...v13, 'ul.hand_retinaculum': rec(1, '2026-11-02T00:00:00Z') }, tissue)?.completedAt).toBe('2026-11-02T00:00:00Z')
+    // v1.2.0 and earlier: the separate bone lessons, without the old connective-tissue lesson
+    const v12 = { 'ul.girdle_arm_bones': rec(1, '2026-10-01T00:00:00Z'), 'ul.forearm_bones': rec(0.85, '2026-10-05T00:00:00Z') }
+    expect(lessonRecord(v12, bones)).toEqual({ completedAt: '2026-10-05T00:00:00Z', bestScore: 0.85, attempts: 1 })
+    expect(lessonRecord({ 'ul.connective': rec(1, '2026-10-03T00:00:00Z') }, tissue)?.bestScore).toBe(1)
+    // the spinal cord moved into the brainstem lesson: the old brainstem lesson alone doesn't complete it
+    expect(lessonRecord({ 'neuro.brainstem': rec(1, '2026-11-01T00:00:00Z') }, current.get('neuro.brainstem_cord')!)).toBeUndefined()
+    expect(lessonRecord({ 'neuro.brainstem': rec(1, '2026-11-01T00:00:00Z'), 'neuro.spinal': rec(0.9, '2026-11-03T00:00:00Z') }, current.get('neuro.brainstem_cord')!)?.bestScore).toBe(0.9)
   })
 
   it('counts a combined lesson complete only when every earlier part was completed', () => {
-    const limbBones = current.get('ul.limb_bones')!
+    const limbBones = retired.get('ul.limb_bones')!
     const rec = (score: number, at: string) => ({ completedAt: at, bestScore: score, attempts: 1 })
     const some = { 'ul.girdle_arm_bones': rec(1, '2026-10-01T00:00:00Z'), 'ul.forearm_bones': rec(0.85, '2026-10-05T00:00:00Z') }
     expect(lessonRecord(some, limbBones)).toBeUndefined() // ul.connective (interosseous membrane) not done
