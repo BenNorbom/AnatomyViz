@@ -93,6 +93,14 @@ jobs:
           lipo -archs "$app/Contents/MacOS/Prosect"
           lipo -archs "$app/Contents/MacOS/Prosect" | grep -q x86_64
           lipo -archs "$app/Contents/MacOS/Prosect" | grep -q arm64
+      - name: Check the app starts and keeps running
+        run: |
+          app=$(ls -d dist/mac-universal/*.app | head -1)
+          ANATOMYVIZ_USER_DATA="$RUNNER_TEMP/prosect-data" ANATOMYVIZ_NO_UPDATE=1 "$app/Contents/MacOS/Prosect" > "$RUNNER_TEMP/launch.log" 2>&1 &
+          pid=$!
+          sleep 25
+          if kill -0 "$pid" 2>/dev/null; then echo "Prosect is running"; kill "$pid"; else echo "Prosect quit early:"; cat "$RUNNER_TEMP/launch.log"; exit 1; fi
+          ls "$RUNNER_TEMP/prosect-data"
       - name: Keep the app with this run
         if: env.IS_TAG != 'true'
         uses: actions/upload-artifact@v4
