@@ -405,7 +405,9 @@ export function Drill({ title, pool, context, view, questions, onDone, onExit }:
           )}
           {q.type === 'pins' && (
             <>
-              <div className="prompt">Label the numbered pins — click a name, then click its pin (or drag it).</div>
+              <div className="prompt">
+                {!CAN_HOVER ? 'Label the numbered pins — tap a name, then tap its pin.' : 'Label the numbered pins — click a name, then click its pin (or drag it).'}
+              </div>
               {laidOut && pinItems.length < 2 && (
                 <p className="muted small">None of these structures can be pinned clearly from one view, so this round is skipped.</p>
               )}
