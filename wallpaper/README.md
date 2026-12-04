@@ -1,13 +1,13 @@
-# AnatomyViz Wallpapers (iPhone)
+# Prosect Wallpapers (iPhone)
 
-A small web app that renders the AnatomyViz 3D models at your iPhone's exact screen resolution and saves the result as a wallpaper. It installs to the Home Screen from Safari and works offline after the first load.
+A small web app that renders the Prosect 3D models at your iPhone's exact screen resolution and saves the result as a wallpaper. It installs to the Home Screen from Safari and works offline after the first load.
 
-It is separate from the Windows app: it lives only in this folder (plus `.github/workflows/wallpaper-pages.yml`) and reads the desktop app's models (`src/renderer/public/models`), organ colours (`src/shared/systems.ts`) and attribution (`src/renderer/src/data/manifest.json`) at build time without changing them.
+It is separate from the desktop app: it lives only in this folder and reads the desktop app's models (`src/renderer/public/models`), organ colours (`src/shared/systems.ts`) and attribution (`src/renderer/src/data/manifest.json`) at build time without changing them.
 
 ## Put it on your iPhone
 
-1. **Publish it (once):** on GitHub, open the repo's **Settings → Pages**, and under **Build and deployment → Source** choose **GitHub Actions**. Then open **Actions → Wallpaper app (GitHub Pages) → Run workflow** (it also runs on every push that touches `wallpaper/`).
-2. On your iPhone, open **https://bennorbom.github.io/AnatomyViz/** in **Safari**.
+1. **Publishing:** it is built into the same GitHub Pages site as the iPhone learning app by **Actions → iPhone app (GitHub Pages)**, which runs on every push that touches `wallpaper/` (one workflow, so the two apps can't overwrite each other's site).
+2. On your iPhone, open **https://bennorbom.github.io/Prosect/wallpaper/** in **Safari**.
 3. Tap **Share → Add to Home Screen → Add**. It now opens full screen from its own icon.
 
 ## Make a wallpaper

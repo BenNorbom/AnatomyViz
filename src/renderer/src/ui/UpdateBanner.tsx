@@ -21,11 +21,25 @@ export async function installUpdate() {
 export function UpdateBanner() {
   const s = useUpdateStatus()
   const [dismissed, setDismissed] = useState(false)
-  if (s.state !== 'ready' || dismissed) return null
+  if ((s.state !== 'ready' && s.state !== 'manual') || dismissed) return null
+  if (s.state === 'manual')
+    return (
+      <div className="update-banner" data-testid="update-banner">
+        <span>
+          Prosect <b>{s.version}</b> is available. Download it and install it like the first time; your progress is kept.
+        </span>
+        <button className="primary" onClick={installUpdate}>
+          Download
+        </button>
+        <button className="ghost" onClick={() => setDismissed(true)}>
+          Later
+        </button>
+      </div>
+    )
   return (
     <div className="update-banner" data-testid="update-banner">
       <span>
-        AnatomyViz <b>{s.version}</b> is ready. Your progress is saved and will carry over.
+        Prosect <b>{s.version}</b> is ready. Your progress is saved and will carry over.
       </span>
       <button className="primary" onClick={installUpdate}>
         Restart to update
@@ -49,6 +63,8 @@ export function describeUpdate(s: UpdateStatus): string {
       return `Downloading update… ${s.percent ?? 0}%`
     case 'ready':
       return `Version ${s.version} is downloaded and ready to install.`
+    case 'manual':
+      return `Version ${s.version} is available: download it from the Prosect page and install it over this one.`
     case 'error':
       return `Could not check for updates (${s.message.split('\n')[0].slice(0, 140)}).`
     case 'disabled':

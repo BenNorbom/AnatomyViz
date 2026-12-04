@@ -1,14 +1,14 @@
-# AnatomyViz for iPhone
+# Prosect for iPhone
 
-The full AnatomyViz learning app (Home, Explore, guided Lessons, Dissect, Practice with spaced repetition, Settings) as an iPhone Home Screen app. It is the same React code as the Windows app, built for the browser; nothing in the desktop app is modified.
+The full Prosect learning app (Home, Explore, guided Lessons, Dissect, Practice with spaced repetition, Settings) as an iPhone Home Screen app. It is the same React code as the Windows app, built for the browser; nothing in the desktop app is modified.
 
 ## Install
 
-1. On your iPhone, open **https://bennorbom.github.io/AnatomyViz/** in **Safari**.
+1. On your iPhone, open **https://bennorbom.github.io/Prosect/** in **Safari**.
 2. Tap **Share → Add to Home Screen → Add**.
 3. Open it from the new icon. It runs full screen and works offline once each body system has loaded once.
 
-The wallpaper maker is at **https://bennorbom.github.io/AnatomyViz/wallpaper/**.
+The wallpaper maker is at **https://bennorbom.github.io/Prosect/wallpaper/**.
 
 ## Using it on a phone
 

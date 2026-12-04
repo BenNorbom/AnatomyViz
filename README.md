@@ -1,6 +1,8 @@
-# AnatomyViz
+# Prosect
 
-A Windows desktop app for learning gross anatomy by **seeing and labeling it in 3D**, not by flashcards.
+A free app for anyone learning human anatomy, by **seeing and labeling it in 3D**, not by flashcards. Desktop apps for Windows and Mac, and an iPhone Home Screen app ([mobile/](mobile/README.md)). Download: **https://bennorbom.github.io/anatomy/**
+
+*Prosect was called AnatomyViz until v1.3.1. Internal names that saved progress depends on keep the old name: the progress folder (`AnatomyViz`), the app ID (`com.anatomyviz.app`), browser storage keys (`anatomyviz.*`) and the synced gist's file name.*
 
 It covers bones, muscles, organs, arteries, veins, the brain, ventricles and spinal cord, cartilage and ligaments, and the peripheral and cranial nerves (see **Known gaps**).
 
@@ -13,8 +15,8 @@ It covers bones, muscles, organs, arteries, veins, the brain, ventricles and spi
   - Optional pin-labeling round; **Practice only** gives a fast mixed drill.
 - **Key facts** for every taught muscle (origin, insertion, action, innervation) and every taught organ, vessel, nerve and brain structure (location, key relations, origin or drainage, blood supply, function). Facts are cross-checked against an independent source; every disagreement or gap is reviewed by hand and logged in `src/shared/factReview.ts`, and tests block any unreviewed fact. Drills include "which nerve supplies the highlighted muscle?" and "what does this vessel arise from / drain into?" questions.
 - **Practice:** daily review uses spaced repetition (FSRS), graded automatically from whether you were right and how fast you answered. You can also drill any lesson or region.
-- **Home:** countdown to your med-school start date, items due, mastery by region.
-- **Accounts:** create an account with an email and password (Settings → Account) and your progress follows you to any computer or phone you sign in on. Several people can share one device: signing out saves your study to your account and clears the device for the next person. Accounts are optional; without one the app works exactly as before.
+- **Home:** items due, mastery by region, and a countdown to your goal date (optional, set in Settings: an exam, a course start…).
+- **Accounts:** the app opens on a sign-in screen: sign in, or create a free account with an email and password. Your progress then follows you to any computer or phone you sign in on. Several people can share one device: signing out saves your study to your account and clears the device for the next person. (Builds without a Supabase project configured, such as local development and the automated tests, skip the sign-in screen.)
 
 Skin, hair and genital or sexual organs are intentionally not included. The bladder, rectum and ureters are included.
 
@@ -27,27 +29,33 @@ These are not in BodyParts3D or Z-Anatomy (or could not be placed accurately), s
 - Pleura, pericardium, peritoneum (other than the mesenteries), thyroid gland, lymph nodes and lymphatics.
 - Some vessels and bowel segments that BodyParts3D does not separate (for example the external carotid artery, deep femoral artery, cecum and sigmoid colon).
 
-## Updates
+## Install
 
-The app updates itself from GitHub Releases: new versions download in the background and a banner offers **Restart to update** (or it installs when you quit). Progress is saved first and never touched by updates.
+- **Windows 10/11:** download `Prosect-Setup-x.y.z.exe` from [Releases](https://github.com/BenNorbom/Prosect/releases/latest) and run it. The installer is unsigned, so SmartScreen may warn on first run: click **More info → Run anyway**.
+- **Mac (macOS 11+, Apple Silicon and Intel):** download `Prosect-x.y.z-universal.dmg`, open it and drag Prosect to Applications. The app is not signed with an Apple Developer ID, so the first time you open it macOS says it can't verify it: click **Done**, then **System Settings → Privacy & Security → Open Anyway**. If macOS says the app "is damaged", run `xattr -cr /Applications/Prosect.app` in Terminal and open it again.
+- **iPhone:** open https://bennorbom.github.io/Prosect/ in Safari → Share → **Add to Home Screen**.
 
-## Progress and updates
+## Updates and progress
 
-Progress is saved to `%APPDATA%\AnatomyViz\progress.json`, with daily backups in `backups\`.
+- **Windows** updates itself from GitHub Releases: new versions download in the background and a banner offers **Restart to update** (or it installs when you quit).
+- **Mac** checks for new versions and shows a **Download** banner (macOS only lets Apple-signed apps replace themselves); install the new version over the old one.
+- **iPhone** updates the next time it opens with a connection.
 
-**To update:** download the new `AnatomyViz-Setup-x.y.z.exe` from Releases and run it. Installing over an old version never touches your progress. You can also export and import progress from Settings.
+Progress is saved first and never touched by updates. Desktop progress is in `%APPDATA%\AnatomyViz\progress.json` (Windows) or `~/Library/Application Support/AnatomyViz/progress.json` (Mac), with daily backups in `backups`. You can also export and import progress from Settings.
 
-The installer is unsigned, so Windows SmartScreen may warn on first run. Click **More info → Run anyway**.
+## Releasing
+
+Bump `version` in `package.json`, commit, and push a tag `vX.Y.Z`. The **Release** workflow (`.github/workflows/windows-release.yml`) tests, builds the Windows installer and the universal Mac app, attaches both to one draft release and publishes it once every file is there. Run it by hand on a branch to build both without releasing (the installers are attached to the run).
 
 ## Accounts
 
 Sign-in uses [Supabase](https://supabase.com) Auth (email + password); each user's progress is one row in a `progress` table that only they can read or write (Row Level Security). The app talks to it with plain `fetch` (`src/renderer/src/state/account.ts`); syncing and merging work as for the GitHub-token sync (`src/renderer/src/state/sync.ts`).
 
 - **Sign in** merges the account's progress with the device's. If the device has study that belongs to no account and the account already has progress, the app asks whether to add it to the account or leave it out. Progress belonging to a *different* account is never copied in.
-- **Sign out** uploads the latest study first (and warns if it can't), then clears the device. The desktop app's daily backups in `%APPDATA%\AnatomyViz\backups` are not cleared.
+- **Sign out** uploads the latest study first (and warns if it can't), then clears the device and shows the sign-in screen. The desktop app's daily backups (the progress folder's `backups`) are not cleared.
 - **Forgot password** emails a link that opens the web app, where the user chooses a new password (works whichever device they read the email on). **Change password** and **Delete account** are in the Account card. Deleting removes the account and its synced progress; the device keeps its copy.
 - Two devices saving at the same moment cannot overwrite each other: each write only succeeds if the row is still at the revision it read; otherwise the device re-reads, merges and retries.
-- Signing in to an account turns off GitHub-token sync on that device; the token method is still available, under **Other ways to sync**, for anyone not signed in.
+- Signing in to an account turns off GitHub-token sync on that device. (The token method from before accounts is still in the code, but since everyone now signs in, it only matters for builds without accounts.)
 
 ### One-time setup
 
@@ -55,10 +63,10 @@ Accounts are off until the app is built with a Supabase project's URL and public
 
 1. Create a project at [supabase.com](https://supabase.com) (the free tier is enough).
 2. **SQL Editor → New query:** paste [`supabase/schema.sql`](supabase/schema.sql) and **Run**.
-3. **Authentication → URL Configuration:** set **Site URL** to `https://bennorbom.github.io/AnatomyViz/` and add the same address under **Redirect URLs**. Sign-up confirmation and password-reset emails link there.
+3. **Authentication → URL Configuration:** set **Site URL** to `https://bennorbom.github.io/Prosect/` and add the same address under **Redirect URLs**, plus `https://bennorbom.github.io/admin/` (the website's admin sign-in uses the same project). Sign-up confirmation and password-reset emails link there. The old address, `https://bennorbom.github.io/AnatomyViz/`, forwards such links to the new one.
 4. **Authentication → Sign In / Providers → Email:** keep **Confirm email** on. Supabase's built-in email sender is only for testing (a few emails an hour); before inviting other people, add your own SMTP server under **Authentication → Emails → SMTP Settings**.
 5. **Project Settings → API:** copy the **Project URL** and the **anon public** key (never the `service_role` key) into this repo's **Settings → Secrets and variables → Actions → Variables** as `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
-6. Re-run **iPhone app (GitHub Pages)** (Actions tab → Run workflow) and release a new Windows version. Both builds pick up the variables.
+6. Re-run **iPhone app (GitHub Pages)** (Actions tab → Run workflow) and release a new version. All builds pick up the variables.
 
 For local development, copy `.env.example` to `.env.local` and fill in the same two values.
 

@@ -11,10 +11,10 @@
 import { CURRENT_SCHEMA_VERSION, DEFAULT_SETTINGS, emptyProgress, type LoadResult, type ProgressData } from '@shared/progress'
 import type { UpdateStatus } from '../src/preload/index.d'
 
-const KEY = 'anatomyviz.progress'
+const KEY = 'anatomyviz.progress' // storage keys keep the app's old name so saved progress is found
 const BACKUP_PREFIX = 'anatomyviz.backup.'
 const MAX_DAILY_BACKUPS = 7
-const REPO_URL = 'https://github.com/BenNorbom/AnatomyViz'
+const REPO_URL = 'https://github.com/BenNorbom/Prosect'
 const STORAGE_LABEL = 'this iPhone (browser storage)'
 
 let readOnly = false
@@ -90,7 +90,7 @@ function load(): LoadResult {
       data: raw as ProgressData,
       readOnly: true,
       path: STORAGE_LABEL,
-      warning: 'This progress was saved by a newer version of AnatomyViz. Reload the app to update before continuing.'
+      warning: 'This progress was saved by a newer version of Prosect. Reload the app to update before continuing.'
     }
   }
   if (v < CURRENT_SCHEMA_VERSION) {
@@ -169,7 +169,7 @@ window.anatomy = {
 
   async exportProgress() {
     const text = localStorage.getItem(KEY) ?? JSON.stringify(emptyProgress(), null, 2)
-    const name = `anatomyviz-progress-${new Date().toISOString().slice(0, 10)}.json`
+    const name = `prosect-progress-${new Date().toISOString().slice(0, 10)}.json`
     const ok = await shareOrDownload(new File([text], name, { type: 'application/json' }))
     return ok ? { ok: true, path: name } : { ok: false }
   },
@@ -180,10 +180,10 @@ window.anatomy = {
     try {
       const raw = JSON.parse(await file.text())
       if (typeof raw !== 'object' || raw === null || typeof raw.items !== 'object') {
-        throw new Error('That file does not look like an AnatomyViz progress export.')
+        throw new Error('That file does not look like a Prosect progress export.')
       }
       if ((raw.schemaVersion ?? 0) > CURRENT_SCHEMA_VERSION) {
-        throw new Error('That export came from a newer version of AnatomyViz. Reload the app to update first.')
+        throw new Error('That export came from a newer version of Prosect. Reload the app to update first.')
       }
       backup('pre-import')
       readOnly = false

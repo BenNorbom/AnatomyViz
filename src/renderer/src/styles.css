@@ -134,3 +134,14 @@ table.contrast td.ca { border-left: 3px solid #ffc93c; } table.contrast td.cb { 
 .lesson-category-title { font-size: 17px; font-weight: 650; flex: 1; }
 .lesson-region { padding: 4px 16px 16px; }
 .lesson-region > h3 { margin: 6px 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Sign-in screen (shown to everyone who isn't signed in) */
+.welcome { height: 100%; overflow-y: auto; display: flex; align-items: center; justify-content: center; padding: 32px 20px; }
+.welcome-inner { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 16px; }
+.welcome-brand { display: flex; align-items: center; gap: 12px; }
+.welcome-brand img { width: 52px; height: 52px; border-radius: 12px; }
+.welcome-brand h1 { margin: 0; font-size: 30px; letter-spacing: -0.01em; }
+.welcome-brand p { margin: 2px 0 0; }
+.welcome-card { padding: 20px; gap: 12px; }
+.welcome-card input { max-width: none !important; }
+.free-badge { align-self: center; font-size: 12px; font-weight: 700; color: var(--good); background: #183a2c; border-radius: 999px; padding: 3px 10px; }

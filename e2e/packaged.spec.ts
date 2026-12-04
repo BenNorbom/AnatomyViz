@@ -4,17 +4,17 @@ import os from 'node:os'
 import path from 'node:path'
 import { SHOTS } from './helpers'
 
-const EXE = path.join(__dirname, '..', 'dist', 'win-unpacked', 'AnatomyViz.exe')
+const EXE = path.join(__dirname, '..', 'dist', 'win-unpacked', 'Prosect.exe')
 
 test.skip(!fs.existsSync(EXE), 'packaged app not built')
 
 test('packaged app renders, stores progress under %APPDATA%\AnatomyViz, and keeps it across relaunch', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'anatomyviz-pkg-'))
   const app = await electron.launch({ executablePath: EXE, env: { ...process.env, ANATOMYVIZ_USER_DATA: dir } })
-  // Without the test override, the app name (and therefore the progress folder) must be stable:
+  // The app is called Prosect; its progress folder keeps the old name (src/main/index.ts sets it to appData\AnatomyViz).
   const meta = await app.evaluate(({ app }) => ({ name: app.getName(), appData: app.getPath('appData'), version: app.getVersion() }))
-  expect(meta.name).toBe('AnatomyViz')
-  console.log('Default progress folder:', path.join(meta.appData, meta.name), 'version', meta.version)
+  expect(meta.name).toBe('Prosect')
+  console.log('Default progress folder:', path.join(meta.appData, 'AnatomyViz'), 'version', meta.version)
   const page = await app.firstWindow()
   await page.getByTestId('nav-explore').click()
   await page.waitForSelector('canvas')

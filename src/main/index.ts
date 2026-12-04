@@ -5,15 +5,16 @@ import { ProgressStore } from './progressStore'
 import { initUpdater } from './updater'
 import type { ProgressData } from '../shared/progress'
 
-// Keep the userData folder name fixed forever ("AnatomyViz") so updates find old progress.
-app.setName('AnatomyViz')
-if (process.env.ANATOMYVIZ_USER_DATA) app.setPath('userData', process.env.ANATOMYVIZ_USER_DATA)
+// Keep the progress folder fixed forever so updates find old progress: %APPDATA%\AnatomyViz on Windows,
+// ~/Library/Application Support/AnatomyViz on a Mac. It keeps the app's old name (AnatomyViz, renamed Prosect
+// in v1.3.1); the folder is set directly so menus and dialogs still say Prosect.
+app.setPath('userData', process.env.ANATOMYVIZ_USER_DATA || path.join(app.getPath('appData'), 'AnatomyViz'))
 
 protocol.registerSchemesAsPrivileged([
   { scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true } }
 ])
 
-const REPO_URL = 'https://github.com/BenNorbom/AnatomyViz'
+const REPO_URL = 'https://github.com/BenNorbom/Prosect'
 let store: ProgressStore
 
 function rendererDir() {
@@ -27,7 +28,7 @@ function createWindow() {
     minWidth: 1000,
     minHeight: 640,
     backgroundColor: '#14161a',
-    title: 'AnatomyViz',
+    title: 'Prosect',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, '../preload/index.js'),
@@ -66,8 +67,8 @@ app.whenReady().then(() => {
   })
   ipcMain.handle('progress:export', async () => {
     const res = await dialog.showSaveDialog({
-      title: 'Export AnatomyViz progress',
-      defaultPath: `anatomyviz-progress-${new Date().toISOString().slice(0, 10)}.json`,
+      title: 'Export Prosect progress',
+      defaultPath: `prosect-progress-${new Date().toISOString().slice(0, 10)}.json`,
       filters: [{ name: 'JSON', extensions: ['json'] }]
     })
     if (res.canceled || !res.filePath) return { ok: false }
@@ -76,7 +77,7 @@ app.whenReady().then(() => {
   })
   ipcMain.handle('progress:import', async () => {
     const res = await dialog.showOpenDialog({
-      title: 'Import AnatomyViz progress',
+      title: 'Import Prosect progress',
       filters: [{ name: 'JSON', extensions: ['json'] }],
       properties: ['openFile']
     })

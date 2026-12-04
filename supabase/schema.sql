@@ -1,4 +1,4 @@
--- AnatomyViz accounts: one row of progress per user.
+-- Prosect accounts: one row of progress per user.
 -- Run once in your Supabase project: Dashboard → SQL Editor → New query → paste this file → Run.
 -- Safe to run again (it only creates what is missing and replaces the policies and functions).
 --

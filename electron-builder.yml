@@ -1,8 +1,9 @@
-# IMPORTANT: appId and productName must never change between versions,
-# otherwise Windows treats an update as a different app and progress
-# (stored in %APPDATA%\AnatomyViz) would not be found.
+# IMPORTANT: appId must never change between versions, otherwise Windows treats an update as a
+# different app. It keeps the app's old name (AnatomyViz), as does the progress folder
+# (%APPDATA%\AnatomyViz, fixed in src/main/index.ts), so renaming the app to Prosect (v1.3.1)
+# updated installed copies in place with their progress.
 appId: com.anatomyviz.app
-productName: AnatomyViz
+productName: Prosect
 directories:
   buildResources: build
   output: dist
@@ -19,13 +20,32 @@ nsis:
   perMachine: false
   allowToChangeInstallationDirectory: true
   deleteAppDataOnUninstall: false
-  artifactName: AnatomyViz-Setup-${version}.${ext}
-  shortcutName: AnatomyViz
+  artifactName: Prosect-Setup-${version}.${ext}
+  shortcutName: Prosect
   createDesktopShortcut: true
   createStartMenuShortcut: true
-# Auto-update source (public repo). Releases must include latest.yml, the .exe and its .blockmap.
+# Mac: one universal app (Apple Silicon + Intel). Not signed with an Apple Developer ID (that costs $99/year),
+# only ad-hoc signed so Apple Silicon Macs will run it; macOS asks the user to allow it once (see README → Install).
+# The zip and latest-mac.yml let the app see new releases; it can't replace itself unsigned, so it offers
+# a download instead (src/main/updater.ts).
+mac:
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  category: public.app-category.education
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  minimumSystemVersion: '11.0'
+  artifactName: Prosect-${version}-universal-mac.${ext} # the zip
+dmg:
+  artifactName: Prosect-${version}-universal.${ext}
+# Auto-update source (public repo). Releases must include latest.yml, the .exe and its .blockmap (Windows)
+# and latest-mac.yml with the Mac zip.
 publish:
   provider: github
   owner: BenNorbom
-  repo: AnatomyViz
+  repo: Prosect
   releaseType: release

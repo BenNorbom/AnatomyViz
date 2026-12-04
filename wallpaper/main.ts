@@ -1,4 +1,4 @@
-// AnatomyViz Wallpapers: renders the desktop app's BodyParts3D models at an iPhone's exact screen
+// Prosect Wallpapers: renders the desktop app's BodyParts3D models at an iPhone's exact screen
 // resolution and saves the result as a PNG for use as a Lock Screen or Home Screen wallpaper.
 
 import * as THREE from 'three'
@@ -601,7 +601,7 @@ $('close').addEventListener('click', () => resultEl.classList.add('hidden'))
 
 // ---------- credit, offline support, start ----------
 
-$('credit').innerHTML = `Models: ${ATTRIBUTION.replace(/</g, '&lt;')}. <a href="https://github.com/BenNorbom/AnatomyViz">AnatomyViz</a>`
+$('credit').innerHTML = `Models: ${ATTRIBUTION.replace(/</g, '&lt;')}. <a href="https://github.com/BenNorbom/Prosect">Prosect</a>`
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('./sw.js').catch(() => undefined)

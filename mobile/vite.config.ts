@@ -1,4 +1,4 @@
-// iPhone build of the AnatomyViz learning app.
+// iPhone build of the Prosect learning app.
 // Builds the unchanged desktop renderer (src/renderer/src) as an installable web app. Electron's preload
 // bridge is replaced by mobile/anatomy-web.ts and the layout is adapted for phones by mobile/mobile.css.
 // No desktop file is modified.

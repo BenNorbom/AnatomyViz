@@ -7,7 +7,7 @@ import path from 'node:path'
 import { FACTS } from '../src/shared/facts'
 
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/renderer/src/data/manifest.json'), 'utf8'))
-const UA = 'AnatomyViz-factcheck/0.2 (educational, non-commercial)'
+const UA = 'Prosect-factcheck/0.2 (educational, non-commercial)'
 
 // nerve "families" so equivalent descriptions match (e.g. posterior interosseous ⊂ radial)
 const FAMILIES: [string, RegExp][] = [

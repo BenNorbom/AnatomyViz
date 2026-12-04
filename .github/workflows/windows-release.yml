@@ -1,7 +1,11 @@
-# Builds the Windows installer on a Windows runner and publishes it as a GitHub Release.
-# Push a tag matching package.json's version (e.g. v1.2.0) to release; installed copies of the app
-# find the new release through electron-updater (latest.yml + .exe + .blockmap) and offer "Restart to update".
-name: Windows release
+# Builds the Windows and Mac apps and publishes them as one GitHub Release.
+# Push a tag matching package.json's version (e.g. v1.3.1) to release. Installed Windows copies find the new
+# release through electron-updater (latest.yml + .exe + .blockmap) and offer "Restart to update"; Mac copies
+# find it through latest-mac.yml and offer the download (they are not Apple-signed, so can't replace themselves).
+# Run it by hand (Actions → Release → Run workflow) on any branch to build both apps without releasing:
+# the installers are attached to the run as artifacts.
+# (The file keeps its old name, windows-release.yml, so runs and links from before the Mac build still match.)
+name: Release
 
 on:
   push:
@@ -11,8 +15,29 @@ on:
 permissions:
   contents: write
 
+env:
+  IS_TAG: ${{ startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
-  release:
+  # Create the release (as a draft) before any upload: if it does not exist yet, parallel uploads each
+  # create their own release (happened for v1.3.0).
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches package.json
+        if: env.IS_TAG == 'true'
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} does not match package.json version $v"; exit 1; }
+      - name: Create draft release
+        if: env.IS_TAG == 'true'
+        run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Prosect ${GITHUB_REF_NAME#v}" --notes ""
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  windows:
+    needs: prepare
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,12 +45,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Check the tag matches package.json
-        if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        run: |
-          v=$(node -p "require('./package.json').version")
-          [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "Tag ${GITHUB_REF_NAME} does not match package.json version $v"; exit 1; }
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
@@ -33,7 +52,79 @@ jobs:
           # Accounts (README → Accounts). Repo Settings → Secrets and variables → Actions → Variables. Unset: accounts off.
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
-      - name: Build installer and publish release
-        run: npx electron-builder --win --publish always
+      - name: Build the installer (and upload it to the draft release)
+        shell: bash
+        run: npx electron-builder --win --publish "$([ "$IS_TAG" = true ] && echo always || echo never)" -c.publish.releaseType=draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Keep the installer with this run
+        if: env.IS_TAG != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist/*.exe
+            dist/latest.yml
+          retention-days: 7
+
+  mac:
+    needs: prepare
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+      - name: Build the app (and upload it to the draft release)
+        run: npx electron-builder --mac --publish "$([ "$IS_TAG" = true ] && echo always || echo never)" -c.publish.releaseType=draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false' # no Apple certificate: ad-hoc signature only (electron-builder.yml)
+      - name: Check the app is signed (ad hoc) and runs on Apple Silicon and Intel
+        run: |
+          app=$(ls -d dist/mac-universal/*.app | head -1)
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -archs "$app/Contents/MacOS/Prosect"
+          lipo -archs "$app/Contents/MacOS/Prosect" | grep -q x86_64
+          lipo -archs "$app/Contents/MacOS/Prosect" | grep -q arm64
+      - name: Check the app starts and keeps running
+        run: |
+          app=$(ls -d dist/mac-universal/*.app | head -1)
+          ANATOMYVIZ_USER_DATA="$RUNNER_TEMP/prosect-data" ANATOMYVIZ_NO_UPDATE=1 "$app/Contents/MacOS/Prosect" > "$RUNNER_TEMP/launch.log" 2>&1 &
+          pid=$!
+          sleep 25
+          if kill -0 "$pid" 2>/dev/null; then echo "Prosect is running"; kill "$pid"; else echo "Prosect quit early:"; cat "$RUNNER_TEMP/launch.log"; exit 1; fi
+          ls "$RUNNER_TEMP/prosect-data"
+      - name: Keep the app with this run
+        if: env.IS_TAG != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: |
+            dist/*.dmg
+            dist/latest-mac.yml
+          retention-days: 7
+
+  # Installed apps only see published releases, so publish once every file of both apps is attached.
+  publish:
+    needs: [windows, mac]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish the release
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          assets=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name] | join(" ")')
+          echo "Assets: $assets"
+          for f in "Prosect-Setup-$v.exe" "Prosect-Setup-$v.exe.blockmap" latest.yml "Prosect-$v-universal.dmg" "Prosect-$v-universal-mac.zip" latest-mac.yml; do
+            [[ " $assets " == *" $f "* ]] || { echo "Missing $f; leaving the release as a draft"; exit 1; }
+          done
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

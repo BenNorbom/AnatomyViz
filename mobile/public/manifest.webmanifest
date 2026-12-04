@@ -1,6 +1,6 @@
 {
-  "name": "AnatomyViz",
-  "short_name": "AnatomyViz",
+  "name": "Prosect",
+  "short_name": "Prosect",
   "description": "Learn gross anatomy by seeing and labeling it in 3D.",
   "start_url": "./",
   "scope": "./",

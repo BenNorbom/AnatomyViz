@@ -1,5 +1,5 @@
 // Keeps progress in step across devices, through one of two places:
-//  - an AnatomyViz account (email + password, see ./account.ts): each user's progress is one row on the server;
+//  - a Prosect account (email + password, see ./account.ts): each user's progress is one row on the server;
 //  - or, without an account, a secret GitHub Gist reached with a personal token (the original way to sync).
 // Each sync: download the remote copy, merge it with this device's (src/shared/progressMerge.ts), save the result
 // locally, and upload it if the remote copy was missing anything. Runs on launch, a short while after studying,
@@ -17,14 +17,14 @@ import * as account from './account'
 
 const CFG_KEY = 'anatomyviz.sync'
 const OWNER_KEY = 'anatomyviz.owner'
-const FILE = 'anatomyviz-progress.json'
-const DESCRIPTION = 'AnatomyViz progress sync (managed by the app; do not edit)'
+const FILE = 'anatomyviz-progress.json' // old name kept: existing synced gists are found by this file name
+const DESCRIPTION = 'Prosect progress sync (managed by the app; do not edit)'
 const API = 'https://api.github.com'
 const AFTER_CHANGE_MS = 20_000
 const INTERVAL_MS = 5 * 60_000
 const WRITE_ATTEMPTS = 4
 
-export const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=AnatomyViz%20sync'
+export const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=Prosect%20sync'
 export { accountsAvailable, MIN_PASSWORD } from './account'
 
 interface SyncConfig {
@@ -146,7 +146,7 @@ async function readGist(token: string, gistId: string): Promise<ProgressData | n
   }
   if (!text.trim()) return null
   const d = JSON.parse(text)
-  if (!d || typeof d !== 'object' || !d.items) throw new Error('The synced progress file is not valid AnatomyViz progress.')
+  if (!d || typeof d !== 'object' || !d.items) throw new Error('The synced progress file is not valid Prosect progress.')
   return d as ProgressData
 }
 
@@ -231,7 +231,7 @@ async function runOnce(): Promise<void> {
     for (let attempt = 1; ; attempt++) {
       const { data: theirs, rev } = await remote.read()
       if (theirs && theirs.schemaVersion > CURRENT_SCHEMA_VERSION) {
-        throw new Error('Your other device has a newer version of AnatomyViz. Update this app to keep syncing.')
+        throw new Error('Your other device has a newer version of Prosect. Update this app to keep syncing.')
       }
       const local = useApp.getState().progress // read after the download so answers given meanwhile are kept
       const merged = theirs ? mergeProgress(local, theirs) : local
@@ -276,7 +276,7 @@ export function syncNow(): Promise<void> {
 export async function connectSync(token: string): Promise<void> {
   token = token.trim()
   if (!token) throw new Error('Paste a token first.')
-  if (account.storedSession()) throw new Error('This device syncs through your AnatomyViz account. Sign out first to use a GitHub token instead.')
+  if (account.storedSession()) throw new Error('This device syncs through your Prosect account. Sign out first to use a GitHub token instead.')
   const user = await gh(token, '/user')
   const gistId = await findOrCreateGist(token, useApp.getState().progress)
   writeConfig({ token, gistId })
