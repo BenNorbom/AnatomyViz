@@ -5,6 +5,7 @@ import { MESHES, STRUCTURES, STRUCTURE_LIST, fmaIds, meshesOf, sourceNote } from
 import { useApp } from '../state/store'
 import { NOT_MODELLED, SYSTEMS, SYSTEM_BY_ID, type System } from '@shared/systems'
 import { FactsCard } from '../ui/FactsCard'
+import { WordOrigins } from '../ui/WordOrigins'
 
 export function Explore() {
   const viewer = useRef<ViewerHandle>(null)
@@ -124,6 +125,7 @@ export function Explore() {
             {s.synonyms.length > 0 && <div className="small muted">Also called: {s.synonyms.join(', ')}</div>}
             {sourceNote(s) && <div className="small muted">{sourceNote(s)}</div>}
             <FactsCard id={s.id} />
+            <WordOrigins name={s.name} />
             <div className="row">
               <button onClick={() => setHidden(new Set([...hidden, s.id]))}>Hide</button>
               <button onClick={() => setIsolated(new Set([s.id, ...STRUCTURE_LIST.filter((x) => x.system === 'bone').map((x) => x.id)]))}>Isolate</button>
@@ -190,7 +192,8 @@ const StructureList = memo(function StructureList({
   onSelect(id: string): void
 }) {
   return (
-    <div className="list" style={{ flex: 1, overflowY: 'auto', minHeight: 120 }}>
+    // a short result list takes only its own height (a fixed minimum left an empty band above the card)
+    <div className="list" style={results.length > 4 ? { flex: 1, overflowY: 'auto', minHeight: 120 } : { flex: 'none' }}>
       {results.map((r) => (
         <button key={r.id} className={selected === r.id ? 'sel' : ''} onClick={() => onSelect(r.id)}>
           {r.name} <span className="muted small">{SYSTEM_BY_ID[r.system as System]?.singular.toLowerCase() ?? r.system}</span>

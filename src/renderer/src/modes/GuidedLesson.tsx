@@ -6,10 +6,11 @@ import { SYSTEM_BY_ID, type System } from '@shared/systems'
 import { bonesInText } from '@shared/attachmentBones'
 import { planLesson, planReview, type Step } from '@shared/lessonPlan'
 import { Viewer, type StyleFn, type StyleMode, type ViewerHandle } from '../viewer/Viewer'
-import { MESHES, STRUCTURES, UNIT_OF_STRUCTURE, matcher, meshesOf, sidesOf, sourceNote, type Side } from '../data/catalog'
+import { MESHES, STRUCTURES, UNIT_OF_STRUCTURE, bboxOf, matcher, meshesOf, sidesOf, sourceNote, type Side } from '../data/catalog'
 import { useApp } from '../state/store'
 import { relationSentence } from '../learning/relations'
 import { nerveLabel } from '../ui/FactsCard'
+import { WordOrigins } from '../ui/WordOrigins'
 
 const PASS = 0.8
 type Exposure = Record<string, { exposed: number; occluder?: string; occludedBy: number }>
@@ -48,7 +49,9 @@ export function GuidedLesson({
   const completeLesson = useApp((s) => s.completeLesson)
   const nameMode = useApp((s) => s.progress.settings.nameItMode)
   const ids = useMemo(() => lesson.structures.filter((id) => STRUCTURES[id]), [lesson])
-  const isBones = ids.every((id) => STRUCTURES[id].system === 'bone')
+  // bone lessons: bones only, the lesson's own glowing. (Every lesson teaches one kind of structure since v1.4.0;
+  // a ligament or cartilage in a bone lesson would still be styled with the bones rather than as context.)
+  const isBones = ids.some((id) => STRUCTURES[id].system === 'bone') && ids.every((id) => STRUCTURES[id].system === 'bone' || STRUCTURES[id].system === 'connective')
   // organs, vessels, nerves, brain, cartilage: shown on a see-through skeleton, muscles hidden
   const isSoft = ids.every((id) => STRUCTURES[id].system !== 'bone' && STRUCTURES[id].system !== 'muscle')
   const systems = useMemo(() => [...new Set<System>(['bone', ...ids.map((id) => STRUCTURES[id].system)])], [ids])
@@ -65,6 +68,8 @@ export function GuidedLesson({
   const [score, setScore] = useState({ correct: 0, total: 0 })
   const [removed, setRemoved] = useState<Set<string>>(new Set())
   const [target, setTarget] = useState<string | null>(null)
+  // structures covering this step's target from the camera: drawn see-through so the target can be seen
+  const [see, setSee] = useState<{ si: number; ids: Set<string> }>({ si: -1, ids: new Set() })
   /** true while the next dissection target is being chosen (no structure to name yet, and nothing to skip) */
   const [finding, setFinding] = useState(false)
   const [finished, setFinished] = useState(false)
@@ -118,6 +123,15 @@ export function GuidedLesson({
   // ---------- 2. styling per step ----------
   const styleFn: StyleFn = useCallback(
     (file, info) => {
+      const m = baseStyle(file, info)
+      if (see.si !== si || !see.ids.has(info.structureId) || m === 'hidden' || m === 'exit' || m === 'good' || m === 'bad') return m
+      // attachment bones keep their colour, see-through
+      return m === 'origin' ? 'origin-see' : m === 'insertion' ? 'insertion-see' : 'ghost'
+    },
+    [see, si] // eslint-disable-line react-hooks/exhaustive-deps
+  )
+  const baseStyle: StyleFn = useCallback(
+    (file, info) => {
       const sid = info.structureId
       const inLesson = ids.includes(sid)
       if (feedback?.good?.includes(file)) return 'good'
@@ -133,7 +147,8 @@ export function GuidedLesson({
         return introduced.has(s)
       }
       let m: StyleMode
-      if (info.system === 'bone' && !isBones) {
+      // context bones in a muscle lesson (a bone taught in the lesson is styled like every other lesson structure)
+      if (info.system === 'bone' && !isBones && !inLesson) {
         m = 'normal'
         if (step.kind === 'introduce') {
           if (originBones(step.id).includes(sid)) m = 'origin'
@@ -155,7 +170,7 @@ export function GuidedLesson({
     },
     [step, ids, isBones, introduced, removed, target, feedback, filesOf] // eslint-disable-line react-hooks/exhaustive-deps
   )
-  const styleKey = `${si}|${removed.size}|${target}|${feedback ? 1 : 0}|${steps ? 1 : 0}`
+  const styleKey = `${si}|${removed.size}|${target}|${feedback ? 1 : 0}|${steps ? 1 : 0}|${see.si}:${see.ids.size}`
 
   // ---------- 3. camera per step ----------
   useEffect(() => {
@@ -163,28 +178,43 @@ export function GuidedLesson({
     t0.current = Date.now()
     setTyped('')
     setFeedback(null)
+    let alive = true
     const run = async () => {
       await new Promise((r) => setTimeout(r, 40))
       const v = await getViewer()
       if (!v) return
+      const seeThrough = (f: string[]) => {
+        if (alive) setSee({ si, ids: new Set(v.seeThrough(f)) })
+      }
       if (step.kind === 'introduce' || (step.kind === 'check' && step.type !== 'find')) {
         const f = filesOf(step.id)
         const bones = step.kind === 'introduce' ? [...originBones(step.id), ...insertionBones(step.id)].flatMap((b) => meshesOf(b, side)) : []
         const frame = bones.length ? [...f, ...bones] : f
         await v.focus(frame, v.bestView(f, lesson.view), true, bones.length ? 1.25 : 2.4)
+        seeThrough(f)
       } else if (step.kind === 'contrast') {
         const f = [...filesOf(step.a), ...filesOf(step.b)]
         await v.focus(f, v.bestView(f, lesson.view), true, 1.8)
+        seeThrough(f)
       } else if (step.kind === 'check' && step.type === 'find') {
-        // frame everything taught so far from the angle where the target is least hidden by its neighbours
-        const shownFiles = [...introduced].flatMap((id) => meshesOf(id))
-        await v.focus(shownFiles, v.bestView(filesOf(step.id), lesson.view), true)
+        // frame everything taught so far on the lesson's side (twice the size of both sides, so thin nerves and
+        // small muscles can be clicked), from the angle where the target is least hidden by its neighbours
+        const shownFiles = [...introduced].flatMap((id) => filesOf(id))
+        const f = filesOf(step.id)
+        const best = v.bestView(f, lesson.view)
+        // a small target among long structures (the vestibulocochlear nerve beside the vagus) would be a speck:
+        // frame its neighbourhood instead, about 6.7x its size, where it still has to be told from its neighbours
+        if (bboxOf(f).radius / bboxOf(shownFiles).radius < 0.15) await v.focus(f, best, true, 6.7)
+        else await v.focus(shownFiles, best, true)
       } else if (step.kind === 'overview' || step.kind === 'dissect') {
         await v.focus(allFiles, lesson.view, true)
         if (step.kind === 'dissect') pickDissectTarget(new Set())
       }
     }
     run()
+    return () => {
+      alive = false
+    }
   }, [si, steps]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---------- dissection: always ask about the most exposed remaining structure ----------
@@ -331,6 +361,10 @@ export function GuidedLesson({
   useEffect(() => {
     const w = window as any
     w.__lessonStep = () => (step ? { ...step, target } : null)
+    w.__lessonSteps = () => steps
+    w.__lessonGo = (i: number) => setSi(i)
+    w.__lessonSee = () => ({ see: see.si, ids: [...see.ids] })
+    w.__lessonTargetFiles = () => (step && (step.kind === 'introduce' || step.kind === 'check') ? filesOf(step.id) : [])
     w.__nerveAnswer = () => (step?.kind === 'check' && step.type === 'nerve' ? nerveLabel(step.id) : '')
     w.__mcAnswer = () =>
       step?.kind === 'check'
@@ -342,7 +376,7 @@ export function GuidedLesson({
               ? FACTS[step.id]?.o
               : FACTS[step.id]?.i
         : ''
-  }, [step, target])
+  }, [step, target, see, si])
 
   // ---------- rendering ----------
   const totalSteps = steps?.length ?? 1
@@ -499,9 +533,11 @@ export function GuidedLesson({
             </p>
             {lesson.note && <div className="card small">{lesson.note}</div>}
             <div className="col" style={{ marginTop: 10 }}>
-              <button className="primary" onClick={onPins}>
-                Pin-labeling round
-              </button>
+              {ids.length >= 3 && (
+                <button className="primary" onClick={onPins}>
+                  Pin-labeling round
+                </button>
+              )}
               <button onClick={onPractice}>Practice this lesson</button>
               <button className="ghost" onClick={onExit}>
                 Back to lessons
@@ -571,6 +607,7 @@ function IntroduceCard({ id, n, of, known, isBones, exposure, view }: { id: stri
         </div>
       )}
       {!f && <StructureFactsList id={id} />}
+      <WordOrigins name={s.name} />
       {sourceNote(s) && <div className="muted small">{sourceNote(s)}</div>}
     </>
   )

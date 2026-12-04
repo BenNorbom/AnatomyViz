@@ -18,7 +18,8 @@ async function playLesson(page: Page, prefix: string) {
     if (st.kind === 'summary') break
     if (st.kind === 'check') {
       if (st.type === 'find') {
-        const files = await page.evaluate((id) => (window as any).__filesOfId(id), st.id)
+        // the lesson's side, which the camera frames (the other side can sit at the edge of the view)
+        const files = await page.evaluate(() => (window as any).__lessonTargetFiles())
         await snap('check-find')
         for (let attempt = 0; attempt < 4; attempt++) {
           await page.waitForTimeout(900) // let the camera finish gliding
@@ -51,7 +52,10 @@ async function playLesson(page: Page, prefix: string) {
       await snap(st.kind)
     }
     const fb = page.locator('.lesson-card .feedback.bad')
-    if (await fb.count()) console.log('WRONG', st.kind, st.type ?? '', st.id ?? st.target, '→', await fb.textContent())
+    if (await fb.count()) {
+      console.log('WRONG', st.kind, st.type ?? '', st.id ?? st.target, '→', await fb.textContent())
+      await page.screenshot({ path: path.join(SHOTS, `${prefix}-WRONG-${st.id ?? st.target}.png`) })
+    }
     const next = page.getByTestId('lesson-next')
     await expect(next, `stuck on ${JSON.stringify(st)}`).toBeEnabled({ timeout: 15000 })
     await next.click()

@@ -32,6 +32,26 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
     }
   }, [startLessonId, onStarted])
 
+  // e2e hook: open a lesson's pin-labelling round directly
+  useEffect(() => {
+    ;(window as any).__openPins = (id: string) => {
+      const l = CURRICULUM.flatMap((u) => u.lessons).find((x) => x.id === id)
+      if (!l) return false
+      setActive(l)
+      setPhase('pins')
+      return true
+    }
+    ;(window as any).__openLesson = (id: string) => {
+      const l = CURRICULUM.flatMap((u) => u.lessons).find((x) => x.id === id)
+      if (!l) return false
+      setActive(l)
+      setPhase('guided')
+      return true
+    }
+    ;(window as any).__lessonIds = () => CURRICULUM.flatMap((u) => u.lessons).map((l) => l.id)
+    ;(window as any).__lessonSize = (id: string) => CURRICULUM.flatMap((u) => u.lessons).find((l) => l.id === id)?.structures.length ?? 0
+  }, [])
+
   const pool = useMemo(() => (active ? active.structures.filter((id) => STRUCTURES[id]) : []), [active])
   const questions = useMemo(
     () =>
@@ -49,7 +69,7 @@ export function Lessons({ startLessonId, onStarted }: { startLessonId?: string |
   if (active && (phase === 'drill' || phase === 'pins'))
     return (
       <Drill
-        key={phase}
+        key={`${phase}:${active.id}`}
         title={phase === 'pins' ? active.title + ' — pins' : active.title}
         pool={pool}
         view={active.view}
@@ -190,7 +210,9 @@ function Tour({ lesson, onExit, onPractice }: { lesson: Lesson; onExit(): void; 
   const [i, setI] = useState(-1) // -1 = overview
   const cur = i >= 0 ? ids[i] : null
   const shown = useMemo(() => new Set(ids), [ids])
-  const isBones = ids.every((id) => STRUCTURES[id].system === 'bone')
+  // bone lessons: bones only, the lesson's own glowing. (Every lesson teaches one kind of structure since v1.4.0;
+  // a ligament or cartilage in a bone lesson would still be styled with the bones rather than as context.)
+  const isBones = ids.some((id) => STRUCTURES[id].system === 'bone') && ids.every((id) => STRUCTURES[id].system === 'bone' || STRUCTURES[id].system === 'connective')
   const isSoft = ids.every((id) => STRUCTURES[id].system !== 'bone' && STRUCTURES[id].system !== 'muscle')
   const systems = useMemo(() => systemsOf(ids), [ids])
 
