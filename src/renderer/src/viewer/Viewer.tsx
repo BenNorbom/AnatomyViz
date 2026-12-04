@@ -370,8 +370,8 @@ function Models({ styleFn, styleKey, onPick, onHover, registry, bundles, onLoade
 const BADGE_R = 13
 /** the badge sits on the structure when the structure surrounds it by at least this much (6 px all round) */
 const ON_TARGET_CLEAR = BADGE_R + 6
-/** the leader line's end dot (radius 4 incl. outline) must sit fully inside the structure, with a margin */
-const MIN_CLEAR = 5
+/** the leader line's end dot (radius 4 incl. outline) must sit well inside the structure: at least 3 px of it shows all round the dot, so a dot never marks a sliver */
+const MIN_CLEAR = 8 // 1 px over the 7 px e2e/pins.spec.ts checks: the distance map is approximate
 /** marks keep this far (px) inside the canvas: a dot at the very edge has no surroundings to read it by */
 const EDGE_MARGIN = 36
 const BADGE_GAP = 2 * BADGE_R + 8
