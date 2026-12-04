@@ -63,7 +63,7 @@ Accounts are off until the app is built with a Supabase project's URL and public
 
 1. Create a project at [supabase.com](https://supabase.com) (the free tier is enough).
 2. **SQL Editor → New query:** paste [`supabase/schema.sql`](supabase/schema.sql) and **Run**.
-3. **Authentication → URL Configuration:** set **Site URL** to `https://bennorbom.github.io/Prosect/` and add the same address under **Redirect URLs**, plus `https://bennorbom.github.io/admin/` (the website's admin sign-in uses the same project). Sign-up confirmation and password-reset emails link there. The old address, `https://bennorbom.github.io/AnatomyViz/`, forwards such links to the new one.
+3. **Authentication → URL Configuration:** set **Site URL** to `https://bennorbom.github.io/Prosect/` and add the same address under **Redirect URLs**. Sign-up confirmation and password-reset emails link there. The old address, `https://bennorbom.github.io/AnatomyViz/`, forwards such links to the new one.
 4. **Authentication → Sign In / Providers → Email:** keep **Confirm email** on. Supabase's built-in email sender is only for testing (a few emails an hour); before inviting other people, add your own SMTP server under **Authentication → Emails → SMTP Settings**.
 5. **Project Settings → API:** copy the **Project URL** and the **anon public** key (never the `service_role` key) into this repo's **Settings → Secrets and variables → Actions → Variables** as `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
 6. Re-run **iPhone app (GitHub Pages)** (Actions tab → Run workflow) and release a new version. All builds pick up the variables.
